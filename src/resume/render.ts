@@ -5,6 +5,7 @@ import { registerRenderer, render } from '@pyreon/document'
 import { resumeDocument } from './document.ts'
 import { jsonResume, type ResumeExt } from './files.ts'
 import { pdfRenderer } from './pdf.ts'
+import { wordRenderer } from './word.ts'
 
 const FONTS = new URL('../assets/fonts/', import.meta.url)
 const REGULAR = 'InstrumentSans-Regular.ttf'
@@ -37,6 +38,7 @@ function loadFonts(): Promise<void> {
 }
 
 registerRenderer('pdf', pdfRenderer({ regular: REGULAR, bold: SEMIBOLD }))
+registerRenderer('docx', wordRenderer)
 
 /** One resume file as bytes. */
 export async function renderResume(ext: ResumeExt): Promise<Uint8Array> {

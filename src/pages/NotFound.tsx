@@ -1,5 +1,5 @@
 import { usePageHead } from '~/shell/head'
-import { Band, Button, Copy, Heading, Row, Stack } from '~/ui/kit'
+import { Backdrop, Button, Cluster, Copy, Heading, Numeral, Section, Stack, Wrap } from '~/ui'
 
 export function NotFound() {
   usePageHead({
@@ -10,36 +10,44 @@ export function NotFound() {
   })
 
   return (
-    <Band size="page">
-      <Stack size="g6">
-        <Heading
-          tag="h1"
-          size="page"
-        >
-          There’s nothing here
-        </Heading>
-        <Copy
-          size="lede"
-          state="mist"
-        >
-          The address may be mistyped, or the page moved when the site was rebuilt. My work, writing
-          and contact details are all one click away.
-        </Copy>
-        <Row size="g3">
-          <Button
-            state="solid"
-            href="/"
+    <Section size="page">
+      <Backdrop variant="sweep" />
+      <Wrap>
+        <Stack gap="l">
+          <Numeral
+            size="large"
+            aria-hidden="true"
           >
-            Go to the home page
-          </Button>
-          <Button
-            state="outline"
-            href="/resume/"
+            404
+          </Numeral>
+          <Heading
+            tag="h1"
+            size="section"
           >
-            Read my resume
-          </Button>
-        </Row>
-      </Stack>
-    </Band>
+            There’s nothing here
+          </Heading>
+          <Copy
+            size="lede"
+            state="mist"
+          >
+            The address may be mistyped, or the page moved when the site was rebuilt.
+          </Copy>
+          <Cluster>
+            <Button
+              state="primary"
+              href="/"
+            >
+              Go to the home page
+            </Button>
+            <Button
+              state="outline"
+              href="/resume/"
+            >
+              Read my resume
+            </Button>
+          </Cluster>
+        </Stack>
+      </Wrap>
+    </Section>
   )
 }

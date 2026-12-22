@@ -40,7 +40,7 @@ export default defineConfig({
       ssg: { speculationRules: 'prefetch' },
       image: { widths: [420, 640, 1228], formats: ['webp'], quality: 82, placeholder: 'none' },
       font: {
-        google: ['Funnel Display:wght@600', 'Funnel Sans:wght@400;500;600', 'Geist Mono:wght@400'],
+        google: ['Instrument Sans:wght@400;500;600', 'JetBrains Mono:wght@400'],
         subsets: ['latin', 'latin-ext'],
         selfHost: true,
         fallbackAdjust: true,
@@ -48,8 +48,8 @@ export default defineConfig({
       favicon: {
         source: 'src/assets/favicon/mark.svg',
         name: profile.name,
-        themeColor: '#B9C6C0',
-        backgroundColor: '#EEF2EF',
+        themeColor: '#0E0F12',
+        backgroundColor: '#0E0F12',
       },
       seo: {
         // GitHub Pages serves directories, so every listed URL ends in a slash.

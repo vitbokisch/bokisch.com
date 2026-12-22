@@ -4,7 +4,7 @@ import { resolve } from 'node:path'
 import { createHighlighter } from 'shiki'
 import type { Plugin } from 'vite'
 
-import { codeDark } from './code-theme.ts'
+import { codeDark, codeLight } from './code-theme.ts'
 
 const PREFIX = 'virtual:snippet/'
 
@@ -34,8 +34,12 @@ export default function snippets(): Plugin {
       const source = await readFile(file, 'utf8')
       const code = source.slice(source.indexOf('export function')).trim()
 
-      const highlighter = await createHighlighter({ themes: [codeDark], langs: ['tsx'] })
-      const html = highlighter.codeToHtml(code, { lang: 'tsx', theme: codeDark.name as string })
+      const highlighter = await createHighlighter({ themes: [codeLight, codeDark], langs: ['tsx'] })
+      const html = highlighter.codeToHtml(code, {
+        lang: 'tsx',
+        // `color` for light, `--shiki-dark` for dark, as in the blog's code blocks.
+        themes: { light: codeLight.name as string, dark: codeDark.name as string },
+      })
       highlighter.dispose()
 
       return `export default ${JSON.stringify(html)}`

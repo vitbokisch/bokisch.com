@@ -2,227 +2,285 @@ import { For } from '@pyreon/core'
 import { Image } from '@pyreon/zero'
 
 import portrait from '~/assets/images/vit-profile.png?optimize'
-import { profile } from '~/content/profile'
+import { facts, profile } from '~/content/profile'
 import { elsewhere } from '~/content/projects'
-import { type Role, roles, yearsOf } from '~/content/work'
+import { roles, yearsOf } from '~/content/work'
 import { Trace } from '~/islands'
+import { type PostLink, PostCards, PostRows } from '~/sections/Posts'
+import { PyreonExhibit } from '~/sections/PyreonExhibit'
+import { VitusLabsExhibit } from '~/sections/VitusLabsExhibit'
 import { personJsonLd, usePageHead } from '~/shell/head'
-import { breakpoints, radius, space } from '~/theme/tokens'
-import { el, focusRing, type LinkAttrs, tone } from '~/ui/bases'
-import { Band, Button, Copy, Heading, Row, Ruled, Split, Stack, TextLink, Wrap } from '~/ui/kit'
-import { type PostLink, PostRows } from '~/ui/Posts'
-import { PyreonDemo } from '~/ui/PyreonDemo'
-import { Years } from '~/ui/Resume'
+import {
+  Backdrop,
+  Band,
+  Button,
+  Cluster,
+  Copy,
+  el,
+  Grid,
+  Heading,
+  Quiet,
+  RowLink,
+  Rows,
+  Section,
+  Stack,
+  Stat,
+  TextLink,
+  txt,
+  up,
+  Wrap,
+} from '~/ui'
 
-const Hero = el
-  .config({ name: 'Hero' })
-  .attrs({ tag: 'section', block: true, contentAlignX: 'block' })
-  .theme((_t, m) => ({
-    backgroundColor: tone(m, 'field'),
-    color: tone(m, 'onField'),
-    paddingTop: { xs: space[5], md: space[7] },
-    overflow: 'hidden',
+/** How far the portrait reaches under the line, so that a wave never shows its edge. */
+const UNDER = 44
+
+/** Sizes the hero by its column, not by the screen: every `cqw` below is 1% of it. */
+const Frame = el.config({ name: 'HeroFrame' }).theme({ extendCss: 'container-type: inline-size;' })
+
+/**
+ * On a large screen the name spans the column and the portrait stands in the
+ * gap between its two words. Below that the parts stack.
+ */
+const Stage = el.config({ name: 'Stage' }).theme((t) => ({
+  position: 'relative',
+  display: 'grid',
+  gridTemplateColumns: { xs: 'minmax(0, 1fr)', md: 'minmax(0, 1fr) minmax(0, 1fr)', xl: '1fr' },
+  gap: { xs: t.spacing.l, md: t.spacing.xl, xl: 0 },
+  height: { xs: 'auto', xl: `calc(54cqw + ${UNDER}px)` },
+}))
+
+const Claim = txt
+  .config({ name: 'Claim' })
+  .attrs({ tag: 'p' })
+  .theme((t) => ({
+    margin: 0,
+    fontWeight: t.weight.medium,
+    color: t.color.strong,
+    ...t.text.title,
+    extendCss: `order: -1; grid-column: 1 / -1; ${up(t, 'xl')} { position: absolute; left: 0; top: 4cqw; font-size: 34px; }`,
   }))
 
-const HeroBody = el
-  .config({ name: 'HeroBody' })
-  .attrs({ block: true })
-  .theme(() => ({
-    display: 'grid',
-    gap: { xs: space[6], lg: 0 },
-    gridTemplateColumns: 'minmax(0, 1fr)',
-    extendCss: `@media (min-width: ${breakpoints.lg}px) { grid-template-columns: minmax(0, 7fr) minmax(0, 5fr); column-gap: ${space[7]}px; } & > img, & > div:last-child { align-self: end; }`,
+const Name = txt
+  .config({ name: 'Name' })
+  .attrs({ tag: 'h1' })
+  .theme((t) => ({
+    display: 'flex',
+    justifyContent: 'space-between',
+    flexWrap: 'wrap',
+    margin: 0,
+    fontWeight: t.weight.medium,
+    fontSize: { xs: '27cqw', sm: '17.4cqw' },
+    lineHeight: { xs: 0.92, sm: 1 },
+    letterSpacing: '-.065em',
+    whiteSpace: 'pre',
+    color: t.color.strong,
+    // The V has air on its left; the tracking leaves some on the right.
+    marginLeft: '-.045em',
+    marginRight: '.01em',
+    extendCss: `grid-column: 1 / -1; ${up(t, 'xl')} { position: absolute; left: 0; right: 0; top: 17.4cqw; }`,
   }))
 
-const HeroCopy = el
-  .config({ name: 'HeroCopy' })
-  .attrs({ block: true, contentAlignX: 'block' })
-  .theme(() => ({
-    paddingTop: { xs: space[5], lg: space[6] },
-    paddingBottom: { xs: 0, lg: 140 },
-    extendCss: `display: flex; flex-direction: column; gap: ${space[6]}px;`,
-  }))
+const Portrait = el.config({ name: 'Portrait' }).theme((t) => ({
+  extendCss: `align-self: end; justify-self: center; width: min(100%, 400px); & img { width: 100%; height: auto; } ${up(t, 'xl')} { position: absolute; left: 16.6cqw; bottom: 0; width: 41cqw; }`,
+}))
 
-const Portrait = el
-  .config({ name: 'Portrait' })
-  .attrs({ block: true, contentAlignX: 'block' })
-  .theme(() => ({
-    display: 'block',
-    extendCss: `width: min(100%, 456px); margin-inline: auto; & img { width: 100%; height: auto; } @media (max-width: ${breakpoints.lg - 0.02}px) { width: min(74vw, 340px); }`,
-  }))
+const Pitch = el.config({ name: 'Pitch' }).theme((t) => ({
+  display: 'flex',
+  flexDirection: 'column',
+  justifyContent: 'flex-start',
+  gap: t.spacing.l,
+  extendCss: `align-self: center; ${up(t, 'xl')} { position: absolute; right: 0; bottom: ${UNDER + 40}px; width: 38cqw; } ${up(t, 'xl')} { & > p { font-size: 18px; } }`,
+}))
 
-const JobLink = el
-  .config({ name: 'JobLink' })
-  .attrs<LinkAttrs>({ tag: 'a', block: true })
-  .theme((_t, m) => ({
-    display: 'grid',
-    gap: space[2],
-    paddingTop: space[5],
-    paddingBottom: space[5],
-    color: 'inherit',
-    textDecoration: 'none',
-    borderRadius: radius.small,
-    gridTemplateColumns: 'minmax(0, 1fr)',
-    focus: focusRing(m),
-    extendCss: `@media (min-width: ${breakpoints.md}px) { grid-template-columns: minmax(0, 5fr) minmax(0, 7fr); column-gap: ${space[6]}px; align-items: baseline; } &:hover h3 { text-decoration: underline; text-decoration-thickness: 3px; text-underline-offset: .14em; text-decoration-color: ${tone(m, 'lamp')}; }`,
-  }))
-
-const SHOWN = ['exaforce', 'cinnamon', 'mews', 'spendee', 'strv']
-
-function Intro() {
+function Hero() {
   return (
-    <Hero>
+    <Section
+      size="hero"
+      multiple={['flush', 'clip']}
+    >
+      <Backdrop variant="studio" />
       <Wrap>
-        <Heading
-          tag="h1"
-          size="hero"
-        >
-          I ship products. <br />I build frameworks.
-        </Heading>
-        <HeroBody>
-          <HeroCopy>
-            <Copy
-              size="lede"
-              state="field"
-            >
-              I’m Vít Bokisch, a product engineer in Prague. I’ve built web apps for Exaforce, Mews,
-              Spendee, Samba.ai and STRV, and I’m the creator of Pyreon, an open-source UI
-              framework.
-            </Copy>
-            <Row size="g3">
-              <Button
-                state="solid"
-                href={`mailto:${profile.email}`}
+        <Frame>
+          <Stage>
+            <Name>
+              <span>Vít </span>
+              <span>Bokisch</span>
+            </Name>
+            <Claim>
+              I ship products. <Quiet>I build frameworks.</Quiet>
+            </Claim>
+            <Pitch>
+              <Copy
+                size="lede"
+                state="mist"
               >
-                Email me
-              </Button>
-              <Button
-                state="outline"
-                href="/resume/"
-              >
-                Read my resume
-              </Button>
-            </Row>
-          </HeroCopy>
-          <Portrait>
-            <Image
-              {...portrait}
-              alt="Vít Bokisch, smiling, in a white shirt"
-              sizes="(min-width: 1024px) 456px, 340px"
-              priority
-              fit="contain"
-            />
-          </Portrait>
-        </HeroBody>
+                Product engineer in Prague. I’ve built web apps for Exaforce, Mews, Spendee,
+                Samba.ai and STRV, and I created Pyreon, an open-source UI framework.
+              </Copy>
+              <Cluster>
+                <Button
+                  state="primary"
+                  size="large"
+                  href={`mailto:${profile.email}`}
+                >
+                  Email me
+                </Button>
+                <Button
+                  state="outline"
+                  size="large"
+                  href="/resume/"
+                >
+                  Read my resume
+                </Button>
+              </Cluster>
+            </Pitch>
+            <Portrait>
+              <Image
+                {...portrait}
+                alt="Vít Bokisch, smiling, in a white shirt"
+                sizes="(min-width: 1280px) 510px, 400px"
+                priority
+                fit="contain"
+              />
+            </Portrait>
+          </Stage>
+        </Frame>
       </Wrap>
       <Trace />
-    </Hero>
+    </Section>
   )
 }
 
-function Job(props: { role: Role }) {
-  const r = props.role
+const FactsRow = Wrap.config({ name: 'FactsRow' }).theme({ paddingTop: { xs: 40, md: 56 } })
 
+function Facts() {
   return (
-    <li>
-      <JobLink href={`/resume/#${r.id}`}>
-        <Stack size="g1">
-          <Heading
-            tag="h3"
-            size="item"
-          >
-            {r.company}
-          </Heading>
-          <Years>{yearsOf(r)}</Years>
-        </Stack>
-        <Stack size="g1">
-          <Copy>{r.headline}</Copy>
-          <Copy
-            state="fog"
-            size="small"
-          >
-            {r.about}
-          </Copy>
-        </Stack>
-      </JobLink>
-    </li>
+    <FactsRow>
+      <Grid
+        columns={{ xs: 2, lg: 4 }}
+        gap="xl"
+      >
+        <For
+          each={facts}
+          by={(f) => f.label}
+        >
+          {(f) => (
+            <Stat
+              value={f.value}
+              label={f.label}
+            />
+          )}
+        </For>
+      </Grid>
+    </FactsRow>
   )
 }
+
+function OpenSource() {
+  return (
+    <Band aria-labelledby="open-source">
+      <Stack gap="xxl">
+        <Grid
+          variant="split"
+          multiple="bottom"
+        >
+          <Heading
+            id="open-source"
+            size="section"
+          >
+            <Quiet>I wanted components that run once,</Quiet> so I built Pyreon
+          </Heading>
+          <Stack gap="l">
+            <Copy
+              size="lede"
+              state="mist"
+            >
+              In most frameworks a component runs again whenever its state changes. In Pyreon it
+              runs once, and an update writes only the DOM node that reads the changed value.
+            </Copy>
+            <Cluster>
+              <Button
+                state="outline"
+                href="/open-source/"
+              >
+                See everything I maintain
+              </Button>
+            </Cluster>
+          </Stack>
+        </Grid>
+        <Stack gap="m">
+          <PyreonExhibit />
+          <VitusLabsExhibit />
+        </Stack>
+      </Stack>
+    </Band>
+  )
+}
+
+const SHOWN = ['exaforce', 'cinnamon', 'mews', 'spendee', 'samba', 'strv']
 
 function Work() {
   return (
-    <Band aria-labelledby="work">
-      <Split>
-        <Stack size="g4">
+    <Band
+      size="follow"
+      aria-labelledby="work"
+    >
+      <Stack gap="xxl">
+        <Grid
+          variant="split"
+          multiple="bottom"
+        >
           <Heading
             id="work"
             size="section"
           >
             Products I’ve shipped
           </Heading>
-          <Copy state="mist">
-            Five of the ten companies I’ve worked with since 2012, as founding engineer, team lead
-            and product engineer.
-          </Copy>
-        </Stack>
-        <Stack size="g5">
-          <Ruled>
-            <For
-              each={roles.filter((r) => SHOWN.includes(r.id))}
-              by={(r) => r.id}
-            >
-              {(r) => <Job role={r} />}
-            </For>
-          </Ruled>
-          <Copy>
-            <TextLink href="/resume/">All ten roles, with downloads</TextLink>
-          </Copy>
-        </Stack>
-      </Split>
-    </Band>
-  )
-}
-
-function OpenSource() {
-  return (
-    <Band
-      state="pine"
-      aria-labelledby="open-source"
-    >
-      <Stack size="g8">
-        <Split variant="even">
-          <Heading
-            id="open-source"
-            size="section"
+          <Copy
+            size="lede"
+            state="mist"
           >
-            I wanted components that run once, so I built Pyreon
-          </Heading>
-          <Stack size="g5">
-            <Copy
-              size="lede"
-              state="pine"
-            >
-              In most frameworks a component runs again whenever its state changes. In Pyreon it
-              runs once. The compiler wires each signal to the exact DOM node that reads it, so an
-              update writes that node and nothing else.
-            </Copy>
-            <Row size="g3">
-              <Button
-                state="lamp"
-                href="https://pyreon.dev"
-              >
-                Visit pyreon.dev
-              </Button>
-              <Button
-                state="pine"
-                href="/open-source/"
-              >
-                See everything I maintain
-              </Button>
-            </Row>
-          </Stack>
-        </Split>
-        <PyreonDemo />
+            Six of the ten companies I’ve worked with since 2012, as founding engineer, team lead
+            and product engineer. <TextLink href="/resume/">All ten are on my resume</TextLink>.
+          </Copy>
+        </Grid>
+        <Rows>
+          <For
+            each={roles.filter((r) => SHOWN.includes(r.id))}
+            by={(r) => r.id}
+          >
+            {(r) => (
+              <li>
+                <RowLink
+                  href={`/resume/#${r.id}`}
+                  size="large"
+                >
+                  <Copy
+                    size="small"
+                    state="fog"
+                  >
+                    {yearsOf(r)}
+                  </Copy>
+                  <Heading
+                    tag="h3"
+                    size="section"
+                  >
+                    {r.company}
+                  </Heading>
+                  <Stack gap="xxs">
+                    <Copy>{r.headline}</Copy>
+                    <Copy
+                      size="small"
+                      state="fog"
+                    >
+                      {r.about}
+                    </Copy>
+                  </Stack>
+                </RowLink>
+              </li>
+            )}
+          </For>
+        </Rows>
       </Stack>
     </Band>
   )
@@ -230,33 +288,44 @@ function OpenSource() {
 
 function Writing(props: { posts: readonly PostLink[] }) {
   return (
-    <Band aria-labelledby="writing">
-      <Split>
-        <Stack size="g4">
+    <Band
+      size="follow"
+      aria-labelledby="writing"
+    >
+      <Stack gap="xxl">
+        <Grid
+          variant="split"
+          multiple="bottom"
+        >
           <Heading
             id="writing"
             size="section"
           >
-            Writing
+            Writing, <Quiet>with the numbers</Quiet>
           </Heading>
-          <Copy state="mist">
-            Notes on building products and frameworks. <TextLink href="/blog/">All posts</TextLink>,
-            or <TextLink href="/blog/rss.xml">subscribe by RSS</TextLink>.
+          <Copy
+            size="lede"
+            state="mist"
+          >
+            Notes on building products and frameworks. Read{' '}
+            <TextLink href="/blog/">all posts</TextLink> or{' '}
+            <TextLink href="/blog/rss.xml">subscribe by RSS</TextLink>.
           </Copy>
-        </Stack>
-        <Stack size="g7">
-          <PostRows posts={props.posts} />
-          <Stack size="g4">
+        </Grid>
+        <PostCards posts={props.posts} />
+        <Grid variant="split">
+          <Stack gap="xs">
             <Heading
               tag="h3"
-              size="card"
+              size="title"
             >
               From the Pyreon blog
             </Heading>
-            <PostRows posts={elsewhere} />
+            <Copy state="mist">Longer guides that I publish on pyreon.dev.</Copy>
           </Stack>
-        </Stack>
-      </Split>
+        </Grid>
+        <PostRows posts={elsewhere} />
+      </Stack>
     </Band>
   )
 }
@@ -271,9 +340,10 @@ export function Home(props: { posts: readonly PostLink[] }) {
 
   return (
     <>
-      <Intro />
-      <Work />
+      <Hero />
+      <Facts />
       <OpenSource />
+      <Work />
       <Writing posts={props.posts} />
     </>
   )

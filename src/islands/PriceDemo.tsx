@@ -58,7 +58,7 @@ function watchWrites(root: Node, onWrite: (count: number) => void) {
 
     for (const { target } of records) {
       target.parentElement?.animate(
-        [{ color: 'var(--c-lamp)', boxShadow: 'inset 0 -3px 0 var(--c-lamp)' }, {}],
+        [{ color: 'var(--c-ember)', boxShadow: 'inset 0 -2px 0 var(--c-ember)' }, {}],
         { duration: 450, easing: 'ease-out' },
       )
     }
@@ -127,14 +127,14 @@ export default function PriceDemo() {
       <div class="demo__actions">
         <button
           type="button"
-          class="btn btn--lamp"
+          class="btn btn--primary"
           onClick={() => running.update((on) => !on)}
         >
           {running() ? 'Stop' : `Change ${PER_SECOND} a second`}
         </button>
         <button
           type="button"
-          class="btn btn--on-pine"
+          class="btn btn--outline"
           onClick={change}
         >
           Change one

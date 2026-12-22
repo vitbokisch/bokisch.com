@@ -3,36 +3,37 @@ import type { BlogPost, BlogPostView } from '@pyreon/zero-content/blog'
 
 import { toPostLink } from '~/blog'
 import { PostTools } from '~/islands'
+import { PostCards, showDate } from '~/sections/Posts'
 import { usePostHead } from '~/shell/head'
-import { layout, space } from '~/theme/tokens'
-import { el } from '~/ui/bases'
-import { Band, Copy, Heading, Row, Stack, TextLink } from '~/ui/kit'
-import { PostRows, showDate } from '~/ui/Posts'
-import { Prose } from '~/ui/Prose'
+import { Backdrop, Cluster, Copy, el, Heading, Prose, Section, Stack, TextLink, Wrap } from '~/ui'
 
-const Measure = el
-  .config({ name: 'Measure' })
-  .attrs({ block: true, contentAlignX: 'block' })
-  .theme(() => ({
-    width: '100%',
-    maxWidth: layout.prose,
-    extendCss: `display: flex; flex-direction: column; gap: ${space[7]}px;`,
-  }))
+/** The reading column, centred. */
+const Column = el.config({ name: 'Column' }).theme((t) => ({
+  width: '100%',
+  maxWidth: t.layout.prose,
+  marginLeft: 'auto',
+  marginRight: 'auto',
+}))
 
 function PostHead(props: { post: BlogPost }) {
   const post = props.post
+  const date = post.date.toISOString().slice(0, 10)
 
   return (
-    <Stack
-      size="g5"
-      style="max-width: 900px;"
-    >
-      <Copy>
+    <Stack gap="l">
+      <Cluster gap="m">
         <TextLink href="/blog/">Writing</TextLink>
-      </Copy>
+        <Copy
+          tag="span"
+          size="small"
+          state="fog"
+        >
+          <time datetime={date}>{showDate(date)}</time>, {post.readingMinutes} min read
+        </Copy>
+      </Cluster>
       <Heading
         tag="h1"
-        size="page"
+        size="section"
       >
         {post.title}
       </Heading>
@@ -42,27 +43,6 @@ function PostHead(props: { post: BlogPost }) {
       >
         {post.description}
       </Copy>
-      <Row size="g4">
-        <Copy
-          state="fog"
-          size="small"
-        >
-          <time datetime={post.date.toISOString().slice(0, 10)}>
-            {showDate(post.date.toISOString().slice(0, 10))}
-          </time>
-          , {post.readingMinutes} min read
-        </Copy>
-        <For
-          each={post.tags}
-          by={(t) => t.slug}
-        >
-          {(t) => (
-            <Copy size="small">
-              <TextLink href={`${t.url}/`}>{t.name}</TextLink>
-            </Copy>
-          )}
-        </For>
-      </Row>
     </Stack>
   )
 }
@@ -75,34 +55,50 @@ export function BlogPostPage(view: BlogPostView) {
     .filter((p, i, all) => all.findIndex((o) => o.slug === p.slug) === i)
     .slice(0, 3)
     .map(toPostLink)
-    .map(({ title, href, date }) => ({ title, href, date }))
 
   return (
     <article>
-      <Band size="page">
-        <Stack size="g7">
-          <PostHead post={post} />
-          <Measure>
-            <Prose>{h(view.Content, null)}</Prose>
-            <PostTools />
+      <Section size="page">
+        <Backdrop variant="sweep" />
+        <Wrap>
+          <Stack gap="huge">
+            <Column>
+              <Stack gap="xxl">
+                <PostHead post={post} />
+                <Prose>{h(view.Content, null)}</Prose>
+                <PostTools />
+                <Cluster
+                  tag="nav"
+                  aria-label="Topics"
+                  gap="m"
+                >
+                  <For
+                    each={post.tags}
+                    by={(t) => t.slug}
+                  >
+                    {(t) => <TextLink href={`${t.url}/`}>{t.name}</TextLink>}
+                  </For>
+                </Cluster>
+              </Stack>
+            </Column>
             <Show when={() => more.length > 0}>
               <Stack
                 tag="nav"
-                size="g4"
+                gap="l"
                 aria-labelledby="more"
               >
                 <Heading
                   id="more"
-                  size="item"
+                  size="title"
                 >
                   More writing
                 </Heading>
-                <PostRows posts={more} />
+                <PostCards posts={more} />
               </Stack>
             </Show>
-          </Measure>
-        </Stack>
-      </Band>
+          </Stack>
+        </Wrap>
+      </Section>
     </article>
   )
 }

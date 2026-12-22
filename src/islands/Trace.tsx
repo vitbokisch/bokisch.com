@@ -18,7 +18,7 @@ const number = new Intl.NumberFormat('en')
  * that; it settles and stops drawing when nothing touches it.
  *
  * It is also the site's shortest demonstration of Pyreon. `line` is a signal,
- * the two `d` attributes and one text node read it, and this function body runs
+ * two `d` attributes read it, a text node counts it, and this function body runs
  * once however long the line moves.
  */
 export default function Trace() {

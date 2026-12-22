@@ -1,7 +1,7 @@
 ---
 title: One resume, five files
 description: My resume downloads as PDF, Word, Markdown, plain text and JSON, all generated from the data behind the web page. How it works, and where it fought back.
-date: 2026-12-22
+date: 2026-12-22T11:00:00Z
 tags: [Pyreon, Documents]
 cover: /og/one-resume-five-files.png
 coverAlt: One resume, five files

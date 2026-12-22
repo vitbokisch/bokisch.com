@@ -6,7 +6,7 @@ import { profile, SITE } from '~/content/profile'
 import { BlogList } from '~/pages/BlogList'
 import { BlogPostPage } from '~/pages/BlogPost'
 import { NotFound } from '~/pages/NotFound'
-import type { PostLink } from '~/ui/Posts'
+import type { PostLink } from '~/sections/Posts'
 
 /** /blog, from the markdown in src/content/blog. The route files each point at one page of it. */
 export const blog = defineBlog({

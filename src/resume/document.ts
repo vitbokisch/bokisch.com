@@ -35,16 +35,16 @@ import {
  */
 export type ResumeLayout = 'print' | 'flow'
 
-const INK = '#0E201B'
-const MIST = '#3A4D46'
-const PINE = '#2C5A49'
-const LINE = '#CBD5D0'
+const INK = '#101216'
+const MIST = '#474C56'
+const ACCENT = '#2438E8'
+const LINE = '#DADDE3'
 
 /** Roles that start a new PDF page, so none is split across two. A test checks the page count. */
 const PAGE_STARTS = new Set(['bootiq', 'spendee'])
 
-const SIZE = 9.5
-const DATE_COLUMN = 74
+const SIZE = 9
+const DATE_COLUMN = 72
 
 /**
  * The PDF renderer puts a fixed 8pt under every text block and has no option
@@ -59,14 +59,14 @@ const bullet = (text: string): DocNode =>
     children: [
       Column({
         width: 10,
-        children: Text({ size: SIZE, color: PINE, lineHeight: 1.25, children: '•' }),
+        children: Text({ size: SIZE, color: ACCENT, lineHeight: 1.25, children: '•' }),
       }),
       Column({ children: Text({ size: SIZE, color: MIST, lineHeight: 1.25, children: text }) }),
     ],
   })
 
 const printPoints = (points: readonly string[]): DocNode[] =>
-  points.flatMap((p, i) => (i === 0 ? [bullet(p)] : [pullUp(6), bullet(p)]))
+  points.flatMap((p, i) => (i === 0 ? [bullet(p)] : [pullUp(6.5), bullet(p)]))
 
 const roleNodes = (role: Role, layout: ResumeLayout): DocNode[] => {
   const title = `${role.title}, ${role.company}`
@@ -75,7 +75,7 @@ const roleNodes = (role: Role, layout: ResumeLayout): DocNode[] => {
     return [
       Heading({ level: 3, color: INK, children: title }),
       Text({
-        color: PINE,
+        color: ACCENT,
         bold: true,
         children: `${yearsOf(role)}${role.contract ? ' · Contract' : ''}`,
       }),
@@ -93,19 +93,19 @@ const roleNodes = (role: Role, layout: ResumeLayout): DocNode[] => {
           children: [
             Text({
               size: SIZE,
-              color: PINE,
+              color: ACCENT,
               bold: true,
               lineHeight: 1.25,
               children: yearsOf(role),
             }),
             ...(role.contract
-              ? [pullUp(7), Text({ size: 8.5, color: MIST, children: 'Contract' })]
+              ? [pullUp(7), Text({ size: 8, color: MIST, children: 'Contract' })]
               : []),
           ],
         }),
         Column({
           children: [
-            Text({ size: 11, color: INK, bold: true, lineHeight: 1.15, children: title }),
+            Text({ size: 10.5, color: INK, bold: true, lineHeight: 1.15, children: title }),
             pullUp(6),
             Text({ size: SIZE, color: MIST, italic: true, lineHeight: 1.25, children: role.about }),
             pullUp(4),
@@ -121,9 +121,9 @@ const heading = (text: string, layout: ResumeLayout): DocNode[] =>
   layout === 'print'
     ? [
         Divider({ color: LINE, thickness: 0.75 }),
-        Heading({ level: 5, color: PINE, children: text }),
+        Heading({ level: 5, color: ACCENT, children: text }),
       ]
-    : [Heading({ level: 2, color: PINE, children: text })]
+    : [Heading({ level: 2, color: ACCENT, children: text })]
 
 /** `label` in the date column, `text` beside it. */
 const fact = (label: string, text: string, layout: ResumeLayout, width = DATE_COLUMN): DocNode =>
@@ -134,7 +134,7 @@ const fact = (label: string, text: string, layout: ResumeLayout, width = DATE_CO
             width,
             children: Text({
               size: SIZE,
-              color: PINE,
+              color: ACCENT,
               bold: true,
               lineHeight: 1.25,
               children: label,
@@ -150,7 +150,7 @@ const tight = (nodes: DocNode[], layout: ResumeLayout): DocNode[] =>
 
 export function resumeDocument(layout: ResumeLayout) {
   const print = layout === 'print'
-  const link = (href: string, label: string) => Link({ href, color: PINE, children: label })
+  const link = (href: string, label: string) => Link({ href, color: ACCENT, children: label })
   const contacts = [
     link(`mailto:${profile.email}`, profile.email),
     link(SITE, profile.site),
@@ -165,7 +165,7 @@ export function resumeDocument(layout: ResumeLayout) {
     language: 'en',
     children: Page({
       size: 'A4',
-      margin: [40, 36, 40, 36],
+      margin: [34, 36, 26, 36],
       children: [
         Heading({ level: 1, color: INK, children: profile.name }),
         ...(print ? [pullUp(3)] : []),
@@ -179,12 +179,17 @@ export function resumeDocument(layout: ResumeLayout) {
           ? [
               Row({
                 gap: 8,
-                children: contacts.map((c) => Column({ width: 'auto', children: c })),
+                // The last one takes the rest of the line; at 'auto' it breaks inside its last word.
+                children: contacts.map((c, i) =>
+                  Column(
+                    i < contacts.length - 1 ? { width: 'auto', children: c } : { children: c },
+                  ),
+                ),
               }),
               Spacer({ height: -8 }),
             ]
           : contacts.map((c) => Text({ children: c }))),
-        Text({ size: print ? 10 : 12, color: MIST, lineHeight: 1.35, children: profile.summary }),
+        Text({ size: print ? 9.5 : 12, color: MIST, lineHeight: 1.35, children: profile.summary }),
 
         ...heading('Open source', layout),
         Section({ children: openSourceRoles.flatMap((r) => roleNodes(r, layout)) }),

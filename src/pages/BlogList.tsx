@@ -4,9 +4,9 @@ import type { BlogListView } from '@pyreon/zero-content/blog'
 import { toPostLink } from '~/blog'
 import { profile } from '~/content/profile'
 import { elsewhere } from '~/content/projects'
+import { PostCards, PostRows } from '~/sections/Posts'
 import { usePageHead } from '~/shell/head'
-import { Band, Copy, Heading, Row, Stack, TextLink } from '~/ui/kit'
-import { PostRows } from '~/ui/Posts'
+import { Backdrop, Cluster, Copy, Heading, Quiet, Section, Stack, TextLink, Wrap } from '~/ui'
 
 /** /blog, its further pages, and one tag's posts. */
 export function BlogList(view: BlogListView) {
@@ -23,69 +23,81 @@ export function BlogList(view: BlogListView) {
   })
 
   return (
-    <Band size="page">
-      <Stack size="g8">
-        <Stack size="g5">
-          <Heading
-            tag="h1"
-            size="page"
-          >
-            {name}
-          </Heading>
-          <Copy
-            size="lede"
-            state="mist"
-          >
-            {tag ? (
-              <TextLink href="/blog/">Back to all posts</TextLink>
-            ) : (
-              'Notes on shipping products and building frameworks. I write when I have something to show, usually with the numbers.'
-            )}
-          </Copy>
-          <Show when={() => !tag && view.tags.length > 0}>
-            <Row
-              tag="nav"
-              aria-label="Topics"
-              size="g4"
+    <Section size="page">
+      <Backdrop variant="sweep" />
+      <Wrap>
+        <Stack gap="huge">
+          <Stack gap="l">
+            <Heading
+              tag="h1"
+              size="page"
             >
-              <For
-                each={view.tags}
-                by={(t) => t.slug}
+              {tag ? (
+                <>
+                  Posts about <Quiet>{tag.name}</Quiet>
+                </>
+              ) : (
+                <>
+                  Writing, <br />
+                  <Quiet>with the numbers</Quiet>
+                </>
+              )}
+            </Heading>
+            <Copy
+              size="lede"
+              state="mist"
+            >
+              {tag ? (
+                <TextLink href="/blog/">Back to all posts</TextLink>
+              ) : (
+                'Notes on shipping products and building frameworks. I write when I have something to show.'
+              )}
+            </Copy>
+            <Show when={() => !tag && view.tags.length > 0}>
+              <Cluster
+                tag="nav"
+                aria-label="Topics"
+                gap="m"
               >
-                {(t) => <TextLink href={`${t.url}/`}>{t.name}</TextLink>}
-              </For>
-            </Row>
+                <For
+                  each={view.tags}
+                  by={(t) => t.slug}
+                >
+                  {(t) => <TextLink href={`${t.url}/`}>{t.name}</TextLink>}
+                </For>
+              </Cluster>
+            </Show>
+          </Stack>
+          <PostCards
+            posts={posts}
+            level="h2"
+          />
+          <Show when={() => view.pageCount > 1}>
+            <Cluster
+              tag="nav"
+              aria-label="Pages"
+              gap="l"
+            >
+              {view.page > 1 ? <TextLink href={page(view.page - 1)}>Newer posts</TextLink> : null}
+              <Copy
+                tag="span"
+                state="fog"
+              >
+                Page {view.page} of {view.pageCount}
+              </Copy>
+              {view.page < view.pageCount ? (
+                <TextLink href={page(view.page + 1)}>Older posts</TextLink>
+              ) : null}
+            </Cluster>
+          </Show>
+          <Show when={() => !tag && view.page === 1}>
+            <Stack gap="l">
+              <Heading size="title">From the Pyreon blog</Heading>
+              <PostRows posts={elsewhere} />
+            </Stack>
           </Show>
         </Stack>
-        <PostRows
-          posts={posts}
-          level="h2"
-        />
-        <Show when={() => view.pageCount > 1}>
-          <Row
-            tag="nav"
-            aria-label="Pages"
-            size="g5"
-          >
-            {view.page > 1 ? <TextLink href={page(view.page - 1)}>Newer posts</TextLink> : null}
-            <Copy
-              tag="span"
-              state="fog"
-            >
-              Page {view.page} of {view.pageCount}
-            </Copy>
-            {view.page < view.pageCount ? (
-              <TextLink href={page(view.page + 1)}>Older posts</TextLink>
-            ) : null}
-          </Row>
-        </Show>
-        <Show when={() => !tag && view.page === 1}>
-          <Stack size="g4">
-            <Heading size="item">From the Pyreon blog</Heading>
-            <PostRows posts={elsewhere} />
-          </Stack>
-        </Show>
-      </Stack>
-    </Band>
+      </Wrap>
+    </Section>
   )
 }

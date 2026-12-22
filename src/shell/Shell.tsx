@@ -3,171 +3,151 @@ import { For } from '@pyreon/core'
 import { useRoute } from '@pyreon/router'
 import { sheet } from '@pyreon/styler'
 
-import { nav, profile, socials } from '~/content/profile'
-import { PYREON_VERSION } from '~/content/projects'
-import { CopyEmail, SiteTools } from '~/islands'
-import { cssVars, font, layout, space } from '~/theme/tokens'
-import { ANCHOR, el, focusRing, type LinkAttrs, tone, txt } from '~/ui/bases'
-import { Band, Copy, Heading, Row, Stack, TextLink, Wrap } from '~/ui/kit'
+import { nav, profile } from '~/content/profile'
+import { SiteTools } from '~/islands'
+import { cssVars } from '~/theme/theme'
+import { ANCHOR, el, focusRing, Glyph, type LinkAttrs, txt, Wrap } from '~/ui'
+import { islandCss } from '~/ui/island-css'
 
-const Page = el
-  .config({ name: 'Page' })
-  .attrs({ block: true, contentAlignX: 'block' })
-  .theme((_t, m) => ({
-    minHeight: '100vh',
-    backgroundColor: tone(m, 'bg'),
-    color: tone(m, 'ink'),
-    fontFamily: font.sans,
-    extendCss: `overflow-x: clip; -webkit-font-smoothing: antialiased; ::selection { background: ${tone(m, 'selection')}; }`,
-  }))
+import { Contact } from './Contact'
+
+const Page = el.config({ name: 'Page' }).theme((t) => ({
+  minHeight: '100vh',
+  backgroundColor: t.color.bg,
+  color: t.color.ink,
+  fontFamily: t.font.sans,
+  extendCss: `overflow-x: clip; -webkit-font-smoothing: antialiased; ::selection { background: ${t.color.selection}; }`,
+}))
 
 const Main = el
   .config({ name: 'Main' })
-  .attrs({ tag: 'main', block: true, contentAlignX: 'block' })
-  .theme(() => ({ flexGrow: 1, minWidth: 0, extendCss: 'outline: none;' }))
+  .attrs({ tag: 'main' })
+  .theme(() => ({ minWidth: 0, extendCss: 'outline: none;' }))
 
 const SkipLink = txt
   .config({ name: 'SkipLink' })
   .attrs<LinkAttrs>({ tag: ANCHOR })
-  .theme((_t, m) => ({
-    position: 'absolute',
+  .theme((t) => ({
+    position: 'fixed',
     left: 16,
-    top: 8,
-    zIndex: 20,
-    padding: 12,
-    backgroundColor: tone(m, 'ink'),
-    color: tone(m, 'bg'),
+    top: 16,
+    zIndex: 40,
+    padding: 14,
+    borderRadius: t.radius.control,
+    backgroundColor: t.color.solid,
+    color: t.color.onSolid,
     extendCss:
       '&:not(:focus) { clip-path: inset(50%); width: 1px; height: 1px; padding: 0; overflow: hidden; }',
   }))
 
 const Header = el
   .config({ name: 'Header' })
-  .attrs({ tag: 'header', block: true, contentAlignX: 'block' })
-  .theme(() => ({ paddingTop: { xs: 14, md: 22 }, paddingBottom: { xs: 8, md: 22 } }))
-  .states((_t, m) => ({ field: { backgroundColor: tone(m, 'field'), color: tone(m, 'onField') } }))
-
-const Bar = el
-  .config({ name: 'Bar' })
-  .attrs({ block: true })
-  .theme(() => ({
-    display: 'grid',
-    alignItems: 'center',
-    gridTemplateColumns: '1fr auto',
-    extendCss: `@media (min-width: 768px) { grid-template-columns: 1fr auto auto; column-gap: ${space[6]}px; }`,
+  .attrs({ tag: 'header' })
+  .theme((t) => ({
+    position: 'fixed',
+    zIndex: 30,
+    top: 0,
+    left: 0,
+    right: 0,
+    backgroundColor: t.color.glass,
+    // Clear over the studio light, solid once the page scrolls under it. Without support it is always solid.
+    extendCss: `backdrop-filter: blur(16px); @supports (animation-timeline: scroll()) { animation: header-in linear both; animation-timeline: scroll(); animation-range: 0 120px; }`,
   }))
+
+const Bar = Wrap.config({ name: 'HeaderBar' }).theme({
+  display: 'flex',
+  flexDirection: 'row',
+  alignItems: 'center',
+  minHeight: { xs: 60, md: 76 },
+})
 
 const Mark = txt
   .config({ name: 'Mark' })
   .attrs<LinkAttrs>({ tag: ANCHOR })
-  .theme((_t, m) => ({
-    fontFamily: font.display,
-    fontWeight: 600,
-    fontSize: 21,
-    letterSpacing: '-.02em',
-    color: 'inherit',
+  .theme((t) => ({
+    display: 'inline-flex',
+    alignItems: 'center',
+    gap: 9,
+    minHeight: t.layout.tap,
+    marginRight: 'auto',
+    fontWeight: t.weight.bold,
+    fontSize: 17,
+    letterSpacing: '-.025em',
+    color: t.color.strong,
     textDecoration: 'none',
-    justifySelf: 'start',
-    borderRadius: 4,
-    focus: focusRing(m),
-    extendCss: `display: inline-flex; align-items: center; min-height: ${layout.tap}px;`,
+    whiteSpace: 'nowrap',
+    borderRadius: t.radius.small,
+    focus: focusRing(t),
+    // The name gives way to the links on a phone; the mark stays.
+    extendCss:
+      '& svg { width: 26px; height: 26px; } @media (max-width: 767.98px) { & > span:last-child { display: none; } }',
   }))
 
 const Nav = el
   .config({ name: 'Nav' })
-  .attrs({ tag: 'nav', block: true })
+  .attrs({ tag: 'nav' })
   .theme(() => ({
     display: 'flex',
     flexDirection: 'row',
+    alignItems: 'center',
+    justifyContent: 'flex-end',
+    marginRight: { xs: 0, md: 12 },
     gap: { xs: 0, md: 4 },
-    justifyContent: { xs: 'space-between', md: 'flex-end' },
-    extendCss:
-      '@media (max-width: 767.98px) { grid-row: 2; grid-column: 1 / -1; margin: 0 -10px; }',
   }))
 
 const NavLink = txt
   .config({ name: 'NavLink' })
   .attrs<LinkAttrs>({ tag: ANCHOR })
-  .theme((_t, m) => ({
-    paddingLeft: { xs: 10, md: 12 },
-    paddingRight: { xs: 10, md: 12 },
-    fontSize: 16,
-    fontWeight: 500,
-    color: 'inherit',
+  .theme((t) => ({
+    display: 'inline-flex',
+    alignItems: 'center',
+    minHeight: t.layout.tap,
+    paddingLeft: { xs: 9, md: 14 },
+    paddingRight: { xs: 9, md: 14 },
+    fontSize: { xs: 14.5, md: 15 },
+    fontWeight: t.weight.medium,
+    whiteSpace: 'nowrap',
+    color: t.color.mist,
     textDecoration: 'none',
-    borderRadius: 6,
-    focus: focusRing(m),
-    extendCss: `display: inline-flex; align-items: center; min-height: ${layout.tap}px; text-underline-offset: .35em; &:hover, &[aria-current] { text-decoration: underline; text-decoration-thickness: 2px; } &[aria-current] { text-decoration-color: ${tone(m, 'lamp')}; }`,
+    borderRadius: t.radius.small,
+    transition: 'color 160ms',
+    hover: { color: t.color.strong },
+    focus: { ...focusRing(t), outlineOffset: '-4px' },
+    extendCss: `&[aria-current] { color: ${t.color.strong}; background: linear-gradient(${t.color.accent}, ${t.color.accent}) center bottom 7px / 14px 2px no-repeat; } @media (max-width: 479.98px) { &[href='#contact'] { display: none; } } @media (max-width: 359.98px) { font-size: 13px; padding-inline: 6px; }`,
   }))
 
-const ContactLink = txt
-  .config({ name: 'ContactLink' })
-  .attrs<LinkAttrs>({ tag: ANCHOR })
-  .theme((_t, m) => ({
-    fontFamily: font.display,
-    fontWeight: 600,
-    fontSize: 'clamp(28px, 5.6vw, 76px)',
-    lineHeight: 1.05,
-    letterSpacing: '-.04em',
-    color: 'inherit',
-    borderRadius: 4,
-    extendCss: `text-decoration-thickness: .05em; text-underline-offset: .12em; &:hover { text-decoration-thickness: .09em; } &:focus-visible { outline: 3px solid ${tone(m, 'onLamp')}; outline-offset: 6px; }`,
-  }))
-
-function Contact() {
+/** Pyreon's gradient for SVG. Its marks in `Glyph` point at it. */
+function EmberGradient() {
   return (
-    <Band
-      tag="footer"
-      state="lamp"
-      id="contact"
+    <svg
+      width="0"
+      height="0"
+      aria-hidden="true"
+      style="position: absolute;"
     >
-      <Stack size="g8">
-        <Stack size="g5">
-          <Heading size="card">Tell me what you’re building.</Heading>
-          <Row size="g5">
-            <ContactLink href={`mailto:${profile.email}`}>{profile.email}</ContactLink>
-            <CopyEmail email={profile.email} />
-          </Row>
-        </Stack>
-        <Row
-          size="g5"
-          style="justify-content: space-between;"
-        >
-          <Row size="g5">
-            <For
-              each={socials}
-              by={(s) => s.id}
-            >
-              {(s) => (
-                <TextLink
-                  href={s.href}
-                  rel="me"
-                >
-                  {s.label}
-                </TextLink>
-              )}
-            </For>
-            <TextLink
-              href="/vit-bokisch.vcf"
-              download
-            >
-              Contact card
-            </TextLink>
-            <TextLink href="/blog/rss.xml">RSS</TextLink>
-          </Row>
-          <Copy size="small">
-            {profile.location}. Built with{' '}
-            <TextLink href="/open-source/#colophon">Pyreon {PYREON_VERSION}</TextLink>.
-          </Copy>
-        </Row>
-      </Stack>
-    </Band>
+      <defs>
+        <linearGradient id="ember">
+          <stop
+            offset="0"
+            stop-color="#FF1F8C"
+          />
+          <stop
+            offset=".55"
+            stop-color="#FF5E1A"
+          />
+          <stop
+            offset="1"
+            stop-color="#FFC83D"
+          />
+        </linearGradient>
+      </defs>
+    </svg>
   )
 }
 
 /** Skip link, header, main and the contact footer: every page renders in it. */
 export function Shell(props: { children?: VNodeChild }) {
-  sheet.injectRules([cssVars], 'site-tokens')
+  sheet.injectRules([cssVars, islandCss()], 'site-tokens')
   const route = useRoute()
   const path = route().path
 
@@ -175,34 +155,37 @@ export function Shell(props: { children?: VNodeChild }) {
 
   return (
     <Page>
+      <EmberGradient />
       <SkipLink href="#main">Skip to content</SkipLink>
-      <Header state={path === '/' ? 'field' : undefined}>
-        <Wrap>
-          <Bar>
-            <Mark
-              href="/"
-              aria-label={`${profile.name}, home`}
+      <Header>
+        <Bar>
+          <Mark
+            href="/"
+            aria-label={`${profile.name}, home`}
+          >
+            <Glyph
+              name="site"
+              size="small"
+            />
+            <span>{profile.name}</span>
+          </Mark>
+          <Nav aria-label="Main">
+            <For
+              each={nav}
+              by={(n) => n.href}
             >
-              {profile.name}
-            </Mark>
-            <Nav aria-label="Main">
-              <For
-                each={nav}
-                by={(n) => n.href}
-              >
-                {(n) => (
-                  <NavLink
-                    href={n.href}
-                    aria-current={current(n.href)}
-                  >
-                    {n.label}
-                  </NavLink>
-                )}
-              </For>
-            </Nav>
-            <SiteTools />
-          </Bar>
-        </Wrap>
+              {(n) => (
+                <NavLink
+                  href={n.href}
+                  aria-current={current(n.href)}
+                >
+                  {n.label}
+                </NavLink>
+              )}
+            </For>
+          </Nav>
+          <SiteTools />
+        </Bar>
       </Header>
       <Main
         id="main"

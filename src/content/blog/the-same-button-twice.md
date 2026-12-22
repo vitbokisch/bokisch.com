@@ -1,7 +1,7 @@
 ---
 title: The same button in React and in Pyreon
 description: Rocketstyle started as a React library in Vitus Labs and now also exists in Pyreon. What carried over, what changed, and why I keep both.
-date: 2026-12-22
+date: 2026-12-22T10:00:00Z
 tags: [Pyreon, Vitus Labs, Design systems]
 cover: /og/the-same-button-twice.png
 coverAlt: The same button in React and in Pyreon
@@ -54,7 +54,7 @@ import { init } from '@pyreon/ui-core'
 init({ cssVariables: { attribute: 'data-theme' } })
 ```
 
-This site uses that. One prerendered page serves both themes, and the toggle in the header flips that attribute.
+This site is built on the same idea: its theme names CSS variables instead of colours. One prerendered page serves both modes, and the toggle in the header flips that attribute.
 
 ## Why I keep both
 

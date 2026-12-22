@@ -1,10 +1,10 @@
 ---
-title: This site went from 99 KB of JavaScript to 36
+title: This site went from 99 KB of JavaScript to 37
 description: I rebuilt my personal site as static pages with a few interactive islands. What changed, what it weighs now, and what still ships.
-date: 2026-12-22
+date: 2026-12-22T12:00:00Z
 tags: [Pyreon, Performance]
 cover: /og/rebuilding-this-site.png
-coverAlt: This site went from 99 KB of JavaScript to 36
+coverAlt: This site went from 99 KB of JavaScript to 37
 ---
 
 My old site was a resume that behaved like an app. The server sent finished HTML, then the browser downloaded the router, the styling engine and every component, and ran all of it again so that a few buttons could work.
@@ -17,12 +17,12 @@ These are the bytes a first visit transfers, gzipped, measured in Chromium at 14
 
 | JavaScript | Before   | After   |
 | ---------- | -------- | ------- |
-| Home       | 99.2 KB  | 36.0 KB |
-| Resume     | 107.7 KB | 34.6 KB |
+| Home       | 99.2 KB  | 36.2 KB |
+| Resume     | 107.7 KB | 34.9 KB |
 
 The old figures come from the live site. The new ones come from the production build, served locally with gzip.
 
-The home page got more interactive in the process. It gained a moving line, a live price table, a command menu and copy buttons.
+The home page got more interactive in the process. It gained a moving line, a live price table, a button you can restyle, a command menu and copy buttons.
 
 ## One line does most of it
 
@@ -49,7 +49,7 @@ export const PriceDemo = island(() => import('./PriceDemo'), {
 
 ## What still ships
 
-Of the 36.0 KB, about 28 KB is Pyreon’s own runtime: signals, the DOM renderer and the code that hydrates islands. The islands themselves are small. The line on the home page is 1.3 KB.
+Of the 36.2 KB, about 28 KB is Pyreon’s own runtime: signals, the DOM renderer and the code that hydrates islands. The islands themselves are small. The line on the home page is 1.3 KB.
 
 So the framework is now most of the bill, which makes it the next place to look for savings.
 
@@ -57,4 +57,4 @@ So the framework is now most of the bill, which makes it the next place to look 
 
 Islands punish one habit. A click handler outside an island does nothing at all, and the page looks perfectly fine while it does nothing. I put every island in one file, [`src/islands/index.ts`](https://github.com/vitbokisch/bokisch.com/blob/main/src/islands/index.ts), so there is a single place to check what runs in the browser.
 
-If you have a content site that hydrates everything, count your interactive parts before you optimise anything else. I had five.
+If you have a content site that hydrates everything, count your interactive parts before you optimise anything else. I had six.

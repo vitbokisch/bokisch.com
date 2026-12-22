@@ -13,6 +13,11 @@ export const PriceDemo = island(() => import('./PriceDemo'), {
   hydrate: 'visible',
 })
 
+export const VariantDemo = island(() => import('./VariantDemo'), {
+  name: 'VariantDemo',
+  hydrate: 'visible',
+})
+
 export const CopyEmail = island(() => import('./CopyEmail'), {
   name: 'CopyEmail',
   hydrate: 'visible',

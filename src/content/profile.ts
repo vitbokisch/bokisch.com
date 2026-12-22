@@ -39,3 +39,11 @@ export const nav = [
   { href: '/resume/', label: 'Resume' },
   { href: '#contact', label: 'Contact' },
 ] as const
+
+/** The numbers under the hero. */
+export const facts = [
+  { value: '13+', label: 'years shipping web products' },
+  { value: '10', label: 'companies, from three founders to Series C' },
+  { value: '80+', label: 'packages in Pyreon, all on npm' },
+  { value: '15', label: 'packages in Vitus Labs, for React' },
+] as const

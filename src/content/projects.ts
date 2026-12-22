@@ -1,4 +1,5 @@
 import { dependencies } from '../../package.json'
+import type { GlyphName } from '../ui/glyph.tsx'
 
 /** The Pyreon release this site is built with. */
 export const PYREON_VERSION = dependencies['@pyreon/core']
@@ -7,47 +8,56 @@ export interface Project {
   name: string
   text: string
   href: string
+  glyph?: GlyphName
 }
 
 /** Pyreon's packages, by what you would reach for them to do. Descriptions follow the package docs. */
 export const pyreonParts: readonly Project[] = [
   {
     name: 'Reactivity and compiler',
+    glyph: 'reactivity',
     text: 'Signals, plus a JSX compiler that wires each one to the DOM node that reads it.',
     href: 'https://pyreon.dev/docs/reactivity',
   },
   {
     name: 'Zero',
+    glyph: 'zero',
     text: 'The full-stack framework: file routes, static pages, server rendering, islands and API routes.',
     href: 'https://pyreon.dev/docs/zero',
   },
   {
     name: 'Router',
+    glyph: 'router',
     text: 'Typed routes with loaders and guards, on the server and in the browser.',
     href: 'https://pyreon.dev/docs/router',
   },
   {
     name: 'Document',
+    glyph: 'document',
     text: 'One document tree, twenty output formats. It writes the resume files on this site.',
     href: 'https://pyreon.dev/docs/document',
   },
   {
     name: 'UI system',
+    glyph: 'design',
     text: 'Styler, rocketstyle, elements and unistyle: typed, themeable components, including the ones on this page.',
     href: 'https://pyreon.dev/docs/rocketstyle',
   },
   {
     name: 'Forms, tables, charts',
+    glyph: 'charts',
     text: 'The application layer, from validation and data fetching to canvas and SVG charts.',
     href: 'https://pyreon.dev/docs/package-catalog',
   },
   {
     name: 'Multiplatform',
+    glyph: 'native',
     text: 'The same TSX compiled to SwiftUI and Jetpack Compose. Experimental.',
     href: 'https://pyreon.dev/docs/multiplatform',
   },
   {
     name: 'Lint, MCP, Atlas',
+    glyph: 'mcp',
     text: 'Tools that check code as it is written, by people or by an AI assistant.',
     href: 'https://pyreon.dev/docs/mcp',
   },
@@ -85,6 +95,20 @@ export const vitusLabsParts: readonly Project[] = [
     href: 'https://vitus-labs.com/docs/tools-rolldown',
   },
 ]
+
+/** The bundle benchmark in Pyreon's BENCHMARKS.md, refreshed on 24 November 2026: gzipped KB. */
+export const bundleSizes = [
+  { label: 'Solid', value: 7.7 },
+  { label: 'Pyreon', value: 18.5, tone: 'ember' },
+  { label: 'React 19', value: 69.6 },
+] as const
+
+/** What one component file compiles to. */
+export const targets = [
+  { name: 'Web', note: 'Server, static, islands' },
+  { name: 'iOS', note: 'SwiftUI, experimental' },
+  { name: 'Android', note: 'Compose, experimental' },
+] as const
 
 /** Longer pieces published on the Pyreon blog. */
 export const elsewhere: readonly { title: string; href: string; date: string }[] = [
@@ -129,7 +153,7 @@ export const colophon: readonly { name: string; use: string }[] = [
     use: 'The signals behind the line on the home page and the price demo',
   },
   { name: '@pyreon/toast', use: 'The confirmation when you copy something' },
-  { name: '@pyreon/format', use: 'Dates' },
+  { name: '@pyreon/atlas', use: 'Stories for the design system, derived from its components' },
   {
     name: '@pyreon/lint',
     use: 'Checks the source in CI, with rules for signals, islands and static pages',

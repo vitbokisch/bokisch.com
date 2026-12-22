@@ -1,11 +1,11 @@
-import '~/theme/ui-init'
 import { useHead } from '@pyreon/head'
 import { RouterView } from '@pyreon/router'
 import { PyreonUI } from '@pyreon/ui-core'
 import { resolvedTheme } from '@pyreon/zero/theme'
 
 import { Shell } from '~/shell/Shell'
-import { color, siteTheme } from '~/theme/tokens'
+import { theme } from '~/theme/theme'
+import { color } from '~/theme/tokens'
 
 /**
  * Every page is static HTML. The browser hydrates the islands
@@ -31,7 +31,7 @@ export function layout() {
 
   return (
     <PyreonUI
-      theme={siteTheme}
+      theme={theme}
       mode={() => resolvedTheme()}
     >
       <Shell>

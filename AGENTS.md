@@ -10,6 +10,8 @@ The personal site, resume and blog of Vít Bokisch: https://bokisch.com. It is b
 | Everything CI checks           | `bun run check`                    |
 | Build, then serve the build    | `bun run build`, `bun run preview` |
 | Fix formatting and lint        | `bun run fix`                      |
+| Browse the design system       | `bun run atlas`                    |
+| Check every story              | `bun run atlas:check`              |
 | Redraw the share images        | `bun run share-images`             |
 | Check links to other sites too | `bun run check:links --external`   |
 
@@ -17,16 +19,36 @@ Use `bun run test` (vitest), never `bun test`.
 
 ## Where things live
 
-| Path                                  | What                                                                                   |
-| ------------------------------------- | -------------------------------------------------------------------------------------- |
-| `src/content/`                        | All facts and copy that appear in more than one place: profile, roles, projects, posts |
-| `src/resume/`                         | The resume as a `@pyreon/document` tree, and its renderer                              |
-| `src/islands/`                        | Everything that runs in the browser                                                    |
-| `src/pages/`, `src/ui/`, `src/shell/` | Static pages, the component kit, the page frame                                        |
-| `src/theme/tokens.ts`                 | Every colour, size and font                                                            |
-| `src/styles/site.css`                 | The page reset and the islands' styles                                                 |
-| `src/routes/`                         | Thin route files that point at `src/pages`                                             |
-| `plugins/`                            | Vite plugins: resume downloads, code snippets, code colours                            |
+| Path                       | What                                                                                   |
+| -------------------------- | -------------------------------------------------------------------------------------- |
+| `src/content/`             | All facts and copy that appear in more than one place: profile, roles, projects, posts |
+| `src/resume/`              | The resume as a `@pyreon/document` tree, and its renderer                              |
+| `src/islands/`             | Everything that runs in the browser                                                    |
+| `src/ui/`                  | The design system: rocketstyle components, each with a story in Atlas                  |
+| `src/theme/`               | `tokens.ts` has the raw colours, `theme.ts` the unistyle theme that components read    |
+| `src/sections/`            | Blocks that pages share: the two project exhibits, post cards and covers, the timeline |
+| `src/pages/`, `src/shell/` | Static pages, and the frame around them                                                |
+| `src/styles/site.css`      | The page reset and the islands' styles                                                 |
+| `src/routes/`              | Thin route files that point at `src/pages`                                             |
+| `plugins/`                 | Vite plugins: resume downloads, code snippets, code colours                            |
+
+## The design system
+
+Every component in `src/ui/` is a rocketstyle chain on `el` or `txt` from `src/ui/base.ts`. The axes mean the same everywhere:
+
+| Axis       | Question it answers                                                  |
+| ---------- | -------------------------------------------------------------------- |
+| `size`     | How big is it?                                                       |
+| `variant`  | What shape does it take?                                             |
+| `state`    | How much does it stand out?                                          |
+| `tone`     | Which project's colour does it wear? Only `ember`, for Pyreon's bar. |
+| `multiple` | Which modifiers does it add? Several can apply: `['flush', 'clip']`  |
+
+- Need a new look? Add a value to an axis. Do not pass `style`, and do not write CSS in a page.
+- Values come from the theme: `t.color.*`, `t.effect.*`, `t.spacing.*`, `t.text.*`. A number is fine where it is used once, a hex colour is not.
+- `extendCss` is for selectors and at-rules only.
+- Export new components from `src/ui/index.ts`. Atlas finds them by itself. If one renders nothing without content, add a scenario to `atlas.config.ts`.
+- `src/ui/island-css.ts` writes the Button's theme as `.btn` classes for islands. Change `buttonTheme` in `button.tsx` and both follow.
 
 ## Rules for this site
 
@@ -35,8 +57,8 @@ Use `bun run test` (vitest), never `bun test`.
 3. **Change a role in `src/content/work.ts` only.** The page, five downloads and the JSON-LD all read it. If the PDF grows, a test fails: adjust `PAGE_STARTS` in `src/resume/document.ts` so that no role splits across pages.
 4. **Links to pages end in a slash** (`/resume/`). GitHub Pages redirects the other form. `check:links` enforces it.
 5. **Images imported with `?optimize`** also need an import in `src/entry-client.ts`, or the files are missing from the build.
-6. **A new post** is `src/content/blog/<slug>.md` with `cover: /og/<slug>.png`. Run `bun run share-images` and commit the image.
-7. **Colours come from tokens**: `tone(m, 'ink')` in the kit, `var(--c-ink)` in CSS. The amber `lamp` is a fill with dark text on it, never a text colour on a light background.
+6. **A new post** is `src/content/blog/<slug>.md` with `cover: /og/<slug>.png`. Run `bun run share-images` and commit the image. Draw its card in `src/sections/Cover.tsx`, or it gets the site's mark.
+7. **Colours come from tokens**: `t.color.ink` in the kit, `var(--c-ink)` in `site.css`. The site is grey, black and white with one blue, `accent`. Pyreon's `ember` and Vitus Labs' `lime` belong to those projects: use them only inside an `Exhibit`. A test checks the contrast in both themes.
 
 ## Rules for the copy
 

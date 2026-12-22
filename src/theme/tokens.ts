@@ -1,12 +1,7 @@
 /**
- * Every colour, size and motion value on the site. Components read from here
- * and never write a hex or a pixel size of their own.
- *
- * A `Tone` differs between the light and the dark theme. The kit resolves it
- * with rocketstyle's `mode()` helper; under `cssVariables` mode that is one
- * custom property switched by `<html data-theme>`, so a theme change is a
- * single attribute write. The islands' plain CSS reads the same values as
- * `--c-<name>` (see `cssVars` below).
+ * The raw values of the design system. Components do not read this file: they
+ * read the theme (src/theme/theme.ts), which names these values by their job.
+ * The resume PDF and the share images do, because they cannot use CSS variables.
  */
 export interface Tone {
   readonly light: string
@@ -14,111 +9,92 @@ export interface Tone {
 }
 
 const t = (light: string, dark: string): Tone => ({ light, dark })
+const both = (value: string): Tone => t(value, value)
 
-/** The one saturated colour: a signal lamp. Always a fill with ink on it, never body text. */
-export const LAMP = '#FFB21A'
+/** The one colour of this site. Everything else is neutral. */
+const BLUE = '#2438E8'
 
 export const color = {
   /** Page canvas. */
-  bg: t('#EEF2EF', '#0C1714'),
-  /** Raised surface. */
-  surface: t('#FBFCFB', '#13221D'),
-  /** Recessed surface: code, tables. */
-  well: t('#E1E8E4', '#091210'),
-  /** The hero field: the sage the site has always had. */
-  field: t('#B9C6C0', '#152822'),
-  line: t('#CBD5D0', '#25382F'),
-  lineStrong: t('#93A49C', '#456055'),
+  bg: t('#F3F4F6', '#0E0F12'),
+  /** Cards. */
+  surface: t('#FFFFFF', '#15171B'),
+  /** One step up: chips, covers, hovered cells. */
+  raised: t('#E8EAEE', '#1D2025'),
+  /** Code. */
+  well: t('#FFFFFF', '#121417'),
+  /** The header, once the page scrolls under it. */
+  glass: t('rgba(243,244,246,.88)', 'rgba(14,15,18,.86)'),
+  line: t('#DADDE3', '#292C33'),
+  lineStrong: t('#B4B9C4', '#474C57'),
 
-  ink: t('#0E201B', '#E8F0EC'),
-  mist: t('#3A4D46', '#B2C2BB'),
-  fog: t('#54675F', '#8DA198'),
+  /** Headlines. */
+  strong: t('#101216', '#F6F7F9'),
+  /** Body text. */
+  ink: t('#1B1E24', '#E3E5EA'),
+  /** Secondary text. */
+  mist: t('#474C56', '#B6BBC5'),
+  /** Tertiary text: dates, captions, the quiet half of a headline. */
+  fog: t('#5F6571', '#9096A2'),
 
-  lamp: t(LAMP, LAMP),
-  /** Text and marks on top of the lamp colour. */
-  onLamp: t('#0E201B', '#0E201B'),
-  /** The lamp hue when it has to be small text. */
-  lampText: t('#7A4B00', '#FFC24D'),
-  /** Text on the hero field. */
-  onField: t('#0E201B', '#E8F0EC'),
-  onFieldMist: t('#23382F', '#B2C2BB'),
+  /** Blue as text, marks and focus rings. */
+  accent: t(BLUE, '#93A2FF'),
+  accentSoft: t('rgba(36,56,232,.08)', 'rgba(147,162,255,.12)'),
+  /** Blue as a surface, with its text. */
+  accentFill: both(BLUE),
+  accentHover: t('#1B2BC4', '#3A4DF2'),
+  onAccent: both('#FFFFFF'),
 
-  /** The Pyreon panel is pine in both themes. */
-  pine: t('#10271F', '#10271F'),
-  pineRaised: t('#183429', '#183429'),
-  pineLine: t('#2C4A3E', '#2C4A3E'),
-  onPine: t('#EAF1ED', '#EAF1ED'),
-  onPineMist: t('#A9BDB4', '#A9BDB4'),
+  /** The inverted button. */
+  solid: t('#14161A', '#F3F4F6'),
+  solidHover: t('#33373F', '#FFFFFF'),
+  onSolid: t('#FFFFFF', '#101216'),
 
-  selection: t('rgba(255,178,26,.45)', 'rgba(255,178,26,.35)'),
-  shadow: t('0 24px 48px -24px rgba(14,32,27,.28)', '0 24px 48px -20px rgba(0,0,0,.7)'),
+  /** The other bars in a comparison. */
+  bar: t('#C9CDD6', '#3A3E47'),
+  selection: t('rgba(36,56,232,.20)', 'rgba(147,162,255,.34)'),
+
+  /** The projects' own colours. They appear inside an `Exhibit`, nowhere else. */
+  ember: t('#B83A08', '#FF7A40'),
+  lime: t('#4A6700', '#C8FF3A'),
 } as const satisfies Record<string, Tone>
 
 export type ColorKey = keyof typeof color
 
-export const font = {
-  display:
-    "var(--pyreon-font-funnel-display, 'Funnel Display'), 'Funnel Display Fallback', ui-sans-serif, system-ui, sans-serif",
-  sans: "var(--pyreon-font-funnel-sans, 'Funnel Sans'), 'Funnel Sans Fallback', ui-sans-serif, system-ui, sans-serif",
-  mono: "var(--pyreon-font-geist-mono, 'Geist Mono'), 'Geist Mono Fallback', ui-monospace, SFMono-Regular, Menlo, monospace",
-} as const
+/** Whole CSS values that differ between the themes. */
+export const effect = {
+  /** Studio light: brightest where the portrait stands. */
+  studio: t(
+    'radial-gradient(62% 72% at 40% 44%, #F6F7F9 0, #E9EBEF 58%, #DDE0E6 100%)',
+    'radial-gradient(48% 64% at 40% 46%, #3B404B 0, #1D2026 58%, #0E0F12 100%)',
+  ),
+  /** The same light on pages without a portrait: it falls from above and fades out. */
+  sweep: t(
+    'linear-gradient(#DFE2E8, rgba(243,244,246,0))',
+    'linear-gradient(#24272F, rgba(14,15,18,0))',
+  ),
+  /** Pyreon's gradient, for its mark and its bar in a chart. */
+  emberFill: both('linear-gradient(95deg, #FF1F8C 0%, #FF5E1A 55%, #FFC83D 100%)'),
+  cardShadow: t('0 1px 2px rgba(16,18,22,.04)', 'none'),
+} as const satisfies Record<string, Tone>
 
-export const breakpoints = { xs: 0, sm: 576, md: 768, lg: 1024, xl: 1280 } as const
+export type EffectKey = keyof typeof effect
 
-/** Spacing in px, on a 4px grid. */
-export const space = {
-  1: 4,
-  2: 8,
-  3: 12,
-  4: 16,
-  5: 24,
-  6: 32,
-  7: 48,
-  8: 64,
-  9: 96,
-  10: 128,
-} as const
-
-export type SpaceKey = keyof typeof space
-
-export const radius = { small: 6, control: 10, panel: 20, pill: 999 } as const
-
-export const layout = {
-  max: 1200,
-  prose: 700,
-  gutter: { xs: 20, md: 40 },
-  tap: 44,
-} as const
-
-/** Fluid display sizes: clamp(min px, vw, max px). */
-const clamp = (min: number, vw: number, max: number) => `clamp(${min}px, ${vw}vw, ${max}px)`
-
-export const type = {
-  hero: { fontSize: clamp(32, 10.6, 124), lineHeight: 0.94, letterSpacing: '-.045em' },
-  page: { fontSize: clamp(40, 6, 84), lineHeight: 0.98, letterSpacing: '-.04em' },
-  section: { fontSize: clamp(30, 3.9, 52), lineHeight: 1.04, letterSpacing: '-.032em' },
-  item: { fontSize: clamp(24, 2.4, 32), lineHeight: 1.1, letterSpacing: '-.022em' },
-  card: { fontSize: 20, lineHeight: 1.25, letterSpacing: '-.012em' },
-  lede: { fontSize: clamp(18, 1.6, 21), lineHeight: 1.5 },
-  body: { fontSize: 17, lineHeight: 1.6 },
-  small: { fontSize: 15, lineHeight: 1.55 },
-  caption: { fontSize: 13.5, lineHeight: 1.5 },
-  code: { fontSize: 13.5, lineHeight: 1.7 },
-} as const
-
-export const motion = {
-  hover: '160ms cubic-bezier(.2,.7,.2,1)',
-} as const
-
-const vars = (mode: keyof Tone) =>
-  (Object.keys(color) as ColorKey[]).map((k) => `--c-${k}:${color[k][mode]}`).join(';')
-
-/** The tokens as custom properties, for the islands' plain stylesheet and markdown prose. */
-export const cssVars = `:root{--f-display:${font.display};--f-sans:${font.sans};--f-mono:${font.mono};${vars('light')}}[data-theme=dark]{${vars('dark')}}`
-
-/** The small object `<PyreonUI>` receives; the kit imports everything above directly. */
-export const siteTheme = {
-  rootSize: 16,
-  breakpoints,
-  fontFamily: { base: font.sans, mono: font.mono },
-} as const
+/**
+ * `data-theme="accent"` turns a section blue. Only the values that change are
+ * here; the components inside it stay the same.
+ */
+export const onBlue: Partial<Record<ColorKey, string>> = {
+  bg: BLUE,
+  surface: BLUE,
+  line: 'rgba(255,255,255,.28)',
+  lineStrong: 'rgba(255,255,255,.6)',
+  strong: '#FFFFFF',
+  ink: '#FFFFFF',
+  mist: '#E6E9FF',
+  fog: '#D3D9FF',
+  accent: '#FFFFFF',
+  solid: '#FFFFFF',
+  solidHover: '#E6E9FF',
+  onSolid: '#101216',
+}

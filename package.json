@@ -17,9 +17,11 @@
     "fix": "oxfmt && oxlint --fix && pyreon-lint --fix .",
     "doctor": "zero doctor",
     "test": "vitest run",
+    "atlas": "atlas dev . --dir src/ui",
+    "atlas:check": "atlas scan . --dir src/ui --no-write",
     "share-images": "PANGOCAIRO_BACKEND=fontconfig FONTCONFIG_FILE=$PWD/src/assets/fonts/fonts.conf bun scripts/share-images.ts",
     "check:links": "bun scripts/check-links.ts",
-    "check": "bun run lint && bun run typecheck && bun run test && bun run build && bun run check:links"
+    "check": "bun run lint && bun run typecheck && bun run test && bun run atlas:check && bun run build && bun run check:links"
   },
   "dependencies": {
     "@pyreon/a11y": "0.59.0",
@@ -46,8 +48,10 @@
     "@pyreon/zero-content": "0.59.0"
   },
   "devDependencies": {
+    "@pyreon/atlas": "0.59.0",
     "@pyreon/lint": "0.59.0",
     "@pyreon/mcp": "0.59.0",
+    "@pyreon/store": "0.59.0",
     "@pyreon/testing": "0.59.0",
     "@pyreon/vite-plugin": "0.59.0",
     "@pyreon/zero-cli": "0.59.0",

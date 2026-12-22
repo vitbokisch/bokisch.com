@@ -17,8 +17,8 @@ if (!process.versions['bun']) {
 }
 
 const FONTS = new URL('../assets/fonts/', import.meta.url)
-const REGULAR = 'FunnelSans-Regular.ttf'
-const SEMIBOLD = 'FunnelSans-SemiBold.ttf'
+const REGULAR = 'InstrumentSans-Regular.ttf'
+const SEMIBOLD = 'InstrumentSans-SemiBold.ttf'
 
 let fontsReady: Promise<void> | undefined
 

@@ -1,7 +1,8 @@
 /*
  * Two jobs: the page reset, and the islands. Islands render plain markup with
  * these classes, so none of the UI system's styling code reaches the browser.
- * Colours and fonts are the custom properties from src/theme/tokens.ts.
+ * Colours and fonts are the custom properties from src/theme/theme.ts, and
+ * `.btn` is generated from the Button component (src/ui/island-css.ts).
  */
 
 @layer base {
@@ -31,7 +32,7 @@
   }
 
   [id] {
-    scroll-margin-top: 24px;
+    scroll-margin-top: 96px;
   }
 
   @media (prefers-reduced-motion: reduce) {
@@ -45,6 +46,14 @@
       animation-duration: 0.01ms !important;
       transition-duration: 0.01ms !important;
     }
+  }
+}
+
+/* The header over a page that has not scrolled (src/shell/Shell.tsx). */
+@keyframes header-in {
+  from {
+    background-color: transparent;
+    backdrop-filter: blur(0);
   }
 }
 
@@ -75,29 +84,29 @@
   /* Header buttons */
   .tools {
     display: flex;
-    margin-right: -10px;
   }
 
   .tool {
     display: grid;
     place-items: center;
-    width: 44px;
+    width: 42px;
     height: 44px;
     padding: 0;
     border: 0;
-    border-radius: 10px;
+    border-radius: 99px;
     background: none;
-    color: inherit;
+    color: var(--c-mist);
     cursor: pointer;
+    transition: color 160ms;
   }
 
   .tool:hover {
-    background: color-mix(in srgb, currentColor 12%, transparent);
+    color: var(--c-strong);
   }
 
   .tool svg {
-    width: 22px;
-    height: 22px;
+    width: 21px;
+    height: 21px;
     fill: none;
     stroke: currentColor;
     stroke-width: 1.8;
@@ -110,79 +119,25 @@
     display: none;
   }
 
-  /* Buttons inside islands: the same shape as the kit's Button */
-  .btn {
-    display: inline-flex;
-    align-items: center;
-    justify-content: center;
-    min-height: 48px;
-    padding: 0 22px;
-    border: 1.5px solid transparent;
-    border-radius: 10px;
-    background: none;
-    color: inherit;
-    font: 600 16px/1 var(--f-sans);
-    cursor: pointer;
-    transition:
-      background-color 160ms,
-      border-color 160ms,
-      color 160ms;
-  }
-
-  .btn--lamp {
-    background: var(--c-lamp);
-    color: var(--c-onLamp);
-  }
-
-  .btn--lamp:hover {
-    background: var(--c-onPine);
-  }
-
-  .btn--on-pine {
-    border-color: var(--c-onPineMist);
-    color: var(--c-onPine);
-  }
-
-  .btn--on-pine:hover {
-    border-color: var(--c-onPine);
-    background: var(--c-onPine);
-    color: var(--c-pine);
-  }
-
-  .btn--on-lamp {
-    border-color: var(--c-onLamp);
-  }
-
-  .btn--on-lamp:hover {
-    background: var(--c-onLamp);
-    color: var(--c-lamp);
+  /* On the narrowest phones the theme switch lives in the command menu only. */
+  @media (max-width: 379.98px) {
+    .tool:nth-of-type(2) {
+      display: none;
+    }
   }
 
   .tool:focus-visible,
-  .btn:focus-visible,
   .trace a:focus-visible {
-    outline: 3px solid var(--c-lamp);
-    outline-offset: 3px;
+    outline: 2px solid var(--c-accent);
+    outline-offset: -3px;
+    border-radius: 99px;
   }
 
-  .btn--lamp:focus-visible {
-    outline-color: var(--c-onPine);
-  }
-
-  .btn--on-lamp:focus-visible {
-    outline-color: var(--c-onLamp);
-  }
-
-  [data-theme='light'] .tool:focus-visible {
-    outline-color: var(--c-ink);
-  }
-
-  /* The hero's line and the ground under it */
+  /* The hero's string and the ground under it */
   .trace {
     position: relative;
     z-index: 1;
     margin-top: -104px; /* 60px down to the line, 44px more of the portrait behind it */
-    color: var(--c-onPine);
     pointer-events: none;
   }
 
@@ -193,65 +148,63 @@
   }
 
   .trace__ground {
-    fill: var(--c-pine);
+    fill: var(--c-bg);
   }
 
   .trace__line {
     fill: none;
-    stroke: var(--c-lamp);
-    stroke-width: 4;
+    stroke: var(--c-accent);
+    stroke-width: 2.5;
     vector-effect: non-scaling-stroke;
   }
 
   .trace__note {
     display: flex;
     flex-wrap: wrap;
-    gap: 4px 24px;
-    justify-content: space-between;
-    margin: -1px 0 0;
-    padding: 0 max(20px, calc((100% - 1200px) / 2)) 28px;
-    background: var(--c-pine);
-    color: var(--c-onPineMist);
-    font-size: 15px;
+    gap: 2px 20px;
+    margin: -36px 0 0;
+    padding: 0 max(16px, calc((100% - 1240px) / 2));
+    color: var(--c-fog);
+    font-size: 14px;
     line-height: 1.55;
+    background: var(--c-bg);
     pointer-events: auto;
   }
 
   @media (min-width: 768px) {
     .trace__note {
-      padding-inline: max(40px, calc((100% - 1200px) / 2));
+      padding-inline: max(32px, calc((100% - 1240px) / 2));
     }
   }
 
   .trace__note b {
-    color: var(--c-lamp);
-    font-weight: 600;
+    color: var(--c-accent);
+    font-weight: 500;
     font-variant-numeric: tabular-nums;
   }
 
   .trace__note a {
-    color: var(--c-onPine);
-    text-underline-offset: 0.22em;
+    color: var(--c-mist);
+    text-underline-offset: 0.28em;
   }
 
   /* The price demo */
   .demo {
     display: grid;
     gap: 24px;
-    color: var(--c-onPine);
   }
 
   .demo__table {
     width: 100%;
     border-collapse: collapse;
-    font-size: 18px;
+    font-size: 17px;
     line-height: 1.3;
   }
 
   .demo__table th,
   .demo__table td {
-    padding: 13px 12px;
-    border-bottom: 1px solid var(--c-pineLine);
+    padding: 12px;
+    border-bottom: 1px solid var(--c-line);
   }
 
   .demo__table th {
@@ -262,8 +215,10 @@
 
   .demo__table td {
     width: 7ch;
+    padding-right: 0;
+    color: var(--c-strong);
     text-align: right;
-    font-weight: 600;
+    font-weight: 500;
     font-variant-numeric: tabular-nums;
   }
 
@@ -278,29 +233,131 @@
     display: flex;
     flex-direction: column-reverse;
     justify-content: flex-end;
+    gap: 4px;
   }
 
   .demo__stats dt {
-    color: var(--c-onPineMist);
+    color: var(--c-fog);
     font-size: 14px;
     line-height: 1.35;
   }
 
   .demo__stats dd {
     margin: 0;
-    font: 600 32px/1.1 var(--f-display);
-    letter-spacing: -0.02em;
+    color: var(--c-strong);
+    font: 500 34px/1 var(--f-sans);
+    letter-spacing: -0.045em;
     font-variant-numeric: tabular-nums;
   }
 
   .demo__actions {
     display: flex;
     flex-wrap: wrap;
-    gap: 12px;
+    gap: 10px;
   }
 
-  .demo__actions .btn--lamp {
-    min-width: 13em;
+  .demo__actions .btn--primary {
+    min-width: 12em;
+  }
+
+  /* The button demo */
+  .variants {
+    display: flex;
+    flex-direction: column;
+    height: 100%;
+  }
+
+  .variants__stage {
+    display: grid;
+    flex: 1;
+    place-items: center;
+    min-height: 220px;
+  }
+
+  .variants__stage .btn {
+    cursor: default;
+  }
+
+  .variants__code {
+    margin: 0;
+    padding: 14px clamp(24px, 3vw, 40px);
+    overflow-x: auto;
+    border-block: 1px solid var(--c-line);
+    color: var(--c-mist);
+    font: 13px/1.6 var(--f-mono);
+  }
+
+  .variants__code code {
+    font: inherit;
+  }
+
+  .variants__code b {
+    color: var(--c-accent);
+    font-weight: 400;
+  }
+
+  .variants__axes {
+    display: grid;
+    gap: 14px;
+    padding: 22px clamp(24px, 3vw, 40px) 30px;
+  }
+
+  .axis {
+    display: flex;
+    flex-wrap: wrap;
+    align-items: center;
+    gap: 6px;
+    min-width: 0;
+    margin: 0;
+    padding: 0;
+    border: 0;
+  }
+
+  .axis legend {
+    float: left;
+    width: 52px;
+    padding: 0;
+    color: var(--c-fog);
+    font-size: 14px;
+  }
+
+  .axis__option {
+    position: relative;
+    cursor: pointer;
+  }
+
+  .axis__option input {
+    position: absolute;
+    inset: 0;
+    margin: 0;
+    opacity: 0;
+    cursor: inherit;
+  }
+
+  .axis__option span {
+    display: block;
+    padding: 6px 13px;
+    border: 1px solid var(--c-line);
+    border-radius: 8px;
+    color: var(--c-mist);
+    font-size: 14.5px;
+    line-height: 1.4;
+  }
+
+  .axis__option:hover span {
+    border-color: var(--c-lineStrong);
+    color: var(--c-strong);
+  }
+
+  .axis__option input:checked + span {
+    border-color: var(--c-solid);
+    background: var(--c-solid);
+    color: var(--c-onSolid);
+  }
+
+  .axis__option input:focus-visible + span {
+    outline: 2px solid var(--c-accent);
+    outline-offset: 2px;
   }
 }
 
@@ -313,20 +370,21 @@ html .pcmd {
   --pcmd-fg: var(--c-ink);
   --pcmd-muted: var(--c-fog);
   --pcmd-border: var(--c-line);
-  --pcmd-active-bg: color-mix(in srgb, var(--c-lamp) 34%, var(--c-surface));
-  --pcmd-mark: var(--c-lamp);
-  --pcmd-radius: 16px;
+  --pcmd-active-bg: var(--c-accentSoft);
+  --pcmd-mark: var(--c-accent);
+  --pcmd-radius: 18px;
   font-family: var(--f-sans);
 }
 
 html .pcmd-mark {
-  color: var(--c-onLamp);
+  background: none;
+  color: var(--c-accent);
 }
 
 html .pcmd-header:focus-within {
   outline: 0;
-  border-color: var(--c-lamp);
-  box-shadow: 0 1px 0 var(--c-lamp);
+  border-color: var(--c-accent);
+  box-shadow: 0 1px 0 var(--c-accent);
 }
 
 html .pcmd-heading {
@@ -337,9 +395,9 @@ html .pcmd-heading {
 
 html .pyreon-toast {
   border-left: 0;
-  border-radius: 10px;
-  background: var(--c-ink);
-  color: var(--c-bg);
+  border-radius: 12px;
+  background: var(--c-solid);
+  color: var(--c-onSolid);
   font-family: var(--f-sans);
 }
 
@@ -349,7 +407,6 @@ html .pyreon-toast__dismiss {
 
 html .pyreon-toast__dismiss:hover {
   background: none;
-  color: var(--c-lamp);
 }
 
 @media print {

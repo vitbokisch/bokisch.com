@@ -41,23 +41,23 @@ const theme = (
   ],
 })
 
-/** Code on the site's own surfaces, in the site's own hues. Every pair is at least 4.5:1. */
+/** Neutral, with blue for the language and one warm tone for text. Each colour is at least 4.5:1 on its background. */
 export const codeLight = theme('site-light', 'light', {
-  bg: '#E1E8E4',
-  text: '#0E201B',
-  comment: '#4E6159',
-  keyword: '#1F5C46',
-  string: '#7A4B00',
-  call: '#0F4C75',
-  number: '#8A3A12',
+  bg: '#FFFFFF',
+  text: '#1B1E24',
+  comment: '#5F6571',
+  keyword: '#2438E8',
+  string: '#8A4B12',
+  call: '#101216',
+  number: '#2438E8',
 })
 
 export const codeDark = theme('site-dark', 'dark', {
-  bg: '#091210',
-  text: '#E8F0EC',
-  comment: '#8DA198',
-  keyword: '#7FD1AE',
-  string: '#FFC24D',
-  call: '#9CC9EC',
-  number: '#F2A477',
+  bg: '#121417',
+  text: '#D5D8DE',
+  comment: '#9096A2',
+  keyword: '#93A2FF',
+  string: '#E5B98A',
+  call: '#FFFFFF',
+  number: '#93A2FF',
 })

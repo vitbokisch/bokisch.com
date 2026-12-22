@@ -9,7 +9,7 @@ export interface Quote {
 
 export function PriceRow(props: { quote: Quote }) {
   const { name, price } = props.quote
-  props.quote.runs++ // stays at 1, however often the price changes
+  props.quote.runs++ // stays at 1 while prices change
 
   return (
     <tr>

@@ -101,3 +101,9 @@ tsconfig.tsbuildinfo
 
 # dotenv environment variables file
 .env
+
+# Atlas output
+atlas-catalog.json
+atlas-agent-guide.md
+atlas-dist
+atlas-snapshots

@@ -11,6 +11,7 @@ import {
   Copy,
   Grid,
   Heading,
+  Meter,
   Quiet,
   RowLink,
   Rows,
@@ -116,12 +117,13 @@ function Github() {
             size="lede"
             state="mist"
           >
-            Coding agents do a lot of my typing now, and you can see it in the numbers. They’re from{' '}
-            <TextLink href="https://github.com/vitbokisch">my profile</TextLink> on 22 December.
+            My contributions on GitHub, year by year. In 2026 coding agents do a lot of the typing,
+            and it shows.
           </Copy>
         </Grid>
+        <Meter items={github.years} />
         <Grid
-          columns={{ xs: 1, sm: 3 }}
+          columns={{ xs: 2, md: 4 }}
           gap="xl"
         >
           <For
@@ -136,6 +138,16 @@ function Github() {
             )}
           </For>
         </Grid>
+        <Copy
+          size="small"
+          state="fog"
+        >
+          Counted on 22 December 2026 for{' '}
+          <TextLink href="https://github.com/vitbokisch">my account</TextLink>, private repositories
+          included. A contribution is a commit, a pull request, an issue or a review. A pull request
+          usually counts twice, once as itself and once as its commit, and the lines include
+          generated files. It’s a fun fact, and it doesn’t say how good the code is.
+        </Copy>
       </Stack>
     </Band>
   )

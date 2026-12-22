@@ -59,9 +59,9 @@ const Row = el.config({ name: 'MeterRow' }).theme((t) => ({
 const Track = el.config({ name: 'MeterTrack' }).theme((t) => ({
   display: 'flex',
   flexDirection: 'row',
-  alignItems: 'center',
   justifyContent: 'flex-start',
   gap: t.spacing.xs,
+  extendCss: 'align-items: center;',
 }))
 
 const Bar = el
@@ -72,9 +72,10 @@ const Bar = el
     borderRadius: 4,
     backgroundColor: t.color.bar,
     extendCss:
-      'transform-origin: 0 50%; @media screen and (prefers-reduced-motion: no-preference) { @supports (animation-timeline: view()) { animation: grow-x cubic-bezier(.2, .7, .2, 1) backwards; animation-timeline: view(); animation-range: entry 100% cover 45%; } }',
+      'align-self: center; transform-origin: 0 50%; @media screen and (prefers-reduced-motion: no-preference) { @supports (animation-timeline: view()) { animation: grow-x cubic-bezier(.2, .7, .2, 1) backwards; animation-timeline: view(); animation-range: entry 100% cover 45%; } }',
   }))
   .params({ share: (n: number) => ({ width: `calc((100% - 72px) * ${n})` }) })
+  .states((t) => ({ accent: { backgroundColor: t.color.accent } }))
   .tones((t) => ({
     ember: { backgroundImage: t.effect.emberFill },
   }))
@@ -83,10 +84,12 @@ export interface Measure {
   label: string
   value: number
   tone?: 'ember'
+  /** The bar to look at. */
+  accent?: boolean
 }
 
 /** Values as bars on one scale. */
-export function Meter(props: { items: readonly Measure[]; unit: string }) {
+export function Meter(props: { items: readonly Measure[]; unit?: string }) {
   const max = Math.max(...props.items.map((i) => i.value))
 
   return (
@@ -99,7 +102,7 @@ export function Meter(props: { items: readonly Measure[]; unit: string }) {
           <Row>
             <Copy
               size="small"
-              state={i.tone ? 'strong' : 'mist'}
+              state={i.tone || i.accent ? 'strong' : 'mist'}
             >
               {i.label}
             </Copy>
@@ -107,13 +110,14 @@ export function Meter(props: { items: readonly Measure[]; unit: string }) {
               <Bar
                 share={i.value / max}
                 tone={i.tone}
+                state={i.accent ? 'accent' : undefined}
               />
               <Copy
                 variant="mono"
-                state={i.tone ? 'strong' : 'fog'}
+                state={i.tone || i.accent ? 'strong' : 'fog'}
                 tag="span"
               >
-                {i.value} {props.unit}
+                {i.value.toLocaleString('en')} {props.unit}
               </Copy>
             </Track>
           </Row>

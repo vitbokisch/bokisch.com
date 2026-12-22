@@ -144,13 +144,24 @@ export const elsewhere: readonly {
   },
 ]
 
-/** What my GitHub profile counted on `date`. Private repositories are in the first number. */
+/**
+ * What GitHub counted for my account by `date`, private repositories included.
+ * `years` and the first three facts are its contribution calendar. The lines are
+ * the additions and deletions of every pull request merged in 2026.
+ */
 export const github = {
   date: '2026-12-22',
+  years: [
+    { label: '2023', value: 579 },
+    { label: '2024', value: 1238 },
+    { label: '2025', value: 1292 },
+    { label: '2026', value: 21425, accent: true },
+  ],
   facts: [
-    { value: '21,420', label: 'contributions in 2026, up from 1,292 the year before' },
-    { value: '5,121', label: 'pull requests' },
-    { value: '241', label: 'days with at least one contribution' },
+    { value: '89', label: 'contributions on an average active day. In 2025 it was 8' },
+    { value: '241', label: 'active days, up from 171' },
+    { value: '385', label: 'contributions on the busiest day. In 2025 it was 22' },
+    { value: '5.1M', label: 'lines added or removed, in 5,567 merged pull requests' },
   ],
 } as const
 

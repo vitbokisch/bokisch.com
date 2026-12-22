@@ -63,13 +63,13 @@ export const roles: readonly Role[] = [
     id: 'ubiquiti',
     company: 'Ubiquiti',
     href: 'https://www.ui.com/',
-    title: 'Software Engineer',
+    title: 'Product Engineer',
     start: 2026,
     end: null,
     terms: 'employee',
     about:
       'The US company behind UniFi: networking and security hardware for homes and businesses, managed from one interface.',
-    headline: 'Software engineer at the company behind UniFi networking and security hardware.',
+    headline: 'Product engineer at the company behind UniFi networking and security hardware.',
     brief:
       'The company behind UniFi networking and security hardware. I work on the software, find what needs building or fixing, and get it done.',
     points: [

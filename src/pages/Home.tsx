@@ -112,9 +112,9 @@ function Hero() {
                 size="lede"
                 state="mist"
               >
-                I’m a software engineer at Ubiquiti. Before that I was a contractor for companies
-                like Exaforce, Mews, Spendee and STRV, sometimes leading the team. I also make
-                Pyreon, an open-source UI framework.
+                These days I work at Ubiquiti. Before that I was a contractor for companies like
+                Exaforce, Mews, Spendee and STRV, sometimes leading the team. I also make Pyreon, an
+                open-source UI framework.
               </Copy>
               <Cluster>
                 <Button

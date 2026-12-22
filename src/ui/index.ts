@@ -1,4 +1,5 @@
 export { ANCHOR, el, focusRing, type LinkAttrs, metal, txt, up } from './base'
+export { Arch, YearArch } from './arch'
 export { Backdrop } from './backdrop'
 export { Button } from './button'
 export {

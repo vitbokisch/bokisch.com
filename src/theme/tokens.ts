@@ -79,8 +79,13 @@ export const effect = {
   ),
   /** The soft round shadow behind the portrait. On dark it is light, or it would not show. */
   halo: t(
-    'radial-gradient(closest-side, rgba(58,65,77,.5) 0, rgba(74,82,95,.34) 38%, rgba(120,128,140,.13) 70%, rgba(120,128,140,0) 100%)',
-    'radial-gradient(closest-side, rgba(196,206,220,.32) 0, rgba(160,170,186,.18) 40%, rgba(120,130,146,.06) 70%, rgba(120,130,146,0) 100%)',
+    'radial-gradient(closest-side, rgba(58,65,77,.34) 0, rgba(74,82,95,.22) 38%, rgba(120,128,140,.08) 70%, rgba(120,128,140,0) 100%)',
+    'radial-gradient(closest-side, rgba(196,206,220,.2) 0, rgba(160,170,186,.11) 40%, rgba(120,130,146,.06) 70%, rgba(120,130,146,0) 100%)',
+  ),
+  /** The year's arch: platinum in January, copper by December. */
+  engraving: t(
+    'linear-gradient(90deg, #A3AAB5 0, #6F7783 38%, #7C6A66 60%, #8A4528 88%)',
+    'linear-gradient(90deg, #6B727D 0, #C3C9D2 40%, #D3B8AC 62%, #E8AC8E 88%)',
   ),
   /** Lifts a cut-out photo off the page. */
   lift: both('drop-shadow(0 0 1px rgba(16,18,21,.28)) drop-shadow(0 14px 34px rgba(16,18,21,.22))'),

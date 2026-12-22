@@ -10,7 +10,7 @@ import type { AtlasWrapperProps } from '@pyreon/atlas/core'
 import { h, type VNodeChild } from '@pyreon/core'
 import { PyreonUI } from '@pyreon/ui-core'
 
-import { bundleSizes } from './src/content/projects'
+import { bundleSizes, github } from './src/content/projects'
 import { cssVars, theme } from './src/theme/theme'
 import { Card, CellLink, Chip, Copy, ExhibitCell, Heading, RowLink } from './src/ui'
 import { islandCss } from './src/ui/island-css'
@@ -28,7 +28,10 @@ const devFonts = [
   face(600, new URL('./src/assets/fonts/InstrumentSans-SemiBold.ttf', import.meta.url)),
 ]
 
-const css = [...(import.meta.env?.PROD ? [] : devFonts), cssVars, islandCss()].join('')
+/** The drawing behind `Arch`. On the site these variables are in site.css. */
+const year = `:root{--year:url(${new URL('./src/assets/images/year.svg', import.meta.url).href});--drawn:180deg}`
+
+const css = [...(import.meta.env?.PROD ? [] : devFonts), cssVars, year, islandCss()].join('')
 
 /** The provider, the colour variables, and an element for `data-theme` to switch them on. */
 export function wrapper(props: AtlasWrapperProps): VNodeChild {
@@ -83,6 +86,22 @@ export const scenarios = {
     { name: 'Empty', args: { value: '0', label: 'packages' } },
   ],
   Meter: [{ name: 'Default', args: { items: bundleSizes, unit: 'KB' } }],
+  Arch: [{ name: 'Default', args: { size: 'chart' } }],
+  YearArch: [
+    {
+      name: 'Default',
+      args: {
+        value: github.years.at(-1)?.value.toLocaleString('en'),
+        label: 'contributions',
+        caption: 'One petal for each week of the year.',
+        alt: 'A year on GitHub, drawn as an arch',
+      },
+    },
+    {
+      name: 'Empty',
+      args: { value: '0', label: 'contributions', caption: '', alt: 'An arch without a total' },
+    },
+  ],
   Glyph: [{ name: 'Default', args: { name: 'pyreon' } }],
   CodeWindow: [{ name: 'Default', args: { file: 'line.ts', note: 'three lines', html: CODE } }],
   Card: [{ name: 'Default', args: { children: card } }],
@@ -184,7 +203,7 @@ const groups = {
     'ExhibitCell',
     'Backdrop',
   ],
-  Data: ['Stat', 'Meter', 'Chip', 'Glyph'],
+  Data: ['Stat', 'Meter', 'YearArch', 'Arch', 'Chip', 'Glyph'],
   Lists: ['Rows', 'RowLink'],
   Layout: ['Wrap', 'Section', 'Band', 'Stack', 'Cluster', 'Grid', 'Cell'],
 }

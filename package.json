@@ -19,6 +19,7 @@
     "test": "vitest run",
     "atlas": "atlas dev . --dir src/ui",
     "atlas:check": "atlas scan . --dir src/ui --no-write",
+    "year-arch": "bun scripts/year-arch.ts",
     "share-images": "PANGOCAIRO_BACKEND=fontconfig FONTCONFIG_FILE=$PWD/src/assets/fonts/fonts.conf bun scripts/share-images.ts",
     "check:links": "bun scripts/check-links.ts",
     "check": "bun run lint && bun run typecheck && bun run test && bun run atlas:check && bun run build && bun run check:links"

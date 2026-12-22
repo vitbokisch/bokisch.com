@@ -20,7 +20,10 @@ import {
   Stat,
   TextLink,
   Wrap,
+  YearArch,
 } from '~/ui'
+
+const thisYear = github.years[github.years.length - 1]!
 
 function Intro() {
   return (
@@ -121,9 +124,15 @@ function Github() {
             and it shows.
           </Copy>
         </Grid>
+        <YearArch
+          value={thisYear.value.toLocaleString('en')}
+          label="contributions"
+          caption="2026 from January to December, with one petal for each week. The busier the week, the longer the petal."
+          alt={`An arch of 52 petals, one for each week of 2026. They are short in January and February and long from March on. In total there were ${thisYear.value.toLocaleString('en')} contributions.`}
+        />
         <Meter items={github.years} />
         <Grid
-          columns={{ xs: 2, md: 4 }}
+          columns={{ xs: 2, md: 3 }}
           gap="xl"
         >
           <For
@@ -142,11 +151,12 @@ function Github() {
           size="small"
           state="fog"
         >
-          Counted on 22 December 2026 for{' '}
+          Counted on 23 December 2026 for{' '}
           <TextLink href="https://github.com/vitbokisch">my account</TextLink>, private repositories
-          included. A contribution is a commit, a pull request, an issue or a review. A pull request
-          usually counts twice, once as itself and once as its commit, and the lines include
-          generated files. It’s a fun fact, and it doesn’t say how good the code is.
+          included. A contribution is a commit, a pull request, an issue or a review, and a pull
+          request usually counts twice, once as itself and once as its commit. In some projects I
+          commit straight to main, so I count such a commit as one change, like a pull request. The
+          lines include generated files. It’s a fun fact, and it doesn’t say how good the code is.
         </Copy>
       </Stack>
     </Band>

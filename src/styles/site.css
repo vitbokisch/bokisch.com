@@ -74,6 +74,23 @@
   }
 }
 
+:root {
+  --year: url('../assets/images/year.svg');
+}
+
+/* The year's arch draws itself from January to December. */
+@property --drawn {
+  syntax: '<angle>';
+  inherits: false;
+  initial-value: 180deg;
+}
+
+@keyframes draw-year {
+  from {
+    --drawn: -14deg;
+  }
+}
+
 @keyframes enter-halo {
   from {
     opacity: 0;

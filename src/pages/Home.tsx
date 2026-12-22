@@ -13,6 +13,7 @@ import { PyreonExhibit } from '~/sections/PyreonExhibit'
 import { VitusLabsExhibit } from '~/sections/VitusLabsExhibit'
 import { personJsonLd, usePageHead } from '~/shell/head'
 import {
+  Arch,
   Backdrop,
   Band,
   Button,
@@ -54,7 +55,10 @@ const Words = el.config({ name: 'Words' }).theme((t) => ({
   justifyContent: 'flex-start',
   gap: { xs: t.spacing.l, xl: t.spacing.xl },
   paddingBottom: { xs: 0, md: UNDER + 48, xl: UNDER + 76 },
-  extendCss: 'align-self: end;',
+  position: 'relative',
+  zIndex: 1,
+  /** From the tablet up, the paragraph stays clear of the arch. */
+  extendCss: 'align-self: end; @media (min-width: 768px) { & > p { max-width: 51.2cqw; } }',
 }))
 
 const Title = txt
@@ -85,7 +89,7 @@ const Portrait = el.config({ name: 'Portrait' }).theme((t) => ({
   width: { xs: 'min(100%, 420px)', md: '44cqw' },
   marginLeft: { xs: 'auto', md: '-4cqw' },
   marginRight: { xs: 'auto', md: 0 },
-  extendCss: `align-self: end; justify-self: end; &::before { content: ''; position: absolute; left: 50%; bottom: -16%; width: 140%; height: 132%; translate: -50% 0; background: ${t.effect.halo}; pointer-events: none; } @media screen and (prefers-reduced-motion: no-preference) { &::before { animation: enter-halo 1.8s cubic-bezier(.16, 1, .3, 1) backwards; } & > * { animation: enter 1.2s 120ms cubic-bezier(.16, 1, .3, 1) backwards; } } & > * { position: relative; filter: ${t.effect.lift}; } & img { display: block; width: 100%; height: auto; }`,
+  extendCss: `align-self: end; justify-self: end; &::before { content: ''; position: absolute; left: 50%; bottom: -16%; width: 140%; height: 132%; translate: -50% 0; background: ${t.effect.halo}; pointer-events: none; } @media screen and (prefers-reduced-motion: no-preference) { &::before { animation: enter-halo 1.8s cubic-bezier(.16, 1, .3, 1) backwards; } & > :last-child { animation: enter 1.2s 120ms cubic-bezier(.16, 1, .3, 1) backwards; } } & > :last-child { position: relative; filter: ${t.effect.lift}; } & img { display: block; width: 100%; height: auto; }`,
 }))
 
 function Hero() {
@@ -134,6 +138,7 @@ function Hero() {
               </Cluster>
             </Words>
             <Portrait>
+              <Arch size="hero" />
               <Image
                 {...portrait}
                 alt="Vít Bokisch, smiling, in a white shirt"

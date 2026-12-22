@@ -68,5 +68,5 @@ export const facts = [
   { value: '13+', label: 'years shipping web products' },
   { value: '11', label: 'companies, from three-person startups to listed ones' },
   { value: '80+', label: 'packages in Pyreon, all on npm' },
-  { value: '5,000+', label: 'pull requests on GitHub in 2026' },
+  { value: '10,500+', label: 'changes merged on GitHub in 2026' },
 ] as const

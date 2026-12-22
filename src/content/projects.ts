@@ -145,23 +145,37 @@ export const elsewhere: readonly {
 ]
 
 /**
- * What GitHub counted for my account by `date`, private repositories included.
- * `years` and the first three facts are its contribution calendar. The lines are
- * the additions and deletions of every pull request merged in 2026.
+ * My account on GitHub, counted on `date`, private repositories included.
+ * `years`, `weeks` and the first three facts are its contribution calendar.
+ * `changes` are the pull requests merged in 2026 (5,571) and the commits that went
+ * to main without one (4,991). `commits` are the ones inside those pull requests,
+ * without merges, and the direct ones.
  */
 export const github = {
-  date: '2026-12-22',
+  date: '2026-12-23',
+  changes: 10562,
   years: [
     { label: '2023', value: 579 },
     { label: '2024', value: 1238 },
     { label: '2025', value: 1292 },
-    { label: '2026', value: 21425, accent: true },
+    { label: '2026', value: 21437, accent: true },
+  ],
+  /** Contributions in each week of 2026. The arch on the site is drawn from these. */
+  weeks: [
+    11, 15, 14, 37, 90, 88, 22, 19, 34, 131, 504, 958, 247, 206, 448, 295, 821, 143, 570, 947, 605,
+    1138, 634, 332, 716, 374, 902, 1032, 782, 436, 587, 351, 573, 147, 573, 546, 333, 161, 598, 613,
+    191, 261, 351, 281, 729, 477, 501, 411, 151, 346, 705, 0,
   ],
   facts: [
     { value: '89', label: 'contributions on an average active day. In 2025 it was 8' },
-    { value: '241', label: 'active days, up from 171' },
-    { value: '385', label: 'contributions on the busiest day. In 2025 it was 22' },
-    { value: '5.1M', label: 'lines added or removed, in 5,567 merged pull requests' },
+    { value: '242', label: 'active days, up from 171' },
+    { value: '392', label: 'contributions on the busiest day. In 2025 it was 22' },
+    {
+      value: '10,500+',
+      label: 'changes merged: 5,571 pull requests, and 4,991 commits straight to main',
+    },
+    { value: '18,000+', label: 'commits, counted before they were squashed' },
+    { value: '11.2M', label: 'lines added or removed in those changes' },
   ],
 } as const
 

@@ -1,6 +1,7 @@
 import { describe, expect, it } from 'vitest'
 
-import { color, type ColorKey, onBlue } from '../src/theme/tokens.ts'
+import { darkPalette, lightPalette } from '../plugins/code-theme.ts'
+import { color, type ColorKey, onGraphite } from '../src/theme/tokens.ts'
 import { islandCss } from '../src/ui/island-css.ts'
 
 const luminance = (hex: string): number => {
@@ -42,9 +43,20 @@ describe.each(['light', 'dark'] as const)('%s theme', (mode) => {
   })
 })
 
-describe('the blue section', () => {
+describe('the graphite section', () => {
   it.each(['strong', 'ink', 'mist', 'fog', 'accent'] as const)('%s is readable on it', (text) => {
-    expect(contrast(onBlue[text] as string, onBlue.bg as string)).toBeGreaterThanOrEqual(4.5)
+    expect(contrast(onGraphite[text] as string, onGraphite.bg as string)).toBeGreaterThanOrEqual(
+      4.5,
+    )
+  })
+})
+
+describe.each([
+  ['light', lightPalette],
+  ['dark', darkPalette],
+])('code in the %s theme', (_, { bg, ...words }) => {
+  it.each(Object.entries(words))('%s is readable', (_word, value) => {
+    expect(contrast(value, bg)).toBeGreaterThanOrEqual(4.5)
   })
 })
 

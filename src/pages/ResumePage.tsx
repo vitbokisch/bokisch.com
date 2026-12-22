@@ -2,8 +2,9 @@ import type { VNodeChild } from '@pyreon/core'
 import { For } from '@pyreon/core'
 
 import { profile } from '~/content/profile'
-import { education, languages, openSourceRoles, roles, skills } from '~/content/work'
+import { aiWork, education, languages, openSourceRoles, roles, skills } from '~/content/work'
 import { RESUME_BASE, resumeFiles } from '~/resume/files'
+import { Points } from '~/sections/Points'
 import { Timeline } from '~/sections/Timeline'
 import { personJsonLd, usePageHead } from '~/shell/head'
 import {
@@ -39,6 +40,7 @@ const Contents = el
   }))
 
 const FACTS = [
+  { href: '#ai', label: 'Working with AI' },
   { href: '#projects', label: 'Open source' },
   { href: '#experience', label: 'Experience' },
   { href: '#skills', label: 'Skills' },
@@ -217,6 +219,15 @@ function Resume() {
       <OnThisPage />
       <Stack gap="huge">
         <Block
+          id="ai"
+          title="Working with AI"
+        >
+          <Points
+            items={aiWork}
+            columns={2}
+          />
+        </Block>
+        <Block
           id="projects"
           title="Open source"
         >
@@ -250,13 +261,13 @@ export function ResumePage() {
     path: '/resume',
     title: `Resume: ${profile.name}`,
     description:
-      'Ten product roles since 2012, two open-source projects, and the same resume as PDF, Word, Markdown, plain text or JSON.',
+      'Eleven roles since 2012, two open-source projects, and daily work with AI agents. One page as PDF, Word, Markdown or plain text.',
     jsonLd: { '@type': 'ProfilePage', mainEntity: personJsonLd },
   })
 
   return (
     <Section size="page">
-      <Backdrop variant="sweep" />
+      <Backdrop />
       <Wrap>
         <Stack gap="huge">
           <Stack gap="xl">

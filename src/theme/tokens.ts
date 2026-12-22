@@ -11,48 +11,48 @@ export interface Tone {
 const t = (light: string, dark: string): Tone => ({ light, dark })
 const both = (value: string): Tone => t(value, value)
 
-/** The one colour of this site. Everything else is neutral. */
-const BLUE = '#2438E8'
+/** The lightest point of the contact section's dark metal. Text there is tested against it. */
+const GRAPHITE = '#2C3036'
 
 export const color = {
   /** Page canvas. */
-  bg: t('#F3F4F6', '#0E0F12'),
+  bg: t('#F1F2F4', '#0C0D0F'),
   /** Cards. */
-  surface: t('#FFFFFF', '#15171B'),
+  surface: t('#FAFAFB', '#141619'),
   /** One step up: chips, covers, hovered cells. */
-  raised: t('#E8EAEE', '#1D2025'),
+  raised: t('#E5E7EB', '#1D2024'),
   /** Code. */
-  well: t('#FFFFFF', '#121417'),
+  well: t('#FBFBFC', '#101215'),
   /** The header, once the page scrolls under it. */
-  glass: t('rgba(243,244,246,.88)', 'rgba(14,15,18,.86)'),
-  line: t('#DADDE3', '#292C33'),
-  lineStrong: t('#B4B9C4', '#474C57'),
+  glass: t('rgba(241,242,244,.9)', 'rgba(12,13,15,.88)'),
+  line: t('#D7DADF', '#282B30'),
+  lineStrong: t('#A9AEB7', '#4A4F57'),
 
   /** Headlines. */
-  strong: t('#101216', '#F6F7F9'),
+  strong: t('#101215', '#F6F7F9'),
   /** Body text. */
-  ink: t('#1B1E24', '#E3E5EA'),
+  ink: t('#1B1E22', '#E3E5E9'),
   /** Secondary text. */
-  mist: t('#474C56', '#B6BBC5'),
+  mist: t('#454A52', '#B3B8C0'),
   /** Tertiary text: dates, captions, the quiet half of a headline. */
-  fog: t('#5F6571', '#9096A2'),
+  fog: t('#5C626C', '#8F959F'),
 
-  /** Blue as text, marks and focus rings. */
-  accent: t(BLUE, '#93A2FF'),
-  accentSoft: t('rgba(36,56,232,.08)', 'rgba(147,162,255,.12)'),
-  /** Blue as a surface, with its text. */
-  accentFill: both(BLUE),
-  accentHover: t('#1B2BC4', '#3A4DF2'),
+  /** Copper as text, marks and focus rings. Everything else is platinum. */
+  accent: t('#8A4528', '#E8AC8E'),
+  accentSoft: t('rgba(138,69,40,.09)', 'rgba(232,172,142,.13)'),
+  /** Copper as a surface, with its text. */
+  accentFill: both('#8A4528'),
+  accentHover: both('#A05434'),
   onAccent: both('#FFFFFF'),
 
   /** The inverted button. */
-  solid: t('#14161A', '#F3F4F6'),
-  solidHover: t('#33373F', '#FFFFFF'),
-  onSolid: t('#FFFFFF', '#101216'),
+  solid: t('#15171A', '#F1F2F4'),
+  solidHover: t('#33373D', '#FFFFFF'),
+  onSolid: t('#FAFAFB', '#101215'),
 
   /** The other bars in a comparison. */
-  bar: t('#C9CDD6', '#3A3E47'),
-  selection: t('rgba(36,56,232,.20)', 'rgba(147,162,255,.34)'),
+  bar: t('#C6CAD1', '#3A3E45'),
+  selection: t('rgba(138,69,40,.2)', 'rgba(232,172,142,.3)'),
 
   /** The projects' own colours. They appear inside an `Exhibit`, nowhere else. */
   ember: t('#B83A08', '#FF7A40'),
@@ -63,38 +63,53 @@ export type ColorKey = keyof typeof color
 
 /** Whole CSS values that differ between the themes. */
 export const effect = {
-  /** Studio light: brightest where the portrait stands. */
-  studio: t(
-    'radial-gradient(62% 72% at 40% 44%, #F6F7F9 0, #E9EBEF 58%, #DDE0E6 100%)',
-    'radial-gradient(48% 64% at 40% 46%, #3B404B 0, #1D2026 58%, #0E0F12 100%)',
-  ),
-  /** The same light on pages without a portrait: it falls from above and fades out. */
+  /** Light from above, at the top of every page. */
   sweep: t(
-    'linear-gradient(#DFE2E8, rgba(243,244,246,0))',
-    'linear-gradient(#24272F, rgba(14,15,18,0))',
+    'linear-gradient(#E3E5E9, rgba(241,242,244,0))',
+    'linear-gradient(#17191D, rgba(12,13,15,0))',
+  ),
+  /** Brushed platinum, for the second line of the hero's headline. */
+  metal: t(
+    'linear-gradient(100deg, #3F454E 0, #7B838F 38%, #565D68 58%, #7B838F 82%, #4B515B 100%)',
+    'linear-gradient(100deg, #8D939C 0, #F4F6F9 36%, #A3AAB4 58%, #E3E7EC 80%, #8B919B 100%)',
+  ),
+  /** A narrow light that crosses the metal once. */
+  glint: both(
+    'linear-gradient(105deg, rgba(255,255,255,0) 42%, rgba(255,255,255,.85) 50%, rgba(255,255,255,0) 58%)',
+  ),
+  /** The soft round shadow behind the portrait. On dark it is light, or it would not show. */
+  halo: t(
+    'radial-gradient(closest-side, rgba(58,65,77,.5) 0, rgba(74,82,95,.34) 38%, rgba(120,128,140,.13) 70%, rgba(120,128,140,0) 100%)',
+    'radial-gradient(closest-side, rgba(196,206,220,.32) 0, rgba(160,170,186,.18) 40%, rgba(120,130,146,.06) 70%, rgba(120,130,146,0) 100%)',
+  ),
+  /** Lifts a cut-out photo off the page. */
+  lift: both('drop-shadow(0 0 1px rgba(16,18,21,.28)) drop-shadow(0 14px 34px rgba(16,18,21,.22))'),
+  /** The dark metal of the contact section. */
+  graphite: both(
+    `linear-gradient(115deg, #1B1D21 0, ${GRAPHITE} 30%, #1A1C20 56%, #282B31 80%, #15171A 100%)`,
   ),
   /** Pyreon's gradient, for its mark and its bar in a chart. */
   emberFill: both('linear-gradient(95deg, #FF1F8C 0%, #FF5E1A 55%, #FFC83D 100%)'),
-  cardShadow: t('0 1px 2px rgba(16,18,22,.04)', 'none'),
+  cardShadow: t('0 1px 2px rgba(16,18,21,.05)', 'none'),
 } as const satisfies Record<string, Tone>
 
 export type EffectKey = keyof typeof effect
 
 /**
- * `data-theme="accent"` turns a section blue. Only the values that change are
- * here; the components inside it stay the same.
+ * `data-theme="graphite"` turns a section to dark metal. Only the values that
+ * change are here; the components inside it stay the same.
  */
-export const onBlue: Partial<Record<ColorKey, string>> = {
-  bg: BLUE,
-  surface: BLUE,
-  line: 'rgba(255,255,255,.28)',
-  lineStrong: 'rgba(255,255,255,.6)',
+export const onGraphite: Partial<Record<ColorKey, string>> = {
+  bg: GRAPHITE,
+  surface: GRAPHITE,
+  line: 'rgba(255,255,255,.18)',
+  lineStrong: 'rgba(255,255,255,.45)',
   strong: '#FFFFFF',
   ink: '#FFFFFF',
-  mist: '#E6E9FF',
-  fog: '#D3D9FF',
-  accent: '#FFFFFF',
+  mist: '#D5DAE1',
+  fog: '#B9C0CA',
+  accent: '#F0BFA5',
   solid: '#FFFFFF',
-  solidHover: '#E6E9FF',
-  onSolid: '#101216',
+  solidHover: '#D5DAE1',
+  onSolid: '#101215',
 }

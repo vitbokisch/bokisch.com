@@ -24,7 +24,7 @@ export function BlogList(view: BlogListView) {
 
   return (
     <Section size="page">
-      <Backdrop variant="sweep" />
+      <Backdrop />
       <Wrap>
         <Stack gap="huge">
           <Stack gap="l">

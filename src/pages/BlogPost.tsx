@@ -66,7 +66,7 @@ export function BlogPostPage(view: BlogPostView) {
   return (
     <article>
       <Section size="page">
-        <Backdrop variant="sweep" />
+        <Backdrop />
         <Wrap>
           <Stack gap="huge">
             <Column>
@@ -100,7 +100,10 @@ export function BlogPostPage(view: BlogPostView) {
                 >
                   More writing
                 </Heading>
-                <PostCards posts={more} />
+                <PostCards
+                  posts={more}
+                  reveal
+                />
               </Stack>
             </Show>
           </Stack>

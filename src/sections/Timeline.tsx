@@ -15,7 +15,7 @@ const Line = el
     padding: 0,
     paddingLeft: { xs: 26, md: 40 },
     listStyle: 'none',
-    extendCss: `&::before { content: ''; position: absolute; left: 5px; top: 12px; bottom: 0; width: 1px; background: ${t.color.lineStrong}; }`,
+    extendCss: `&::before { content: ''; position: absolute; left: 5px; top: 12px; bottom: 0; width: 1px; background: ${t.color.lineStrong}; } @media screen and (prefers-reduced-motion: no-preference) { @supports (animation-timeline: view()) { &::after { content: ''; position: absolute; left: 5px; top: 12px; bottom: 0; width: 1px; background: ${t.color.accent}; transform-origin: 50% 0; animation: grow-y linear both; animation-timeline: view(); animation-range: entry 45% exit 45%; } } }`,
   }))
 
 const Entry = el

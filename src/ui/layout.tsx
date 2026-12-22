@@ -21,6 +21,8 @@ export const Section = el
     },
     /** The hero sets its own space, in proportion to its width. */
     hero: { paddingTop: { xs: 96, md: 120, xl: 84 } },
+    /** Follows a section that ends without space of its own. */
+    near: { paddingTop: { xs: t.spacing.xxl, md: t.spacing.huge } },
     /** Belongs to the section above it. */
     follow: { paddingTop: 0 },
   }))

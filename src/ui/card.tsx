@@ -1,4 +1,4 @@
-import { el, focusRing, type LinkAttrs, up } from './base'
+import { el, focusRing, type LinkAttrs, metal, up } from './base'
 import { Stack } from './layout'
 
 /** A bordered surface. */
@@ -23,6 +23,16 @@ export const Card = el
     panel: {
       padding: { xs: t.spacing.l, md: t.spacing.xxl },
       borderRadius: { xs: t.radius.card, md: t.radius.panel },
+    },
+  }))
+  .variants((t) => ({
+    /** Dark metal. Put `data-theme="graphite"` on it, so that the text inside follows. */
+    graphite: {
+      borderColor: t.color.line,
+      overflow: 'clip',
+      backgroundColor: t.color.bg,
+      color: t.color.ink,
+      extendCss: metal(t),
     },
   }))
 
@@ -129,7 +139,7 @@ export const RowLink = el
     textDecoration: 'none',
     borderRadius: t.radius.small,
     focus: focusRing(t),
-    extendCss: `${up(t, 'md')} { grid-template-columns: 140px minmax(0, 1fr); align-items: baseline; } & h3 { transition: color 160ms; } &:hover h3 { color: ${t.color.accent}; }`,
+    extendCss: `${up(t, 'md')} { grid-template-columns: 140px minmax(0, 1fr); align-items: baseline; } & h3 { transition: color 160ms, translate 420ms cubic-bezier(.16, 1, .3, 1); } &:hover h3 { color: ${t.color.accent}; translate: 6px 0; }`,
   }))
   .sizes((t) => ({
     small: { paddingTop: 12, paddingBottom: 12 },
@@ -142,7 +152,7 @@ export const RowLink = el
       gap: t.spacing.s,
       paddingTop: { xs: t.spacing.l, md: t.spacing.xl },
       paddingBottom: { xs: t.spacing.l, md: t.spacing.xl },
-      extendCss: `${up(t, 'md')} { grid-template-columns: 140px minmax(0, 6fr) minmax(0, 7fr); align-items: baseline; } & h3 { transition: color 160ms; } &:hover h3 { color: ${t.color.accent}; }`,
+      extendCss: `${up(t, 'md')} { grid-template-columns: 140px minmax(0, 6fr) minmax(0, 7fr); align-items: baseline; } & h3 { transition: color 160ms, translate 420ms cubic-bezier(.16, 1, .3, 1); } &:hover h3 { color: ${t.color.accent}; translate: 6px 0; }`,
     },
   }))
 
@@ -157,7 +167,8 @@ export const Exhibit = el
     display: 'grid',
     gridTemplateColumns: 'repeat(12, minmax(0, 1fr))',
     gap: 1,
-    overflow: 'hidden',
+    // Not `hidden`: the bars inside follow the page's scroll position.
+    overflow: 'clip',
     borderRadius: { xs: t.radius.card, md: t.radius.panel },
     border: '1px solid',
     borderColor: t.color.line,

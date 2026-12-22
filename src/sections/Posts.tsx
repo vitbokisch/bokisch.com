@@ -30,7 +30,12 @@ function Day(props: { date: string }) {
 }
 
 /** Posts as cards with a drawn cover. */
-export function PostCards(props: { posts: readonly PostLink[]; level?: 'h2' | 'h3' }) {
+export function PostCards(props: {
+  posts: readonly PostLink[]
+  level?: 'h2' | 'h3'
+  /** For cards below the first screen: they arrive as you scroll. */
+  reveal?: boolean
+}) {
   return (
     <Grid
       tag="ul"
@@ -38,6 +43,7 @@ export function PostCards(props: { posts: readonly PostLink[]; level?: 'h2' | 'h
       columns={{ xs: 1, md: 2, lg: 3 }}
       gap="l"
       rowGap="xxl"
+      data-reveal-each={props.reveal ? 'row' : undefined}
     >
       <For
         each={props.posts}
@@ -77,9 +83,9 @@ export function PostCards(props: { posts: readonly PostLink[]; level?: 'h2' | 'h
 }
 
 /** Posts as plain rows: the date and the title. */
-export function PostRows(props: { posts: readonly PostLink[] }) {
+export function PostRows(props: { posts: readonly PostLink[]; reveal?: boolean }) {
   return (
-    <Rows>
+    <Rows data-reveal-each={props.reveal ? '' : undefined}>
       <For
         each={props.posts}
         by={(p) => p.href}

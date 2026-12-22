@@ -48,8 +48,8 @@ export default defineConfig({
       favicon: {
         source: 'src/assets/favicon/mark.svg',
         name: profile.name,
-        themeColor: '#0E0F12',
-        backgroundColor: '#0E0F12',
+        themeColor: '#0C0D0F',
+        backgroundColor: '#0C0D0F',
       },
       seo: {
         // GitHub Pages serves directories, so every listed URL ends in a slash.

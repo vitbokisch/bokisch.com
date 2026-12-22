@@ -51,6 +51,7 @@ const headline = async (value: string, size: number) => {
       bold: true,
       spacing: -size * 0.045,
     })
+
     return { input, height: (await sharp(input).metadata()).height ?? 0 }
   }
   let best = await at(WIDTH - 2 * MARGIN)
@@ -72,12 +73,18 @@ const svg = (body: string) =>
     `<svg xmlns="http://www.w3.org/2000/svg" width="${WIDTH}" height="${HEIGHT}">${body}</svg>`,
   )
 
-/** The studio light of the hero, dark theme. */
-const backdrop = svg(`<defs>
-  <radialGradient id="light" gradientUnits="userSpaceOnUse" cx="470" cy="290" r="640" gradientTransform="matrix(1 0 0 .7 0 87)">
-    <stop offset="0" stop-color="#3B404B"/><stop offset=".58" stop-color="#1D2026"/><stop offset="1" stop-color="${color.bg.dark}"/>
+/** Dark metal, like the contact section. */
+const backdrop = svg(`<defs><linearGradient id="metal" x1="0" y1="0" x2="1" y2=".55">
+    <stop offset="0" stop-color="#1B1D21"/><stop offset=".3" stop-color="#2C3036"/><stop offset=".56" stop-color="#1A1C20"/><stop offset=".8" stop-color="#282B31"/><stop offset="1" stop-color="#15171A"/>
+  </linearGradient></defs>
+  <rect width="100%" height="100%" fill="url(#metal)"/>`)
+
+/** The soft light behind the portrait. */
+const halo =
+  svg(`<defs><radialGradient id="halo" gradientUnits="userSpaceOnUse" cx="950" cy="330" r="380">
+    <stop offset="0" stop-color="#C4CEDC" stop-opacity=".34"/><stop offset=".45" stop-color="#A0AABA" stop-opacity=".17"/><stop offset="1" stop-color="#78828F" stop-opacity="0"/>
   </radialGradient></defs>
-  <rect width="100%" height="100%" fill="url(#light)"/>`)
+  <rect width="100%" height="100%" fill="url(#halo)"/>`)
 
 /** The line, and the ground that hides everything below it. */
 const ground = svg(`<path d="${LINE}V${HEIGHT}H0Z" fill="${color.bg.dark}"/>
@@ -101,12 +108,13 @@ async function drawSite() {
   const [name, ship, build, photo] = await Promise.all([
     text(profile.name, { size: 34, fill: color.strong.dark, width: 700, spacing: -0.7 }),
     text('I ship products.', { ...line, fill: color.strong.dark }),
-    text('I build frameworks.', { ...line, fill: color.fog.dark }),
+    text('I build frameworks.', { ...line, fill: '#B9C0CA' }),
     sharp(join(root, 'src/assets/images/vit-profile.png')).resize({ width: 470 }).png().toBuffer(),
   ])
   const { height = 0 } = await sharp(photo).metadata()
 
   await draw(join(root, 'public/og.png'), [
+    { input: halo, left: 0, top: 0 },
     { input: photo, left: WIDTH - 470 - 14, top: HORIZON - height + 8 },
     { input: name, left: MARGIN, top: 178 },
     { input: ship, left: MARGIN, top: 252 },

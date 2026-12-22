@@ -11,7 +11,7 @@ export function NotFound() {
 
   return (
     <Section size="page">
-      <Backdrop variant="sweep" />
+      <Backdrop />
       <Wrap>
         <Stack gap="l">
           <Numeral

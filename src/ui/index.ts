@@ -1,4 +1,4 @@
-export { ANCHOR, el, focusRing, type LinkAttrs, txt, up } from './base'
+export { ANCHOR, el, focusRing, type LinkAttrs, metal, txt, up } from './base'
 export { Backdrop } from './backdrop'
 export { Button } from './button'
 export {

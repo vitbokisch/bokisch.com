@@ -39,17 +39,27 @@ The fifth format, JSON, follows the [JSON Resume](https://jsonresume.org) schema
 
 ## Where it fought back
 
-I maintain this package, and using it for something real turned up four problems:
+I maintain this package, and using it for something real turned up six problems:
 
 - **PDF export failed under Node.** An import was missing its `.js` extension. Bun resolves that and Node doesn’t, and the error said the PDF library wasn’t installed. It was.
 - **PDF list items are always 12 points.** There is no size option, which is too large for a dense resume.
-- **The space under a paragraph is fixed at 8 points.** Bullets end up as far apart as paragraphs.
+- **The space under a paragraph is fixed at 8 points.** Two lines that belong together end up as far apart as two paragraphs.
+- **Four page margins are read in an unusual order.** I wrote them as in CSS: top, right, bottom, left. The PDF renderer takes them as left, top, right, bottom, so my text ran further to the right than it should.
+- **A divider is always 515 points wide.** That’s right for one page width and one pair of margins.
 - **A missing format is easy to ship.** Contact links that sat side by side in the PDF ran together into one long word in Markdown.
 
-The first three are worked around on this site, with a comment at each spot. They belong in the package.
+This site works around the first five, with a comment at each spot. The fixes belong in the package.
+
+## Three pages, then one
+
+The first version listed everything I’d done at every job. It came to three pages, and it was complete and tiring.
+
+The downloads are now one page. Each role gets a line or two: what the company was and what came of my work. The full list stays on the web page, where scrolling costs nothing, and in the JSON file.
+
+Getting there was mostly writing. The layout only had to stop wasting space: dates, roles and results sit in three columns, and the contacts moved up beside my name.
 
 ## One tree wasn’t quite enough
 
-I wanted a single layout for every format and ended up with two. The PDF puts dates in a left column and packs the bullets tightly. Word, Markdown and plain text get ordinary headings and lists, because that’s what those formats are good at.
+I wanted a single layout for every format and ended up with two. The PDF gets the columns. Word, Markdown and plain text get ordinary headings and paragraphs, because that’s what those formats are good at.
 
-The content is still shared. Only the arrangement differs, and a test checks that every employer appears in every file.
+The content is still shared. Only the arrangement differs. One test checks that every employer appears in every file, and another that the PDF is still one page.

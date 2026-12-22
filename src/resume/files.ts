@@ -5,7 +5,7 @@ import { education, languages, openSourceRoles, roles, skills } from '../content
 export const RESUME_BASE = '/resume/vit-bokisch-resume'
 
 export const resumeFiles = [
-  { ext: 'pdf', label: 'PDF', hint: 'To print or attach', type: 'application/pdf' },
+  { ext: 'pdf', label: 'PDF', hint: 'One page, to attach', type: 'application/pdf' },
   {
     ext: 'docx',
     label: 'Word',
@@ -27,7 +27,7 @@ export const resumeFiles = [
   {
     ext: 'json',
     label: 'JSON Resume',
-    hint: 'For tools and scripts',
+    hint: 'The full history',
     type: 'application/json; charset=utf-8',
   },
 ] as const

@@ -2,10 +2,12 @@ import { For } from '@pyreon/core'
 import { Image } from '@pyreon/zero'
 
 import portrait from '~/assets/images/vit-profile.png?optimize'
-import { facts, profile } from '~/content/profile'
+import { facts, hireHref, profile, services } from '~/content/profile'
 import { elsewhere } from '~/content/projects'
 import { roles, yearsOf } from '~/content/work'
 import { Trace } from '~/islands'
+import { AiPanel } from '~/sections/AiWork'
+import { Points } from '~/sections/Points'
 import { type PostLink, PostCards, PostRows } from '~/sections/Posts'
 import { PyreonExhibit } from '~/sections/PyreonExhibit'
 import { VitusLabsExhibit } from '~/sections/VitusLabsExhibit'
@@ -77,10 +79,14 @@ const Name = txt
     marginBottom: { xs: t.spacing.m, xl: t.spacing.l },
   }))
 
-const Portrait = el.config({ name: 'Portrait' }).theme({
-  extendCss:
-    'align-self: end; justify-self: end; width: min(100%, 400px); & img { display: block; width: 100%; height: auto; } @media (min-width: 768px) { width: 44cqw; margin-left: -4cqw; }',
-})
+/** A cut-out photo that stands on the line, with a soft round shadow behind it. */
+const Portrait = el.config({ name: 'Portrait' }).theme((t) => ({
+  position: 'relative',
+  width: { xs: 'min(100%, 420px)', md: '44cqw' },
+  marginLeft: { xs: 'auto', md: '-4cqw' },
+  marginRight: { xs: 'auto', md: 0 },
+  extendCss: `align-self: end; justify-self: end; &::before { content: ''; position: absolute; left: 50%; bottom: -16%; width: 140%; height: 132%; translate: -50% 0; background: ${t.effect.halo}; pointer-events: none; } @media screen and (prefers-reduced-motion: no-preference) { &::before { animation: enter-halo 1.8s cubic-bezier(.16, 1, .3, 1) backwards; } & > * { animation: enter 1.2s 120ms cubic-bezier(.16, 1, .3, 1) backwards; } } & > * { position: relative; filter: ${t.effect.lift}; } & img { display: block; width: 100%; height: auto; }`,
+}))
 
 function Hero() {
   return (
@@ -88,34 +94,34 @@ function Hero() {
       size="hero"
       multiple={['flush', 'clip']}
     >
-      <Backdrop variant="studio" />
+      <Backdrop />
       <Wrap>
         <Frame>
           <Stage>
-            <Words>
-              <Title>
+            <Words data-enter="late">
+              <Title data-enter>
                 <Name>
                   Vít Bokisch, <Quiet>product engineer in Prague</Quiet>
                 </Name>
                 <span>I ship products.</span>
                 <span>
-                  <Quiet>I build frameworks.</Quiet>
+                  <Quiet variant="metal">I build frameworks.</Quiet>
                 </span>
               </Title>
               <Copy
                 size="lede"
                 state="mist"
               >
-                I’ve built web apps for Exaforce, Mews, Spendee, Samba.ai and STRV, and I created
-                Pyreon, an open-source UI framework.
+                I build software at Ubiquiti. Before that I worked for Exaforce, Mews, Spendee,
+                Samba.ai and STRV, and I created Pyreon, an open-source UI framework.
               </Copy>
               <Cluster>
                 <Button
                   state="primary"
                   size="large"
-                  href={`mailto:${profile.email}`}
+                  href={hireHref}
                 >
-                  Email me
+                  Hire me
                 </Button>
                 <Button
                   state="outline"
@@ -130,7 +136,7 @@ function Hero() {
               <Image
                 {...portrait}
                 alt="Vít Bokisch, smiling, in a white shirt"
-                sizes="(min-width: 1280px) 546px, (min-width: 768px) 44vw, 400px"
+                sizes="(min-width: 1280px) 546px, (min-width: 768px) 44vw, 420px"
                 priority
                 fit="contain"
               />
@@ -168,13 +174,73 @@ function Facts() {
   )
 }
 
-function OpenSource() {
+function Services() {
   return (
-    <Band aria-labelledby="open-source">
+    <Band
+      size="near"
+      aria-labelledby="services"
+    >
       <Stack gap="xxl">
         <Grid
           variant="split"
           multiple="bottom"
+          data-reveal
+        >
+          <Heading
+            id="services"
+            size="section"
+          >
+            <Quiet>What you can</Quiet> hire me for
+          </Heading>
+          <Stack gap="l">
+            <Copy
+              size="lede"
+              state="mist"
+            >
+              I work on contract with startups and product teams. You talk to the person who does
+              the work.
+            </Copy>
+            <Cluster>
+              <Button
+                state="primary"
+                href={hireHref}
+              >
+                Email me about your project
+              </Button>
+            </Cluster>
+          </Stack>
+        </Grid>
+        <Points
+          items={services}
+          columns={4}
+        />
+      </Stack>
+    </Band>
+  )
+}
+
+function Ai() {
+  return (
+    <Band
+      size="follow"
+      aria-labelledby="ai"
+    >
+      <AiPanel />
+    </Band>
+  )
+}
+
+function OpenSource() {
+  return (
+    <Band
+      size="follow"
+      aria-labelledby="open-source"
+    >
+      <Stack gap="xxl">
+        <Grid
+          variant="split"
+          multiple="bottom"
+          data-reveal
         >
           <Heading
             id="open-source"
@@ -221,6 +287,7 @@ function Work() {
         <Grid
           variant="split"
           multiple="bottom"
+          data-reveal
         >
           <Heading
             id="work"
@@ -232,11 +299,11 @@ function Work() {
             size="lede"
             state="mist"
           >
-            Six of the ten companies I’ve worked with since 2012, as founding engineer, team lead
-            and product engineer. <TextLink href="/resume/">All ten are on my resume</TextLink>.
+            Six of the eleven companies I’ve worked with since 2012, as founding engineer, team lead
+            and product engineer. <TextLink href="/resume/">All eleven are on my resume</TextLink>.
           </Copy>
         </Grid>
-        <Rows>
+        <Rows data-reveal-each>
           <For
             each={roles.filter((r) => SHOWN.includes(r.id))}
             by={(r) => r.id}
@@ -288,6 +355,7 @@ function Writing(props: { posts: readonly PostLink[] }) {
         <Grid
           variant="split"
           multiple="bottom"
+          data-reveal
         >
           <Heading
             id="writing"
@@ -304,7 +372,10 @@ function Writing(props: { posts: readonly PostLink[] }) {
             <TextLink href="/blog/rss.xml">subscribe by RSS</TextLink>.
           </Copy>
         </Grid>
-        <PostCards posts={props.posts} />
+        <PostCards
+          posts={props.posts}
+          reveal
+        />
         <Grid variant="split">
           <Stack gap="xs">
             <Heading
@@ -320,7 +391,10 @@ function Writing(props: { posts: readonly PostLink[] }) {
             </Copy>
           </Stack>
         </Grid>
-        <PostRows posts={elsewhere} />
+        <PostRows
+          posts={elsewhere}
+          reveal
+        />
       </Stack>
     </Band>
   )
@@ -338,8 +412,10 @@ export function Home(props: { posts: readonly PostLink[] }) {
     <>
       <Hero />
       <Facts />
-      <OpenSource />
+      <Services />
+      <Ai />
       <Work />
+      <OpenSource />
       <Writing posts={props.posts} />
     </>
   )

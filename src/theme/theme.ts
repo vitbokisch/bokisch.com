@@ -1,4 +1,4 @@
-import { color, type ColorKey, effect, type EffectKey, onBlue, type Tone } from './tokens'
+import { color, type ColorKey, effect, type EffectKey, onGraphite, type Tone } from './tokens'
 
 /** `clamp()` between two px sizes, growing with the viewport in between. */
 const fluid = (min: number, vw: number, max: number) => `clamp(${min}px, ${vw}vw, ${max}px)`
@@ -42,7 +42,7 @@ export const theme = {
     body: { fontSize: 17, lineHeight: 1.6, letterSpacing: '-.006em' },
     small: { fontSize: 15.5, lineHeight: 1.55 },
     caption: { fontSize: 14, lineHeight: 1.5 },
-    code: { fontSize: 13, lineHeight: 1.8 },
+    code: { fontSize: 14, lineHeight: 1.75 },
   },
 
   layout: { max: 1240, prose: 720, tap: 44, inset: 'clamp(24px, 3vw, 40px)' },
@@ -65,7 +65,7 @@ const declare = (mode: keyof Tone) =>
 export const cssVars = [
   `:root,[data-theme=light]{--f-sans:${theme.font.sans};--f-mono:${theme.font.mono};${declare('light')}}`,
   `[data-theme=dark]{${declare('dark')}}`,
-  `[data-theme=accent]{${Object.entries(onBlue)
+  `[data-theme=graphite]{${Object.entries(onGraphite)
     .map(([k, v]) => `--c-${k}:${v}`)
     .join(';')}}`,
 ].join('')

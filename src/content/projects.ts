@@ -1,8 +1,4 @@
-import { dependencies } from '../../package.json'
 import type { GlyphName } from '../ui/glyph.tsx'
-
-/** The Pyreon release this site is built with. */
-export const PYREON_VERSION = dependencies['@pyreon/core']
 
 export interface Project {
   name: string
@@ -118,8 +114,8 @@ export const elsewhere: readonly {
   source: 'pyreon.dev' | 'vitus-labs.com'
 }[] = [
   {
-    title: 'We measured our benchmarks again, and lost some',
-    href: 'https://vitus-labs.com/blog/run-our-benchmarks',
+    title: 'We proved our list animation wrong, then right',
+    href: 'https://vitus-labs.com/blog/model-checking-a-list',
     date: '2026-12-22',
     source: 'vitus-labs.com',
   },
@@ -154,6 +150,16 @@ export const elsewhere: readonly {
     source: 'pyreon.dev',
   },
 ]
+
+/** What my GitHub profile counted on `date`. Private repositories are in the first number. */
+export const github = {
+  date: '2026-12-22',
+  facts: [
+    { value: '21,420', label: 'contributions in 2026, up from 1,292 the year before' },
+    { value: '5,121', label: 'pull requests' },
+    { value: '241', label: 'days with at least one contribution' },
+  ],
+} as const
 
 /** What this site uses, and for what. A test checks that each package is a real dependency. */
 export const colophon: readonly { name: string; use: string }[] = [

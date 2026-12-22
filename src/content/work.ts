@@ -13,6 +13,8 @@ export interface Role {
   /** The single most useful sentence about the work. */
   headline: string
   points: readonly string[]
+  /** The role in the one-page downloads: what it was and what came of it. */
+  brief: string
 }
 
 /** Open-source work, listed first on the resume. */
@@ -26,6 +28,8 @@ export const openSourceRoles: readonly Role[] = [
     end: null,
     about: 'Open-source, signal-based UI framework in TypeScript. MIT licensed, pre-1.0.',
     headline: 'Designed and built a full-stack UI framework where components run once.',
+    brief:
+      'UI framework in TypeScript where components run once: reactivity, a compiler in Rust and JavaScript, and more than 80 packages. Pre-1.0.',
     points: [
       'Designed the reactivity model and the compiler: each signal is wired to the exact DOM node that reads it, so there is no virtual DOM and no re-render',
       'Built a Rust compiler backend with a JavaScript fallback; fuzz tests hold both to byte-identical output',
@@ -44,6 +48,8 @@ export const openSourceRoles: readonly Role[] = [
     end: null,
     about: 'Open-source React libraries for building design systems, plus shared build tooling.',
     headline: 'Built React styling and tooling libraries that run production design systems.',
+    brief:
+      'React libraries for design systems: rocketstyle for variants that combine, and a 7 KB CSS-in-JS engine for React 19.',
     points: [
       'Created rocketstyle, a multi-dimensional styling system: sizes, variants and states compose instead of multiplying',
       'Wrote a 7 KB CSS-in-JS engine for React 19 with the styled-components API',
@@ -54,6 +60,20 @@ export const openSourceRoles: readonly Role[] = [
 
 export const roles: readonly Role[] = [
   {
+    id: 'ubiquiti',
+    company: 'Ubiquiti',
+    href: 'https://www.ui.com/',
+    title: 'Software Engineer',
+    start: 2026,
+    end: null,
+    about:
+      'Listed US company that makes networking hardware, and the software and apps that run it.',
+    headline:
+      'Building software at a company that makes networking hardware and the apps that run it.',
+    brief: 'Networking hardware, and the apps that run it. I work on the software.',
+    points: ['Work on the software'],
+  },
+  {
     id: 'exaforce',
     company: 'Exaforce',
     href: 'https://www.exaforce.com/',
@@ -63,6 +83,8 @@ export const roles: readonly Role[] = [
     contract: true,
     about: 'US security startup building an AI-driven operations platform. Raised a $75M Series A.',
     headline: 'Built the core analytics and worked directly with the CEO on what to ship next.',
+    brief:
+      'US security startup, $75M Series A. Built the core analytics, set priorities with the CEO, and kept dashboards fast on real-time data.',
     points: [
       'Built core analytics features and decided priorities directly with the CEO',
       'Tuned SQL on a custom data layer to keep dashboards fast on real-time data',
@@ -80,6 +102,8 @@ export const roles: readonly Role[] = [
     contract: true,
     about: 'Prague software house, part of BiQ Group.',
     headline: 'Set the technical direction for more than 20 client projects.',
+    brief:
+      'Prague software house. Set the technical direction for more than 20 client projects, from architecture to critical production issues.',
     points: [
       'Wrote technical analyses and architecture recommendations for more than 20 client projects',
       'Worked with clients directly on business-critical technical problems',
@@ -98,6 +122,8 @@ export const roles: readonly Role[] = [
     about:
       'Agency delivering custom software for large clients, with more than 100 projects running at once.',
     headline: 'Led teams building everything from MVPs to production systems.',
+    brief:
+      'Agency with more than 100 projects at once. Led teams from MVPs to production systems and ran feasibility assessments.',
     points: [
       'Led teams building everything from MVPs to production systems',
       'Ran technical feasibility assessments and project estimates',
@@ -116,6 +142,8 @@ export const roles: readonly Role[] = [
     about:
       'Crypto company started by SatoshiLabs, the makers of Trezor. Coinmap maps places that accept crypto.',
     headline: 'Ran the analysis that led to closing the product, and recommended it.',
+    brief:
+      'Crypto company from the makers of Trezor. My market analysis recommended closing the product and led to a strategic pivot.',
     points: [
       'Ran market research and competitive analysis for Coinmap, the crypto location platform',
       'Designed business model options and strategic roadmaps for the C-level',
@@ -132,6 +160,8 @@ export const roles: readonly Role[] = [
     contract: true,
     about: 'Social video platform that paid creators in crypto, in real time.',
     headline: 'Founding engineer: took the platform from an empty repository to production.',
+    brief:
+      'Social video platform that paid creators in real time. Took it from an empty repository to production.',
     points: [
       'Took the product from zero to production as founding engineer',
       'Designed the monorepo, its documentation and its CI/CD',
@@ -149,6 +179,8 @@ export const roles: readonly Role[] = [
     contract: true,
     about: 'Cloud software for running hotels, founded in Prague.',
     headline: 'Designed and built messaging between hotels and guests, prototype to production.',
+    brief:
+      'Cloud software for hotels. Designed and built messaging between hotels and guests, from prototype to production.',
     points: [
       'Designed and built instant messaging between hotels and guests, from prototype to production',
       'Built features for the platform that connects hoteliers with their customers',
@@ -166,6 +198,8 @@ export const roles: readonly Role[] = [
     contract: true,
     about: 'AI marketing automation for e-commerce, based in Prague.',
     headline: 'Led the frontend and designed two new products from the ground up.',
+    brief:
+      'AI marketing automation. Led a team of two, designed two new products from the ground up, hired and mentored engineers.',
     points: [
       'Led a frontend team of two and designed new products from the ground up',
       'Chose the frontend architecture, stack and workflows for those products',
@@ -183,6 +217,8 @@ export const roles: readonly Role[] = [
     contract: true,
     about: 'Personal finance and budgeting app, made in Prague.',
     headline: 'Led a team of three through a complete rebuild of the web app.',
+    brief:
+      'Personal finance app. Won over the C-level for a modern stack, then led a team of three through a complete rebuild.',
     points: [
       'Led a frontend team of three through a complete redesign of the web app',
       'Made the case for a modern stack to the C-level, then carried it out',
@@ -200,6 +236,8 @@ export const roles: readonly Role[] = [
     contract: true,
     about: 'Software design and engineering studio, Prague and Los Angeles.',
     headline: 'Built ride-sharing and investment products for US startups.',
+    brief:
+      'Product studio, Prague and Los Angeles. Built ride-sharing and investment products for US startups.',
     points: [
       'Built full web applications for US startups, including ride-sharing and investment platforms',
       'Worked across several teams on fast-moving projects',
@@ -215,6 +253,7 @@ export const roles: readonly Role[] = [
     end: 2014,
     about: 'IBM’s centre at the Czech Technical University in Prague.',
     headline: 'Designed and built business process applications on IBM BPM.',
+    brief: 'Designed and built business process applications on IBM BPM.',
     points: [
       'Full-stack developer and designer for IBM BPM solutions',
       'Led UX, design and frontend development of a BPMN web application',
@@ -228,48 +267,112 @@ export const education = [
     school: 'Beihang University, Beijing',
     field: 'Economics and Management, exchange',
     years: '2016',
+    exchange: true,
   },
   {
     school: 'Ghent University',
     field: 'Economics and Business Administration, Erasmus',
     years: '2013–2014',
+    exchange: true,
   },
   {
     school: 'Czech Technical University in Prague',
     field: 'Economics and Management of Electrical Engineering, master’s programme',
     years: '2013–2016',
+    exchange: false,
   },
   {
     school: 'Czech Technical University in Prague',
     field: 'Software Technology and Management, bachelor’s programme',
     years: '2009–2013',
+    exchange: false,
   },
 ] as const
 
+/** Only what I have used in real projects. */
 export const skills = [
-  { label: 'Languages and runtimes', items: ['TypeScript', 'JavaScript', 'SQL', 'Node.js', 'Bun'] },
+  {
+    label: 'AI',
+    items: [
+      'Coding agents',
+      'Parallel agents',
+      'LLM APIs',
+      'MCP servers',
+      'Agent skills, rules and hooks',
+    ],
+  },
+  { label: 'Languages', items: ['TypeScript', 'JavaScript', 'SQL', 'Rust', 'Swift', 'Kotlin'] },
   {
     label: 'Interfaces',
     items: [
-      'Pyreon',
       'React',
+      'Pyreon',
       'Next.js',
+      'React Native',
+      'Expo',
+      'SwiftUI',
       'TanStack',
-      'Zustand',
       'Tailwind CSS',
-      'shadcn/ui',
       'CSS-in-JS',
-      'Design systems',
+      'Storybook',
       'Figma',
     ],
   },
-  { label: 'Data and APIs', items: ['PostgreSQL', 'Prisma', 'tRPC', 'GraphQL', 'Zod'] },
   {
-    label: 'Tooling and tests',
-    items: ['Vite', 'Turborepo', 'Biome', 'Vitest', 'Testing Library', 'Playwright'],
+    label: 'Backend and data',
+    items: [
+      'Node.js',
+      'Bun',
+      'Hono',
+      'PostgreSQL',
+      'Redis',
+      'BullMQ',
+      'GraphQL',
+      'tRPC',
+      'OpenAPI',
+      'Prisma',
+      'Zod',
+    ],
   },
-  { label: 'Delivery', items: ['GitHub Actions', 'Docker', 'Vercel', 'Claude Code'] },
+  {
+    label: 'Tooling and delivery',
+    items: [
+      'Vite',
+      'Rolldown',
+      'Vitest',
+      'Playwright',
+      'GitHub Actions',
+      'Docker',
+      'Kubernetes',
+      'AWS',
+      'OpenTelemetry',
+    ],
+  },
 ] as const
+
+/** How I work with AI. The number is the pull requests that my GitHub profile counts for 2026. */
+export const aiWork: readonly { title: string; text: string; brief: string }[] = [
+  {
+    title: 'I direct several agents at once',
+    text: 'Each one works in its own copy of the repository, on its own task. My GitHub profile counts more than 5,000 pull requests in 2026.',
+    brief: 'Each in its own copy of the repository. 5,000+ pull requests in 2026.',
+  },
+  {
+    title: 'I turn mistakes into checks',
+    text: 'When an agent gets something wrong, the answer is a test, a rule or a hook, so that the next one can’t repeat it.',
+    brief: 'A test, a rule or a hook, so that the next agent can’t repeat them.',
+  },
+  {
+    title: 'I build tools for agents',
+    text: 'Pyreon has an MCP server that checks the code an assistant writes, and a component catalogue that machines can read.',
+    brief: 'Pyreon’s MCP server checks the code that an assistant writes.',
+  },
+  {
+    title: 'I build on language models',
+    text: 'I make features where the model does part of the work and the application decides what it may touch.',
+    brief: 'The model does part of the work, the app decides what it may touch.',
+  },
+]
 
 export const languages = [
   { name: 'Czech', level: 'native' },

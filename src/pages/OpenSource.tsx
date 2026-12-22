@@ -1,6 +1,6 @@
 import { For } from '@pyreon/core'
 
-import { colophon, PYREON_VERSION, pyreonParts, vitusLabsParts } from '~/content/projects'
+import { colophon, github, pyreonParts, vitusLabsParts } from '~/content/projects'
 import { ExhibitParts } from '~/sections/ExhibitParts'
 import { PyreonExhibit } from '~/sections/PyreonExhibit'
 import { VitusLabsExhibit } from '~/sections/VitusLabsExhibit'
@@ -16,6 +16,7 @@ import {
   Rows,
   Section,
   Stack,
+  Stat,
   TextLink,
   Wrap,
 } from '~/ui'
@@ -26,7 +27,7 @@ function Intro() {
       size="page"
       multiple="tight"
     >
-      <Backdrop variant="sweep" />
+      <Backdrop />
       <Wrap>
         <Stack gap="l">
           <Heading
@@ -93,6 +94,54 @@ function VitusLabs() {
   )
 }
 
+/** The year in numbers. */
+function Github() {
+  return (
+    <Band
+      size="follow"
+      id="github"
+      aria-labelledby="github-title"
+    >
+      <Stack gap="xxl">
+        <Grid
+          variant="split"
+          multiple="bottom"
+        >
+          <Heading
+            id="github-title"
+            size="section"
+          >
+            <Quiet>A year on GitHub,</Quiet> with AI agents
+          </Heading>
+          <Copy
+            size="lede"
+            state="mist"
+          >
+            In 2026 coding agents took over much of my typing, and it shows. The numbers are from{' '}
+            <TextLink href="https://github.com/vitbokisch">my profile</TextLink> on 22 December.
+          </Copy>
+        </Grid>
+        <Grid
+          columns={{ xs: 1, sm: 3 }}
+          gap="xl"
+        >
+          <For
+            each={github.facts}
+            by={(f) => f.label}
+          >
+            {(f) => (
+              <Stat
+                value={f.value}
+                label={f.label}
+              />
+            )}
+          </For>
+        </Grid>
+      </Stack>
+    </Band>
+  )
+}
+
 function Colophon() {
   return (
     <Band
@@ -115,7 +164,7 @@ function Colophon() {
             size="lede"
             state="mist"
           >
-            Pyreon {PYREON_VERSION}, as static pages with a few interactive islands.{' '}
+            Static pages with a few interactive islands, all built with Pyreon.{' '}
             <TextLink href="https://github.com/vitbokisch/bokisch.com">Read the source</TextLink>,
             or <TextLink href="/blog/rebuilding-this-site/">how the rebuild went</TextLink>.
           </Copy>
@@ -161,6 +210,7 @@ export function OpenSourcePage() {
       <Intro />
       <Pyreon />
       <VitusLabs />
+      <Github />
       <Colophon />
     </>
   )

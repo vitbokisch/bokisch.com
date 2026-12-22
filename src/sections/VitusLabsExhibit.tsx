@@ -6,7 +6,7 @@ import { Button, Cluster, Copy, Exhibit, ExhibitCell, Glyph, Heading, Stack } fr
 /** Vitus Labs next to this site's own button, which its idea shaped. */
 export function VitusLabsExhibit(props: { level?: 'h2' | 'h3'; children?: VNodeChild }) {
   return (
-    <Exhibit>
+    <Exhibit data-reveal="panel">
       <ExhibitCell span={{ xs: 12, lg: 6 }}>
         <Stack
           gap="xl"

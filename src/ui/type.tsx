@@ -23,6 +23,14 @@ export const Quiet = txt
   .config({ name: 'Quiet' })
   .attrs({ tag: 'span' })
   .theme((t) => ({ color: t.color.fog }))
+  .variants((t) => ({
+    /** Brushed platinum. For one large line on a page. */
+    metal: {
+      backgroundImage: `${t.effect.glint}, ${t.effect.metal}`,
+      extendCss:
+        'background-size: 250% 100%, 100% 100%; background-position: 0 0, 0 0; background-repeat: no-repeat; animation: glint 1.6s 700ms cubic-bezier(.4, 0, .2, 1) backwards; background-clip: text; -webkit-background-clip: text; -webkit-text-fill-color: transparent; padding-bottom: .12em; @media (forced-colors: active) { -webkit-text-fill-color: currentColor; background: none; }',
+    },
+  }))
 
 /** Running text. */
 export const Copy = txt

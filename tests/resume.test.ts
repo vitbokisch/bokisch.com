@@ -45,10 +45,10 @@ describe('resume downloads', () => {
     for (const name of everything) expect(body).toContain(name)
   })
 
-  it('pdf fits three pages, so the page breaks in document.ts still fall between roles', async () => {
+  it('pdf fits one page', async () => {
     const pdf = Buffer.from(await renderResume('pdf')).toString('latin1')
     expect(pdf.startsWith('%PDF-')).toBe(true)
-    expect(pdf.match(/\/Type \/Page\b/g)).toHaveLength(3)
+    expect(pdf.match(/\/Type \/Page\b/g)).toHaveLength(1)
   })
 
   it('covers every file the page links to', async () => {

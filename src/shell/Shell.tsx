@@ -50,8 +50,8 @@ const Header = el
     left: 0,
     right: 0,
     backgroundColor: t.color.glass,
-    // Clear over the studio light, solid once the page scrolls under it. Without support it is always solid.
-    extendCss: `backdrop-filter: blur(16px); @supports (animation-timeline: scroll()) { animation: header-in linear both; animation-timeline: scroll(); animation-range: 0 120px; }`,
+    // Clear over the light at the top, solid once the page scrolls under it. Without support it is always solid.
+    extendCss: `view-transition-name: site-header; backdrop-filter: blur(16px); @supports (animation-timeline: scroll()) { animation: header-in linear both; animation-timeline: scroll(); animation-range: 0 120px; }`,
   }))
 
 const Bar = Wrap.config({ name: 'HeaderBar' }).theme({

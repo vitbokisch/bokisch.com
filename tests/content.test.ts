@@ -21,7 +21,7 @@ describe('content', () => {
   })
 
   it('says how many roles there are correctly', () => {
-    // Home and /resume both say "ten".
-    expect(roles).toHaveLength(10)
+    // Home and /resume both say "eleven".
+    expect(roles).toHaveLength(11)
   })
 })

@@ -174,7 +174,7 @@ function Size() {
 /** Pyreon, shown instead of told: live rows, their source, a measurement, the targets. */
 export function PyreonExhibit(props: { level?: 'h2' | 'h3'; children?: VNodeChild }) {
   return (
-    <Exhibit>
+    <Exhibit data-reveal="panel">
       <ExhibitCell span={12}>
         <Title level={props.level ?? 'h3'} />
       </ExhibitCell>

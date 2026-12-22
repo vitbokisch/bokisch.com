@@ -10,7 +10,7 @@ coverAlt: What a misaligned box cost
 
 I once got a high-priority task that said: wrongly positioned box. It was blocking a release.
 
-I opened Figma, and more than one box looked off. I asked what the real problem was, and the answer was “I don’t know”. I read the code and found a few issues, without knowing which of them was mine. In the end I asked Claude to extend the grid and align everything properly. CI was failing on main too, so that had to be fixed as well.
+I opened Figma, and more than one box looked off. I asked what the real problem was, and the answer was “I don’t know”. I read the code and found a few issues, without knowing which of them was mine. In the end I asked an AI agent to extend the grid and align everything properly. CI was failing on main too, so that had to be fixed as well.
 
 A task like this ends with a fixed box and a release, so everyone remembers it as a success. This is what it cost.
 

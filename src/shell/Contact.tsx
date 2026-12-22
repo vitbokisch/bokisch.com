@@ -1,18 +1,19 @@
 import { For } from '@pyreon/core'
 
-import { profile, socials } from '~/content/profile'
-import { PYREON_VERSION } from '~/content/projects'
+import { hireHref, profile, socials } from '~/content/profile'
 import { CopyEmail } from '~/islands'
-import { Button, Cluster, Copy, el, Heading, Stack, TextLink, Wrap } from '~/ui'
+import { Button, Cluster, Copy, el, Heading, metal, Quiet, Stack, TextLink, Wrap } from '~/ui'
 
 const Footer = el
   .config({ name: 'Footer' })
-  .attrs({ tag: 'footer', 'data-theme': 'accent' } as Record<string, unknown>)
+  .attrs({ tag: 'footer', 'data-theme': 'graphite' } as Record<string, unknown>)
   .theme((t) => ({
     paddingTop: { xs: t.spacing.huge, md: 128 },
     paddingBottom: t.spacing.xl,
+    position: 'relative',
     backgroundColor: t.color.bg,
     color: t.color.ink,
+    extendCss: metal(t),
   }))
 
 const Base = el.config({ name: 'FooterBase' }).theme((t) => ({
@@ -21,7 +22,7 @@ const Base = el.config({ name: 'FooterBase' }).theme((t) => ({
   borderColor: t.color.line,
 }))
 
-/** The end of every page: how to reach me. The one place where the site's blue is a surface. */
+/** The end of every page: how to hire me. */
 export function Contact() {
   return (
     <Footer id="contact">
@@ -29,15 +30,22 @@ export function Contact() {
         <Stack gap="huge">
           <Stack gap="xl">
             <Heading size="page">
-              Tell me what
+              <Quiet>Need it shipped?</Quiet>
               <br />
-              you’re building.
+              Hire me.
             </Heading>
+            <Copy
+              size="lede"
+              state="mist"
+            >
+              Tell me what you need and by when. I’ll tell you honestly whether I’m the right person
+              for it.
+            </Copy>
             <Cluster gap="s">
               <Button
                 state="primary"
                 size="large"
-                href={`mailto:${profile.email}`}
+                href={hireHref}
               >
                 {profile.email}
               </Button>
@@ -76,7 +84,7 @@ export function Contact() {
                 state="mist"
               >
                 {profile.location}. Built with{' '}
-                <TextLink href="/open-source/#colophon">Pyreon {PYREON_VERSION}</TextLink>.
+                <TextLink href="/open-source/#colophon">Pyreon</TextLink>.
               </Copy>
             </Cluster>
           </Base>

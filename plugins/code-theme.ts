@@ -1,63 +1,108 @@
 import type { ThemeRegistrationRaw } from 'shiki'
 
-interface Palette {
+/** One colour per kind of word. `tests/design-system.test.ts` checks each of them on `bg`. */
+export interface CodePalette {
   bg: string
+  /** Variables, and anything not listed below. */
   text: string
+  /** Brackets, commas and operators, so that the words come first. */
+  quiet: string
   comment: string
+  /** `const`, `return`, `import`. */
   keyword: string
   string: string
+  /** What is called, and HTML elements. */
   call: string
-  number: string
+  /** Types, classes and components. */
+  type: string
+  /** Numbers, `true`, `null`, and attribute names. */
+  value: string
+  /** `user.name`, `{ name: … }`. */
+  property: string
 }
 
 const theme = (
   name: string,
   type: 'light' | 'dark',
-  p: Palette,
-): ThemeRegistrationRaw & Record<string, unknown> => ({
-  name,
-  type,
-  colors: { 'editor.background': p.bg, 'editor.foreground': p.text },
-  settings: [
-    { settings: { foreground: p.text, background: p.bg } },
-    { scope: ['comment', 'punctuation.definition.comment'], settings: { foreground: p.comment } },
-    {
-      scope: ['keyword', 'storage', 'storage.type', 'keyword.operator.new', 'entity.name.tag'],
-      settings: { foreground: p.keyword },
-    },
-    {
-      scope: ['string', 'markup.inline.raw', 'entity.other.attribute-name'],
-      settings: { foreground: p.string },
-    },
-    {
-      scope: ['entity.name.function', 'support.function', 'entity.name.type', 'support.class'],
-      settings: { foreground: p.call },
-    },
-    {
-      scope: ['constant.numeric', 'constant.language', 'support.constant'],
-      settings: { foreground: p.number },
-    },
-    { scope: ['keyword.operator', 'punctuation'], settings: { foreground: p.text } },
-  ],
-})
+  p: CodePalette,
+): ThemeRegistrationRaw & Record<string, unknown> => {
+  const paint = (foreground: string, scope: string[], fontStyle?: string) => ({
+    scope,
+    settings: fontStyle === undefined ? { foreground } : { foreground, fontStyle },
+  })
 
-/** Neutral, with blue for the language and one warm tone for text. Each colour is at least 4.5:1 on its background. */
-export const codeLight = theme('site-light', 'light', {
-  bg: '#FFFFFF',
-  text: '#1B1E24',
-  comment: '#5F6571',
-  keyword: '#2438E8',
-  string: '#8A4B12',
-  call: '#101216',
-  number: '#2438E8',
-})
+  return {
+    name,
+    type,
+    colors: { 'editor.background': p.bg, 'editor.foreground': p.text },
+    settings: [
+      { settings: { foreground: p.text, background: p.bg } },
+      paint(p.quiet, ['punctuation', 'keyword.operator', 'meta.brace']),
+      paint(p.comment, ['comment', 'punctuation.definition.comment'], 'italic'),
+      paint(p.keyword, [
+        'keyword',
+        'storage',
+        'keyword.operator.new',
+        'keyword.operator.expression',
+        'variable.language',
+        'punctuation.definition.template-expression',
+        'markup.heading',
+      ]),
+      paint(p.string, ['string', 'punctuation.definition.string', 'markup.inline.raw']),
+      paint(p.call, [
+        'entity.name.function',
+        'support.function',
+        'entity.name.command',
+        'entity.name.tag',
+      ]),
+      paint(p.type, [
+        'entity.name.type',
+        'entity.other.inherited-class',
+        'support.type',
+        'support.class',
+      ]),
+      paint(p.value, [
+        'constant',
+        'constant.character.escape',
+        'support.constant',
+        'entity.other.attribute-name',
+      ]),
+      paint(p.property, [
+        'variable.other.property',
+        'variable.other.object.property',
+        'meta.object-literal.key',
+        'support.type.property-name',
+        'support.variable.property',
+      ]),
+    ],
+  }
+}
 
-export const codeDark = theme('site-dark', 'dark', {
-  bg: '#121417',
-  text: '#D5D8DE',
-  comment: '#9096A2',
-  keyword: '#93A2FF',
-  string: '#E5B98A',
-  call: '#FFFFFF',
-  number: '#93A2FF',
-})
+export const lightPalette: CodePalette = {
+  bg: '#FBFBFC',
+  text: '#1B1E22',
+  quiet: '#646B76',
+  comment: '#666D78',
+  keyword: '#9C4221',
+  string: '#0F6B6B',
+  call: '#1F55B5',
+  type: '#6D3FA8',
+  value: '#8A5A00',
+  property: '#3B4F6B',
+}
+
+export const darkPalette: CodePalette = {
+  bg: '#101215',
+  text: '#E3E5E9',
+  quiet: '#939BA7',
+  comment: '#87909C',
+  keyword: '#F2A98A',
+  string: '#8FD6C8',
+  call: '#8FBBFF',
+  type: '#CBB4FF',
+  value: '#EBC988',
+  property: '#BACBE0',
+}
+
+export const codeLight = theme('site-light', 'light', lightPalette)
+export const codeDark = theme('site-dark', 'dark', darkPalette)

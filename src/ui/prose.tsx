@@ -36,9 +36,11 @@ const elements = (t: SiteTheme): string => `
 
   & :not(pre) > code { padding: .12em .38em; border-radius: 6px; border: 1px solid ${t.color.line}; background: ${t.color.raised}; font-family: ${t.font.mono}; font-size: .84em; overflow-wrap: anywhere; }
   & .code-block { position: relative; margin: 1.8em 0; border: 1px solid ${t.color.line}; border-radius: 18px; background: ${t.color.well}; overflow: hidden; }
-  & .code-block__header { min-height: 40px; padding: 12px 96px 0 22px; font-size: 14px; line-height: 1.5; color: ${t.color.fog}; }
+  & .code-block__header { min-height: 50px; padding: 14px 96px 13px 22px; border-bottom: 1px solid ${t.color.line}; font-family: ${t.font.mono}; font-size: 13px; line-height: 1.7; color: ${t.color.fog}; }
+  & .code-block:has(> .code-block__header--empty)::before { content: attr(data-lang); position: absolute; top: 14px; left: 22px; font: 13px/1.7 ${t.font.mono}; color: ${t.color.fog}; }
+  & .code-block:is([data-lang='text'], [data-lang='']):has(> .code-block__header--empty)::before { content: 'output'; }
   & .code-block__gutter--empty { display: none; }
-  & .code-block pre { margin: 0; padding: 12px 22px 22px; overflow-x: auto; background: transparent !important; font-family: ${t.font.mono}; font-size: ${t.text.code.fontSize}px; line-height: ${t.text.code.lineHeight}; tab-size: 2; }
+  & .code-block pre { margin: 0; padding: 20px 22px 22px; overflow-x: auto; background: transparent !important; font-family: ${t.font.mono}; font-size: ${t.text.code.fontSize}px; line-height: ${t.text.code.lineHeight}; tab-size: 2; }
   & .code-block pre code { padding: 0; border: 0; background: none; font: inherit; }
   [data-theme='dark'] & .shiki, [data-theme='dark'] & .shiki span { color: var(--shiki-dark, inherit) !important; }
   & .code-block__copy { position: absolute; top: 9px; right: 9px; min-height: 32px; padding: 0 13px; border: 1px solid ${t.color.line}; border-radius: 8px; background: ${t.color.raised}; color: ${t.color.mist}; font: 500 13px/1 ${t.font.sans}; cursor: pointer; }

@@ -32,6 +32,14 @@ declare module '@pyreon/rocketstyle' {
   interface StylesDefault extends ITheme {}
 }
 
+/**
+ * Dark metal behind whatever the element holds. The metal is wider than its frame and
+ * slides with the scroll position, so its light moves. `clip`, not `hidden`: a hidden
+ * overflow makes a scroll container, and the scroll timeline would listen to that.
+ */
+export const metal = (t: SiteTheme) =>
+  `isolation: isolate; overflow: clip; &::before { content: ''; position: absolute; z-index: -1; inset: 0 -30%; background: ${t.effect.graphite}; } @media screen and (prefers-reduced-motion: no-preference) { @supports (animation-timeline: view()) { &::before { animation: metal-light linear both; animation-timeline: view(); } } }`
+
 type Slice = Record<string, unknown>
 
 const PSEUDO = { hover: '&:hover', focus: '&:focus-visible', active: '&:active' } as const

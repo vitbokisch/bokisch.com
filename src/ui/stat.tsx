@@ -67,7 +67,13 @@ const Track = el.config({ name: 'MeterTrack' }).theme((t) => ({
 const Bar = el
   .config({ name: 'MeterBar' })
   .attrs({ tag: 'span' })
-  .theme((t) => ({ height: 14, borderRadius: 4, backgroundColor: t.color.bar }))
+  .theme((t) => ({
+    height: 14,
+    borderRadius: 4,
+    backgroundColor: t.color.bar,
+    extendCss:
+      'transform-origin: 0 50%; @media screen and (prefers-reduced-motion: no-preference) { @supports (animation-timeline: view()) { animation: grow-x cubic-bezier(.2, .7, .2, 1) backwards; animation-timeline: view(); animation-range: entry 100% cover 45%; } }',
+  }))
   .params({ share: (n: number) => ({ width: `calc((100% - 72px) * ${n})` }) })
   .tones((t) => ({
     ember: { backgroundImage: t.effect.emberFill },

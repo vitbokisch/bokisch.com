@@ -120,7 +120,7 @@ function Hero() {
                 <Button
                   state="primary"
                   size="large"
-                  href={hireHref}
+                  href="#contact"
                 >
                   Hire me
                 </Button>

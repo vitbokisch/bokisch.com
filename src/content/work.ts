@@ -68,13 +68,13 @@ export const roles: readonly Role[] = [
     end: null,
     terms: 'employee',
     about:
-      'Listed US company that makes networking hardware, and the software and apps that run it.',
-    headline: 'I build what the company needs, and fix problems before they happen.',
+      'The US company behind UniFi: networking and security hardware for homes and businesses, managed from one interface.',
+    headline: 'Software engineer at the company behind UniFi networking and security hardware.',
     brief:
-      'Networking hardware, and the apps that run it. I build what the company needs, and fix problems before they happen.',
+      'The company behind UniFi networking and security hardware. I work on the software, find what needs building or fixing, and get it done.',
     points: [
-      'Build what the company needs, without waiting to be asked',
-      'Fix problems before they happen',
+      'Work on the software: I find what needs building or fixing, and get it done on my own initiative',
+      'Catch problems early, before they reach users',
     ],
   },
   {

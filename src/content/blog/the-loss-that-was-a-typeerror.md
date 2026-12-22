@@ -1,15 +1,15 @@
 ---
-title: The loss that was a TypeError
-description: My storage library was slower than Zustand, so I documented the trade-off. It turned out that it had never saved anything.
+title: My storage benchmark was timing an error
+description: My library looked slower than Zustand, so I wrote it down as a trade-off. It turned out that the benchmark never saved anything.
 date: 2026-12-22T18:00:00Z
 tags: [Pyreon, Performance, Testing]
 cover: /og/the-loss-that-was-a-typeerror.png
-coverAlt: The loss that was a TypeError
+coverAlt: My storage benchmark was timing an error
 ---
 
 Pyreon has a small library that keeps a value in the browser’s storage. In July 2026 I compared it with Zustand and Jotai. Writing a value was about 1.4 times slower than with Zustand.
 
-I try to publish losses as readily as wins, so I wrote it down with a reason: storage itself is slow, and next to it the difference hardly matters. It read like an honest trade-off.
+I try to publish losses as readily as wins, so I wrote it down with a reason: storage itself is slow, and next to it the difference hardly matters.
 
 ## The parts didn’t add up
 
@@ -23,20 +23,16 @@ A few days later I went looking for the lost time. I measured each step of a wri
 | **All steps together**     | **35 ns**  |
 | **The write, as measured** | **596 ns** |
 
-More than 500 nanoseconds were spent on something that wasn’t in my code.
-
-They were spent on an error. The benchmark replaced the browser’s storage with a simple fake, and the fake had a method called `setItem`. My library expected one called `set`. So each write called a function that didn’t exist and threw a `TypeError`.
+More than 500 nanoseconds were missing. They were spent on an error. The benchmark replaced the browser’s storage with a simple fake, and the fake had a method called `setItem`. My library expected one called `set`. So each write called a function that didn’t exist and threw a `TypeError`.
 
 ## Why I never saw the error
 
-The library catches errors when it writes. It has to: a browser’s storage can be full, and that shouldn’t crash your page. The same protection quietly swallowed my mistake, on every single write.
+The library catches errors when it writes. It has to: a browser’s storage can be full, and that shouldn’t crash your page. But it also hid my mistake on every write.
 
 Two other things should have caught it:
 
 - **TypeScript** would have flagged the wrong method at once, but the benchmark folder wasn’t part of the type check.
-- **The benchmark had a correctness check.** It wrote 5 and read back 5. The value came from memory. Nobody looked in the storage, and it was empty.
-
-I’d been timing how fast my library fails.
+- **The benchmark had a correctness check.** It wrote 5 and read back 5. But the value came from memory, and the storage was empty.
 
 ## After the fix
 
@@ -46,6 +42,6 @@ The correctness check now reads the storage after each library has written to it
 
 ## Losses need checking too
 
-When a result flatters me, I look for the mistake. I’ve taken back enough of them to know why.
+When a result looks too good, I look for the mistake. I’ve had to take back a few of those.
 
-This bad result got a different treatment. I accepted it, because admitting a loss feels like honesty. But a wrong loss is just as wrong as a wrong win. It misleads the people who read it, and it hid a broken test behind a modest sentence.
+This one looked bad, so I believed it and published it. It was just as wrong, and it kept me from finding a broken test.

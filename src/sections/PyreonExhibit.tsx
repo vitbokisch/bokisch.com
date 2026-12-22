@@ -160,7 +160,8 @@ function Size() {
           size="caption"
           state="fog"
         >
-          One table app, gzipped, November 2026. Synthetic, and I ran it myself.{' '}
+          The same table app in each, gzipped, November 2026. It’s a synthetic test and I ran it
+          myself.{' '}
           <TextLink href="https://pyreon.dev/docs/benchmarks">
             Full record, losses included
           </TextLink>
@@ -206,8 +207,8 @@ export function PyreonExhibit(props: { level?: 'h2' | 'h3'; children?: VNodeChil
               size="small"
               state="mist"
             >
-              There is no dependency array, memo or state hook to get right. The price is a signal,
-              and only the text that shows it reads it.
+              There are no dependency arrays and no memo. The price is a signal, and when it
+              changes, only that text is updated.
             </Copy>
           </Inset>
         </Stack>
@@ -222,7 +223,7 @@ export function PyreonExhibit(props: { level?: 'h2' | 'h3'; children?: VNodeChil
         >
           <CellHead
             title="One component file, three platforms"
-            text="The compiler turns the same .tsx into HTML, SwiftUI and Jetpack Compose. The native targets are experimental, and the docs say so too."
+            text="The compiler turns the same .tsx into HTML, SwiftUI and Jetpack Compose. iOS and Android are still experimental."
           />
           <Platforms />
         </Stack>

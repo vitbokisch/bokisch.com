@@ -1,6 +1,6 @@
 ---
 title: This site went from 99 KB of JavaScript to 36
-description: I rebuilt my personal site as static pages with a few interactive islands. What changed, what it weighs now, and what still ships.
+description: I rebuilt my site as static pages with a few interactive parts. This is what changed and how much it weighs now.
 date: 2026-12-22T12:00:00Z
 tags: [Pyreon, Performance]
 cover: /og/rebuilding-this-site.png
@@ -51,10 +51,10 @@ export const PriceDemo = island(() => import('./PriceDemo'), {
 
 Of the 35.9 KB, about 28 KB is Pyreon’s own runtime: signals, the DOM renderer and the code that hydrates islands. The islands themselves are small. The line on the home page is 1.1 KB.
 
-So the framework is now most of the bill, which makes it the next place to look for savings.
+So most of what’s left is the framework, and that’s where I’d look next.
 
 ## The catch
 
-Islands punish one habit. A click handler outside an island does nothing at all, and the page looks perfectly fine while it does nothing. I put every island in one file, [`src/islands/index.ts`](https://github.com/vitbokisch/bokisch.com/blob/main/src/islands/index.ts), so there is a single place to check what runs in the browser.
+It’s easy to put a click handler outside an island by mistake. It won’t do anything, and you won’t get an error. I put every island in one file, [`src/islands/index.ts`](https://github.com/vitbokisch/bokisch.com/blob/main/src/islands/index.ts), so there is a single place to check what runs in the browser.
 
-If you have a content site that hydrates everything, count your interactive parts before you optimise anything else. I had six.
+If your site is mostly text and still hydrates everything, count the parts that really need JavaScript. I had six.

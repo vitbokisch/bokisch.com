@@ -34,9 +34,9 @@ export function VitusLabsExhibit(props: { level?: 'h2' | 'h3'; children?: VNodeC
           </Cluster>
           <Stack gap="l">
             <Copy state="mist">
-              Libraries for building design systems in React and React Native. The idea at the
-              center is rocketstyle: a component’s size, state and variant are separate dimensions
-              that combine. I took it with me to Pyreon, and this site is built on it.
+              Libraries for building design systems in React and React Native. The main one is
+              rocketstyle, where you define sizes, states and variants separately and then combine
+              them. Pyreon has its own version, and this site is built with it.
             </Copy>
             <Cluster gap="s">
               <Button

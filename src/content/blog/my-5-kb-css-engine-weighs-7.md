@@ -1,6 +1,6 @@
 ---
 title: My 5 KB CSS engine weighs 7 KB now
-description: I wrote a small CSS-in-JS engine for React 19 and named its size in the headline. Then I kept fixing it. Where each kilobyte went.
+description: I put the size of my CSS-in-JS engine in a headline and then kept fixing bugs. This is where the extra weight came from.
 date: 2026-06-09T10:00:00Z
 updated: 2026-12-22T10:00:00Z
 tags: [Vitus Labs, Performance]
@@ -35,15 +35,15 @@ Almost all of it is correctness:
 - Another 0.5 KB went into caches for speed, and then into repairing something the caches had made slower.
 - A quarter of a kilobyte makes quotes and `url()` work inside styles.
 
-I’d make each of those changes again. Small libraries are often small because they haven’t met their users yet.
+I’d make each of those changes again. Small libraries are often small because not many people have used them yet.
 
 ## What I got wrong
 
-The growth isn’t the problem. What I said about it is.
+I don’t mind that it grew. But I got a few things wrong around it.
 
 **The number in the README was old.** It said 4.82 KB when the code was already at 5.7. I had typed it by hand.
 
-**The alarm watched the wrong thing.** A check in CI limits the size, but it measured the file before compression. Whenever a change went over the limit, I raised the limit, and that took one line and no thought.
+**The size check measured the wrong thing.** It looked at the file before compression. And whenever a change went over the limit, I just raised the limit.
 
 **No change ever made it smaller.** I looked through the history for one that saved more than a couple of bytes, and there isn’t any.
 
@@ -52,5 +52,3 @@ The growth isn’t the problem. What I said about it is.
 Compared with what it replaces, yes. Measured the same way, Emotion is 11.7 KB and styled-components 13.5. If size is all you want, goober does the core of the job in 1.3 KB.
 
 In June I wrote that styler was less than half the size of either. That’s no longer true, so I don’t say it any more.
-
-A number in a headline is a promise about the future, and I’d only measured the past.

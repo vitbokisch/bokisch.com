@@ -24,7 +24,7 @@ const pages = () => [
         collection: 'blog',
         path: 'blog/rss.xml',
         title: `${profile.name}: writing`,
-        description: 'Notes on shipping products and building frameworks.',
+        description: 'Mostly about things that broke and how I fixed them.',
         language: 'en',
         content: 'full',
       },

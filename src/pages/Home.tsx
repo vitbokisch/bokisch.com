@@ -112,9 +112,9 @@ function Hero() {
                 size="lede"
                 state="mist"
               >
-                I build software at Ubiquiti. Before that I led teams of up to about ten people, and
-                shipped products for Exaforce, Mews, Spendee and STRV. I also created Pyreon, an
-                open-source UI framework.
+                I’m a software engineer at Ubiquiti. Before that I was a contractor for companies
+                like Exaforce, Mews, Spendee and STRV, sometimes leading the team. I also make
+                Pyreon, an open-source UI framework.
               </Copy>
               <Cluster>
                 <Button
@@ -198,8 +198,8 @@ function Services() {
               size="lede"
               state="mist"
             >
-              From 2015 to 2025 I worked on contract with startups and product teams. You talk to
-              the person who does the work.
+              I’ve been a contractor for most of my career, mainly for startups. You’d work with me
+              directly, with no agency in between.
             </Copy>
             <Cluster>
               <Button
@@ -254,8 +254,8 @@ function OpenSource() {
               size="lede"
               state="mist"
             >
-              In most frameworks a component runs again whenever its state changes. In Pyreon it
-              runs once, and an update writes only the DOM node that reads the changed value.
+              In React, a component runs again every time its state changes. In Pyreon it runs once,
+              and after that only the text or attribute that changed gets updated.
             </Copy>
             <Cluster>
               <Button
@@ -300,8 +300,8 @@ function Work() {
             size="lede"
             state="mist"
           >
-            Six of the eleven companies I’ve worked with since 2012, as founding engineer, team lead
-            and product engineer. <TextLink href="/resume/">All eleven are on my resume</TextLink>.
+            These are six of the eleven companies I’ve worked for since 2012.{' '}
+            <TextLink href="/resume/">The rest are on my resume</TextLink>.
           </Copy>
         </Grid>
         <Rows data-reveal-each>
@@ -368,7 +368,7 @@ function Writing(props: { posts: readonly PostLink[] }) {
             size="lede"
             state="mist"
           >
-            Notes on building products and frameworks. Read{' '}
+            Mostly about things that broke and how I fixed them. Read{' '}
             <TextLink href="/blog/">all posts</TextLink> or{' '}
             <TextLink href="/blog/rss.xml">subscribe by RSS</TextLink>.
           </Copy>
@@ -386,7 +386,7 @@ function Writing(props: { posts: readonly PostLink[] }) {
               From the project blogs
             </Heading>
             <Copy state="mist">
-              Guides for the people who use them, on{' '}
+              Guides for people who use Pyreon or Vitus Labs, on{' '}
               <TextLink href="https://pyreon.dev/blog">pyreon.dev</TextLink> and{' '}
               <TextLink href="https://vitus-labs.com/blog">vitus-labs.com</TextLink>.
             </Copy>

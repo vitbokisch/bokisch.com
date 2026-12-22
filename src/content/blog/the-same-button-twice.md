@@ -1,6 +1,6 @@
 ---
 title: The same button in React and in Pyreon
-description: Rocketstyle started as a React library in Vitus Labs and now also exists in Pyreon. What carried over, what changed, and why I keep both.
+description: Rocketstyle started as a React library, and now there’s a Pyreon version too. What’s the same, what’s different, and why I keep both.
 date: 2026-12-22T10:00:00Z
 tags: [Pyreon, Vitus Labs, Design systems]
 cover: /og/the-same-button-twice.png
@@ -9,11 +9,11 @@ coverAlt: The same button in React and in Pyreon
 
 Some of the packages I maintain exist twice. There is a `rocketstyle` in Vitus Labs, for React, and a `rocketstyle` in Pyreon. The same goes for `styler`, `elements`, `kinetic` and a few more.
 
-The idea turned out not to depend on the framework it was written for.
+It turned out that the idea works in both frameworks.
 
 ## The idea
 
-A button has a state (primary, danger), a size (small, large) and sometimes a variant (outlined). Written as conditions in one component, those multiply. Three states and three sizes are nine combinations, and each new option touches all of them.
+A button has a state (primary, danger), a size (small, large) and sometimes a variant (outlined). If you write them as conditions in one component, it gets messy fast. Three states and three sizes are already nine combinations.
 
 Rocketstyle treats each of these as a separate dimension. You describe a dimension once, and the library composes them:
 
@@ -40,7 +40,7 @@ const Button = rocketstyle()({ name: 'Button', component: Element })
 </Button>
 ```
 
-That code is the same in both libraries, apart from the import. A design system written against one reads naturally to anyone who knows the other.
+That code is the same in both libraries, apart from the import. If you know one, you can read the other.
 
 ## What changed
 
@@ -60,6 +60,6 @@ This site is built on the same idea: its theme names CSS variables instead of co
 
 Vitus Labs is where the ideas were tested, in React design systems running in production. Teams use React for good reasons, and nobody should rewrite an app to get a nicer button.
 
-Pyreon is where I get to ask what those same ideas look like when the framework underneath them never re-renders.
+In Pyreon I can try the same ideas in a framework that doesn’t re-render.
 
 If you want to try either, start with the [Vitus Labs docs](https://vitus-labs.com/docs/rocketstyle) or the [Pyreon docs](https://pyreon.dev/docs/rocketstyle).

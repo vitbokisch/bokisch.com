@@ -1,17 +1,17 @@
 ---
-title: My test saved the file. The app didn’t
-description: A helper made the tests wait for the disk. For thirteen days nobody noticed that the app never waited.
+title: A test helper that hid a real bug
+description: A helper made my tests wait until a file was written. The app never waited, and it took thirteen days to find out.
 date: 2026-12-22T08:00:00Z
 tags: [Testing, Swift]
 cover: /og/my-test-saved-the-file.png
-coverAlt: My test saved the file. The app didn’t
+coverAlt: A test helper that hid a real bug
 ---
 
 An app I work on writes its state to disk after every action. For a while it did that on the main thread, and you could feel it: the slowest update took 38 milliseconds, more than two frames, where it used to take 0.17.
 
-All 379 tests passed with the hitch in place, because none of them measured time.
+All 379 tests passed anyway, because none of them measured time.
 
-Moving the write to a background queue brought the slowest update down to 0.11 milliseconds. It also moved a bug in.
+Moving the write to a background queue brought the slowest update down to 0.11 milliseconds. It also added a bug.
 
 ## The helper
 
@@ -27,7 +27,7 @@ waitForPendingSaves()
 #expect(savedState() == currentState)
 ```
 
-It passed, and the app was broken. The handler only put the write in the queue and returned. The second line is the step that the app was missing, and the test did it on the app’s behalf.
+It passed, but the app was broken. The handler only put the write in the queue and returned. The waiting happens on the second line, and only the test did that.
 
 ## Six leftover files
 
@@ -37,6 +37,6 @@ I can’t prove that this bug left all six, since a test run that gets killed ca
 
 The fix is one line: the background handler waits for the write. Everywhere else it still happens in the queue.
 
-## The question I ask now
+## Who else calls the helper?
 
-When a test needs a helper before it can pass, I ask who calls that helper in the real app. If the answer is nobody, the test is describing an app that doesn’t exist.
+When a test needs a helper before it can pass, I now check who calls that helper in the real app. Here nobody did, and that was the bug.

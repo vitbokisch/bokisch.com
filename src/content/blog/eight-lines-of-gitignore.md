@@ -1,10 +1,10 @@
 ---
-title: Eight lines of .gitignore, 861 MB
-description: In 2023 I deleted eight lines from a .gitignore. Three years later a CI job sat still for 34 minutes, and nothing in the repository explained why.
+title: Why my CI was downloading 861 MB
+description: In 2023 I deleted eight lines from a .gitignore. Three years later, CI jobs got stuck for up to half an hour because of it.
 date: 2026-12-22T15:00:00Z
 tags: [Vitus Labs, Git, CI]
 cover: /og/eight-lines-of-gitignore.png
-coverAlt: Eight lines of .gitignore, 861 MB
+coverAlt: Why my CI was downloading 861 MB
 ---
 
 In August 2026 a CI job in the [Vitus Labs UI system](https://github.com/vitus-labs/ui-system) hung for 34 minutes. Another took 15. Both were stuck on the first step, checking out the code.
@@ -31,11 +31,11 @@ And right below it:
 
 Yarn’s documentation offers both and asks you to pick one. The first block commits the package cache to Git, so nobody has to install anything. The second keeps the cache out.
 
-With both in the file, the later one won, and the cache stayed out. They look like a careless duplicate.
+With both in the file, the later one won, and the cache stayed out. It looks as if someone pasted the same thing twice.
 
 In July 2023 I removed the second block. The commit is called “Update depencencies, fixes”, typo included, and it changes 1,862 files. 1,784 of them are zip archives that Git had been ignoring until that moment.
 
-I can’t tell you what I was thinking, because the commit message doesn’t say.
+I can’t tell you why, and the commit message doesn’t help.
 
 ## Deleting them didn’t help
 
@@ -53,7 +53,7 @@ git rev-list --objects --all |
 
 ## One line back
 
-The complete cure is to rewrite history without the archives. That changes the id of every later commit and breaks clones, forks and the commit links in changelogs that are already on npm. I didn’t want that.
+The proper fix is to rewrite history without the archives. That changes the id of every later commit and breaks clones, forks and the commit links in changelogs that are already on npm. I didn’t want that.
 
 [The fix](https://github.com/vitus-labs/ui-system/pull/357) is a setting on the checkout step:
 
@@ -73,8 +73,8 @@ This downloads the full history of commits, but fetches file contents only when 
 
 Every job also got a 20-minute limit. Only 3 of the 13 had one before, and GitHub’s default is six hours.
 
-## What I took from it
+## If your clones are slow
 
-- A commit that touches 1,862 files is too big to review, so nobody will notice the part that matters.
-- When two config blocks contradict each other, one of them is doing something. Find out which before removing either.
-- If a clone feels slow, run the command above. It takes seconds, and the answer may be older than your current tooling.
+Run the command above first. It takes a few seconds, and it also finds files that were deleted years ago.
+
+And if you find two config blocks that contradict each other, check which one is active before you delete either of them.

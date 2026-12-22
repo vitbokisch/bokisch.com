@@ -279,7 +279,7 @@ export function ResumePage() {
     path: '/resume',
     title: `Resume: ${profile.name}`,
     description:
-      'Eleven roles since 2012, teams led and hired, two open-source projects, and daily work with AI agents. One page as PDF, Word, Markdown or plain text.',
+      'My eleven roles since 2012, the teams I’ve led and my open-source work. You can download a one-page version as PDF, Word, Markdown or plain text.',
     jsonLd: { '@type': 'ProfilePage', mainEntity: personJsonLd },
   })
 

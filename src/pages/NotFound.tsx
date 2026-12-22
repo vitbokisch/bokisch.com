@@ -30,7 +30,7 @@ export function NotFound() {
             size="lede"
             state="mist"
           >
-            The address may be mistyped, or the page moved when the site was rebuilt.
+            The link may be wrong, or the page moved when I rebuilt the site.
           </Copy>
           <Cluster>
             <Button

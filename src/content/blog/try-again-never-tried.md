@@ -1,10 +1,10 @@
 ---
-title: The “Try again” button that never tried
-description: It worked in Chrome and in every unit test. In Safari it failed at once, without sending a single request.
+title: A retry button that did nothing in Safari
+description: It worked in Chrome and in the unit tests. In Safari it failed right away, without sending a request.
 date: 2026-12-22T07:00:00Z
 tags: [Testing, Web]
 cover: /og/try-again-never-tried.png
-coverAlt: The “Try again” button that never tried
+coverAlt: A retry button that did nothing in Safari
 ---
 
 Parts of a web app often load only when they are needed. If the connection drops at that moment, the part is missing. So I added a message and a “Try again” button, which imports the file again.
@@ -13,11 +13,11 @@ The unit tests made the import fail once and then work. They passed. I tried it 
 
 Then I ran the same thing in WebKit, the engine behind Safari. The button failed the moment I pressed it, and the network log showed no new request.
 
-## Who asked first
+## The preload tag
 
-I assumed that calling `import()` again makes a new request. It would have, if nobody else had asked for the file before.
+I assumed that calling `import()` again makes a new request. It does, unless something else has already asked for the file.
 
-The bundler had. For a file that loads on demand, Vite also adds a preload tag, so that everything the file needs downloads in parallel:
+Here that was the bundler. For a file that loads on demand, Vite also adds a preload tag, so that everything the file needs downloads in parallel:
 
 ```html
 <link
@@ -28,7 +28,7 @@ The bundler had. For a file that loads on demand, Vite also adds a preload tag, 
 
 When that preload fails, WebKit remembers the failure for the rest of the page’s life. Every later import of the same address fails straight away. Chrome asks the network again.
 
-That also explained something odd. A second lazy part recovered fine in WebKit. It had no preload tag.
+That also explained why another lazy part recovered fine in WebKit. It had no preload tag.
 
 ## The fix
 
@@ -47,10 +47,10 @@ export default defineConfig({
 
 It costs a little: scripts shared by a lazy part now start to download after it arrives, unless the page already has them. In this app it always did.
 
-The fix was merged 78 minutes after the button. It could easily have been months, because someone with a bad connection in Safari doesn’t file a report. They reload the page.
+The fix was merged 78 minutes after the button. It could easily have taken months. Someone with a bad connection in Safari doesn’t report a bug like this, they just reload the page.
 
-## The test that stays
+## The test
 
 The new test runs in both engines. It drops the connection once, answers with a server error once, presses the button and counts the requests. There has to be exactly one more.
 
-Counting is the useful part. A mock can tell me that my code asks again. Only a browser can tell me whether anything goes out.
+I count the requests because a mock can only tell me that my code tried again. It can’t tell me whether the browser sent anything.

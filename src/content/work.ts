@@ -31,12 +31,12 @@ export const openSourceRoles: readonly Role[] = [
     brief:
       'UI framework in TypeScript where components run once: reactivity, a compiler in Rust and JavaScript, and more than 80 packages. Pre-1.0.',
     points: [
-      'Designed the reactivity model and the compiler: each signal is wired to the exact DOM node that reads it, so there is no virtual DOM and no re-render',
+      'Designed the reactivity model and the compiler. A signal updates the exact DOM node that uses it, without a virtual DOM',
       'Built a Rust compiler backend with a JavaScript fallback; fuzz tests hold both to byte-identical output',
       'Published more than 80 packages, from the router and the full-stack framework to forms, tables, charts and documents',
       'Added an experimental target that compiles the same TSX to SwiftUI and Jetpack Compose',
-      'Made it checkable for AI assistants: an MCP server, a linter and reactivity hints in the editor',
-      'Keep a public benchmark record that lists losses and withdrawn claims next to the wins',
+      'Built a linter, hints for the editor, and an MCP server that lets AI assistants check their code',
+      'Publish the benchmarks, including the ones Pyreon loses',
     ],
   },
   {
@@ -51,7 +51,7 @@ export const openSourceRoles: readonly Role[] = [
     brief:
       'React libraries for design systems: rocketstyle for variants that combine, and a 7 KB CSS-in-JS engine for React 19.',
     points: [
-      'Created rocketstyle, a multi-dimensional styling system: sizes, variants and states compose instead of multiplying',
+      'Created rocketstyle, where sizes, states and variants are defined separately and then combined',
       'Wrote a 7 KB CSS-in-JS engine for React 19 with the styled-components API',
       'Built shared TypeScript, Rolldown, Vitest and Storybook setups that remove monorepo configuration work',
     ],
@@ -69,12 +69,11 @@ export const roles: readonly Role[] = [
     terms: 'employee',
     about:
       'Listed US company that makes networking hardware, and the software and apps that run it.',
-    headline:
-      'Building software at a company that makes networking hardware and the apps that run it.',
+    headline: 'I build what the company needs, and fix problems before they happen.',
     brief:
-      'Networking hardware, and the apps that run it. I deliver the software the company needs, and fix problems before they happen.',
+      'Networking hardware, and the apps that run it. I build what the company needs, and fix problems before they happen.',
     points: [
-      'Deliver the software the company needs, on my own initiative',
+      'Build what the company needs, without waiting to be asked',
       'Fix problems before they happen',
     ],
   },
@@ -113,10 +112,10 @@ export const roles: readonly Role[] = [
     points: [
       'Led a team of about ten people, and planned its growth',
       'Wrote technical analyses and architecture recommendations for more than 20 client projects',
-      'Worked with clients directly on business-critical technical problems',
-      'Supported sales with technical strategy for deal proposals',
+      'Worked directly with clients on their critical technical problems',
+      'Helped sales with the technical side of proposals',
       'Designed web architectures and development workflows for new projects',
-      'Resolved critical production issues',
+      'Fixed critical production issues',
     ],
   },
   {
@@ -135,7 +134,7 @@ export const roles: readonly Role[] = [
       'Led a team of about five, building everything from MVPs to production systems',
       'Ran technical feasibility assessments and project estimates',
       'Designed web architectures and improved development workflows',
-      'Unblocked the team and removed technical barriers',
+      'Helped the team when they got stuck',
     ],
   },
   {
@@ -164,7 +163,7 @@ export const roles: readonly Role[] = [
     end: 2021,
     terms: 'contract',
     about: 'Social video platform that paid creators in crypto, in real time.',
-    headline: 'Founding engineer: took the platform from an empty repository to production.',
+    headline: 'Founding engineer. Built the platform from scratch and took it to production.',
     brief:
       'Social video platform that paid creators in real time. Took it from an empty repository to production.',
     points: [
@@ -183,7 +182,7 @@ export const roles: readonly Role[] = [
     end: 2019,
     terms: 'contract',
     about: 'Cloud software for running hotels, founded in Prague.',
-    headline: 'Designed and built messaging between hotels and guests, prototype to production.',
+    headline: 'Designed and built the messaging between hotels and their guests.',
     brief:
       'Cloud software for hotels. Designed and built messaging between hotels and guests, from prototype to production.',
     points: [
@@ -223,7 +222,7 @@ export const roles: readonly Role[] = [
     about: 'Personal finance and budgeting app, made in Prague.',
     headline: 'Led a team of three through a complete rebuild of the web app.',
     brief:
-      'Personal finance app. Won over the C-level for a modern stack, then led a team of three through a complete rebuild.',
+      'Personal finance app. Convinced the C-level to move to a modern stack, then led a team of three through the rebuild.',
     points: [
       'Led a frontend team of three through a complete redesign of the web app',
       'Made the case for a modern stack to the C-level, then carried it out',
@@ -360,43 +359,43 @@ export const skills = [
 export const leadership: readonly { title: string; text: string }[] = [
   {
     title: 'Team size',
-    text: 'About ten people at BOOTIQ, three through a complete rebuild at Spendee, two at Samba.ai, and about five at KINDRED.',
+    text: 'I led about ten people at BOOTIQ, three at Spendee, two at Samba.ai and about five at KINDRED.',
   },
   {
     title: 'Hiring and mentoring',
     text: 'I hired engineers at Spendee and Samba.ai, and mentored juniors at Mews.',
   },
   {
-    title: 'Direction',
-    text: 'Stack, standards and workflows at Spendee, and the technical direction of more than 20 client projects at BOOTIQ.',
+    title: 'Technical decisions',
+    text: 'I chose the stack and the way of working at Spendee. At BOOTIQ I set the technical direction for more than 20 client projects.',
   },
   {
-    title: 'Management',
-    text: 'I made the case for a new stack to the C-level at Spendee, and set priorities directly with the CEO at Exaforce.',
+    title: 'Working with management',
+    text: 'At Spendee I convinced the C-level to move to a new stack. At Exaforce I set priorities directly with the CEO.',
   },
 ]
 
 /** How I work with AI. The number is the pull requests that my GitHub profile counts for 2026. */
 export const aiWork: readonly { title: string; text: string; brief: string }[] = [
   {
-    title: 'I direct several agents at once',
-    text: 'Each one works in its own copy of the repository, on its own task. My GitHub profile counts more than 5,000 pull requests in 2026.',
+    title: 'Several agents at once',
+    text: 'Each one gets its own copy of the repository and its own task. My GitHub profile shows more than 5,000 pull requests for 2026.',
     brief: 'Each in its own copy of the repository. 5,000+ pull requests in 2026.',
   },
   {
-    title: 'I turn mistakes into checks',
-    text: 'When an agent gets something wrong, the answer is a test, a rule or a hook, so that the next one can’t repeat it.',
-    brief: 'A test, a rule or a hook, so that the next agent can’t repeat them.',
+    title: 'Checks for their mistakes',
+    text: 'When an agent makes a mistake, I add a test, a rule or a hook so that it doesn’t happen again.',
+    brief: 'When one makes a mistake, I add a test, a rule or a hook.',
   },
   {
-    title: 'I build tools for agents',
-    text: 'Pyreon has an MCP server that checks the code an assistant writes, and a component catalogue that machines can read.',
+    title: 'Tools for agents',
+    text: 'I built an MCP server for Pyreon that checks the code an assistant writes, and a component catalogue that it can read.',
     brief: 'Pyreon’s MCP server checks the code that an assistant writes.',
   },
   {
-    title: 'I build on language models',
-    text: 'I make features where the model does part of the work and the application decides what it may touch.',
-    brief: 'The model does part of the work, the app decides what it may touch.',
+    title: 'Products that use AI',
+    text: 'I also build features on top of language models, where the application controls what the model can do.',
+    brief: 'I build features on language models, and limit what they can do.',
   },
 ]
 

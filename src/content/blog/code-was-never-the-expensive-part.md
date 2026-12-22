@@ -1,6 +1,6 @@
 ---
 title: Code was never the expensive part
-description: AI made code cheap. On the projects I’ve worked on, the time was going somewhere else.
+description: AI made code cheap. On the projects I’ve worked on, writing the code was never what took the time.
 date: 2026-04-20T10:00:00Z
 updated: 2026-12-22T10:00:00Z
 tags: [Teams, AI]
@@ -12,7 +12,7 @@ Everyone is excited that AI made code cheap. I keep going back over the projects
 
 Writing code is the fun part. Engineers do it on weekends for free. When a project that should take three months takes eighteen, the other fifteen went somewhere else.
 
-These are the three places where I’d look first.
+I’d look in three places first.
 
 ## People defending their version
 
@@ -24,13 +24,13 @@ I’ve also been on teams where people fought for the result instead. You notice
 
 Half the teams I’ve seen have no process and live in chaos. The other half have rituals that exist because something went wrong three years ago, and nobody is allowed to remove them: estimates that no one trusts, five approvals for a one-line change.
 
-Under most of it sits a fear of breaking things. An extra approval rarely prevents an outage. Mostly it settles who gets the blame. And the fear has a price of its own: people stop refactoring, stop deleting dead code and stop touching anything old.
+Most of it comes from a fear of breaking things. An extra approval rarely prevents an outage. It mostly decides who gets the blame. And people who are afraid stop refactoring, stop deleting dead code and stop touching anything old.
 
 The fast teams I’ve seen had a few rules that matched what they did. We write a test before merging. We post in the channel before touching production. When something broke, they fixed it and moved on.
 
 ## The answer nobody said out loud
 
-The most expensive hour in software is the meeting where someone knew the answer and kept quiet.
+The worst meetings are the ones where someone knew the answer and didn’t say it.
 
 People learn to do that. Say that the deadline is a fantasy or that the feature is the wrong one, and in some companies you become “not a culture fit”. I’ve been on the wrong end of that conversation more than once, sometimes over a solution I had already prototyped in my own time.
 
@@ -42,7 +42,7 @@ A feature that took two weeks can take two days now. That is great if the two we
 
 Often they weren’t. The time went into three months of arguing about whether to build it, two months of waiting for approval, and a rewrite once it turned out that nobody had asked the users.
 
-AI speeds up whatever system you already have. A team with clear goals and honest conversations gets much faster. A team without them builds the wrong thing sooner, and the gap between the two grows.
+AI speeds up whatever system you already have. A team with clear goals and honest conversations gets much faster. A team without them just builds the wrong thing sooner.
 
 So before asking how much code a team can produce now, I’d ask these:
 

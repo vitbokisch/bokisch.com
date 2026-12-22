@@ -21,14 +21,14 @@ export function AiPanel() {
             id="ai"
             size="section"
           >
-            <Quiet>AI agents write much of my code.</Quiet> I answer for all of it
+            <Quiet>AI writes a lot of my code.</Quiet> I’m still responsible for it
           </Heading>
           <Copy
             size="lede"
             state="mist"
           >
-            I work with coding agents every day. My part is to decide what to build, split the work
-            between agents, and build the checks that catch their mistakes and mine.
+            I work with coding agents every day. I decide what to build, split the work between
+            them, and write the checks that catch their mistakes and mine.
           </Copy>
         </Grid>
         <Points
@@ -36,10 +36,8 @@ export function AiPanel() {
           columns={4}
         />
         <Copy state="mist">
-          What went wrong on the way:{' '}
-          <TextLink href="/blog/the-rule-my-agents-never-read/">
-            the rule my agents never read
-          </TextLink>{' '}
+          Two things that went wrong:{' '}
+          <TextLink href="/blog/the-rule-my-agents-never-read/">a rule that never loaded</TextLink>{' '}
           and{' '}
           <TextLink href="/blog/tests-that-never-touched-the-timer/">
             862 tests that missed a freeze

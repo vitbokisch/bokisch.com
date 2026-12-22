@@ -64,7 +64,8 @@ Every component in `src/ui/` is a rocketstyle chain on `el` or `txt` from `src/u
 
 ## Rules for the copy
 
-- First person, plain words, short sentences. No "passionate", "seamless", "cutting-edge" or similar.
+- First person, plain words. Write it the way you would tell a colleague. No "passionate", "seamless", "cutting-edge" or similar.
+- Avoid what makes text sound generated: a quotable last line in every section, very short sentences stacked for effect, "it isn't X, it's Y", bold slogans in front of list items, and titles like "The linter that said nothing". Say what happened, and stop.
 - Every number needs a source. Pyreon figures come from [BENCHMARKS.md](https://github.com/pyreon/pyreon/blob/main/BENCHMARKS.md) and keep their caveat (synthetic, self-run, dated). Pyreon is pre-1.0 and its iOS and Android output is experimental; say so.
 - The public address is the one in `src/content/profile.ts`. Do not publish any other.
 

@@ -34,16 +34,15 @@ function Intro() {
             tag="h1"
             size="page"
           >
-            <Quiet>Two projects,</Quiet> <br />
-            one long argument <br />
-            about components
+            <Quiet>Open source</Quiet> <br /> since 2018
           </Heading>
           <Copy
             size="lede"
             state="mist"
           >
-            Both are MIT licensed. Vitus Labs is a React toolkit I’ve worked on since 2018. Pyreon
-            is what I made when I wanted the framework itself to work differently.
+            I maintain two projects, both MIT licensed. I’ve worked on Vitus Labs, a set of React
+            libraries, since 2018. I started Pyreon because I wanted the framework itself to work
+            differently.
           </Copy>
         </Stack>
       </Wrap>
@@ -66,7 +65,7 @@ function Pyreon() {
           />
         </PyreonExhibit>
         <Copy state="mist">
-          The benchmark record lists what Pyreon loses, and the wins I have since withdrawn.{' '}
+          The benchmark page includes the tests Pyreon loses and the results I had to take back.{' '}
           <TextLink href="https://pyreon.dev/blog/we-keep-retracting-our-benchmark-wins">
             Why I withdraw results
           </TextLink>
@@ -117,7 +116,7 @@ function Github() {
             size="lede"
             state="mist"
           >
-            In 2026 coding agents took over much of my typing, and it shows. The numbers are from{' '}
+            Coding agents do a lot of my typing now, and you can see it in the numbers. They’re from{' '}
             <TextLink href="https://github.com/vitbokisch">my profile</TextLink> on 22 December.
           </Copy>
         </Grid>

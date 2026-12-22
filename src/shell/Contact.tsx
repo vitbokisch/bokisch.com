@@ -38,8 +38,8 @@ export function Contact() {
               size="lede"
               state="mist"
             >
-              Tell me what you need and by when. I’ll tell you honestly whether I’m the right person
-              for it.
+              Send me a few lines about the project and when you need it. If I’m not the right
+              person for it, I’ll tell you.
             </Copy>
             <Cluster gap="s">
               <Button

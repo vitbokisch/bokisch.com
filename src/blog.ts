@@ -12,7 +12,8 @@ import type { PostLink } from '~/sections/Posts'
 export const blog = defineBlog({
   siteUrl: SITE,
   title: 'Writing',
-  description: 'Notes on shipping products, building frameworks and working with other people.',
+  description:
+    'Mostly about things that broke and how I fixed them, and sometimes about working in teams.',
   feedPath: '/blog/rss.xml',
   language: 'en',
   locale: 'en-GB',

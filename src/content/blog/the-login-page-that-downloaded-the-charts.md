@@ -1,11 +1,11 @@
 ---
-title: The login page that downloaded the charts
-description: A sign-in form loaded 1.7 MB of JavaScript, most of it for charts that nobody can see before signing in. The cause was a helper a few lines long.
+title: Why a login page loaded 1.7 MB of JavaScript
+description: Most of it was a chart library, and there are no charts on a login page. The cause was a small helper function.
 date: 2026-12-22T03:00:00Z
 tags: [Web, Performance]
 draft: true
 cover: /og/the-login-page-that-downloaded-the-charts.png
-coverAlt: The login page that downloaded the charts
+coverAlt: Why a login page loaded 1.7 MB of JavaScript
 ---
 
 In a private project of mine, the sign-in page has two fields and a button. It downloaded 1.72 MB of JavaScript.
@@ -24,12 +24,12 @@ So the first thing that the main file did was import one small function, and a m
 
 ## The number to look at
 
-The build report lists files. A visitor downloads chains: a file, everything it imports, and everything those import. Nothing in the report adds that up.
+The build report lists single files. A visitor downloads a file, everything it imports, and everything those files import, and the report doesn’t add that up.
 
 The fix was to keep the helper out of the file with the charts. After that the sign-in page loaded 536 KB, or 145 KB compressed. Its Lighthouse score on a phone went from 56 to 99. Part of that came from better compression and from hosting the fonts ourselves, so I can’t give the helper all the credit.
 
-## What I took from it
+## What to check
 
-- **“Lazy” describes a wish.** The file loads later only if nothing needs it earlier. Check it in the browser’s network panel, on the page where it shouldn’t appear.
-- **Start with the page that everyone sees.** Nobody reaches a fast dashboard except through the page before it.
-- **Small shared code is worth watching.** The large library was never the mistake. The mistake was a few lines that lived in the same house.
+- A lazy file loads later only if nothing needs it earlier. Open the network panel on a page where it shouldn’t appear.
+- Start with the login page, because everyone has to go through it.
+- Look at small shared helpers. The chart library was big, but the problem was a few lines that ended up in the same file.

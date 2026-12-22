@@ -9,10 +9,10 @@ export const profile = {
   site: 'bokisch.com',
   /** One sentence for search results and share cards. */
   description:
-    'Product engineer for hire in Prague. I ship web products, have led teams, work with AI agents every day, and created Pyreon, an open-source UI framework.',
+    'Product engineer for hire in Prague. I’ve built web products for more than 13 years, and I make Pyreon, an open-source UI framework.',
   /** The resume's opening paragraph. */
   summary:
-    'I deliver what the company needs, and fix problems before they happen. I have shipped web products for more than 13 years and led teams of up to about ten people. Today I direct several AI agents at once.',
+    'I’ve built web products for more than 13 years and led teams of up to about ten people. I work out what the company needs, build it, and fix problems before they happen. I work with AI agents every day.',
 } as const
 
 /** Opens a message to me that already has a subject. */
@@ -21,20 +21,20 @@ export const hireHref = `mailto:${profile.email}?subject=${encodeURIComponent('A
 /** What companies can hire me for, each with the job that backs it up. */
 export const services: readonly { title: string; text: string }[] = [
   {
-    title: 'Build it from zero',
-    text: 'From an empty repository to a product in production. I did that at Cinnamon, as founding engineer.',
+    title: 'Start a new product',
+    text: 'I was the founding engineer at Cinnamon and took the product from an empty repository to production.',
   },
   {
-    title: 'Rebuild what slows you down',
-    text: 'I led the complete rebuild of Spendee’s web app, after making the case for it to the management.',
+    title: 'Rebuild an old one',
+    text: 'At Spendee I convinced the management that the web app needed a rebuild, and then led the team that did it.',
   },
   {
-    title: 'Deliver what you need',
-    text: 'I act on my own initiative and fix problems before they happen. When a team needed a lead I was that too, for about ten people at BOOTIQ.',
+    title: 'Work alone or lead a team',
+    text: 'I don’t need much managing. If I see that something is about to break, I fix it. At BOOTIQ I also led about ten people.',
   },
   {
-    title: 'Put AI agents to work',
-    text: 'Rules, tests and checks that let coding agents work safely on your codebase. It’s how I work every day.',
+    title: 'Set up AI coding agents',
+    text: 'I use them every day. I can set up the rules, tests and checks that your team needs to use them safely.',
   },
 ]
 
@@ -66,7 +66,7 @@ export const nav = [
 /** The numbers under the hero. */
 export const facts = [
   { value: '13+', label: 'years shipping web products' },
-  { value: '11', label: 'companies, from three founders to listed ones' },
+  { value: '11', label: 'companies, from three-person startups to listed ones' },
   { value: '80+', label: 'packages in Pyreon, all on npm' },
   { value: '5,000+', label: 'pull requests on GitHub in 2026' },
 ] as const

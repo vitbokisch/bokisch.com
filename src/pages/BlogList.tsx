@@ -59,7 +59,7 @@ export function BlogList(view: BlogListView) {
               {tag ? (
                 <TextLink href="/blog/">Back to all posts</TextLink>
               ) : (
-                'Notes on shipping products, building frameworks and working with other people.'
+                'Mostly about things that broke and how I fixed them, and sometimes about working in teams.'
               )}
             </Copy>
             <Show when={() => !tag && view.tags.length > 0}>

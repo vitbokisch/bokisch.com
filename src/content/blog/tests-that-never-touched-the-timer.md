@@ -1,6 +1,6 @@
 ---
 title: 862 tests passed, and the app froze
-description: I slowed a timer down to save battery. Every test was green and the measurement looked good. Nine hours later I reverted it.
+description: I slowed a timer down to save battery. The tests passed and the numbers looked good, but the screen stopped working and I had to revert it.
 date: 2026-12-22T09:00:00Z
 tags: [Testing, Swift]
 cover: /og/tests-that-never-touched-the-timer.png
@@ -33,7 +33,7 @@ The first switch back to the fast timer stopped the clock for good, and everythi
 
 The tests called the update function themselves: move the clock forward by 16 milliseconds, then look at the result. That is a good way to test what one tick does. It can’t tell you whether any tick arrives.
 
-My change was only about ticks arriving. I had touched the one thing that none of the 862 tests used.
+My change was only about when ticks arrive, and none of the 862 tests covered that.
 
 The first test I wrote for it opened the screen in a real window and waited for the clock. It passed. Then I ran it against the broken version, and it passed there too. The clock in that test had never slowed down, so it never had to speed up again.
 
@@ -41,4 +41,4 @@ The first test I wrote for it opened the screen in a real window and waited for 
 
 - **I put the bug back.** A regression test isn’t finished until I’ve seen it fail on the code it is meant to catch.
 - **One test uses the real clock.** If a change decides _when_ code runs, at least one test has to wait for it like a user does.
-- **I say what I measured.** The second version cut idle CPU from 4.9% to 2.5%, in the simulator. That is a promising number, and it isn’t battery life.
+- **I say what I measured.** The second version cut idle CPU from 4.9% to 2.5%, in the simulator. That’s CPU time, so I don’t call it battery life.

@@ -1,7 +1,7 @@
 ---
 title: 44 times faster, then 25, then 11
 description: I measured the same compiler optimization three times and got a smaller number each time. Later I found out that the test had been timing crashes.
-date: 2026-12-22T14:00:00Z
+date: 2026-12-22T16:00:00Z
 tags: [Pyreon, Performance, Testing]
 cover: /og/44-times-faster-then-11.png
 coverAlt: 44 times faster, then 25, then 11

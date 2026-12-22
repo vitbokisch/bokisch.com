@@ -1,7 +1,7 @@
 ---
 title: How this site makes my resume in five formats
 description: The PDF, Word, Markdown, plain text and JSON files come from the same data as the web page. This is how it works and what went wrong.
-date: 2026-12-22T11:00:00Z
+date: 2026-12-22T14:00:00Z
 tags: [Pyreon, Documents]
 cover: /og/one-resume-five-files.png
 coverAlt: How this site makes my resume in five formats

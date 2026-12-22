@@ -1,7 +1,7 @@
 ---
 title: My flaky tests were hitting a rate limit
 description: Browser tests failed at random, and the server log showed nothing. The API was refusing requests before they reached the logger.
-date: 2026-12-22T13:00:00Z
+date: 2026-12-22T12:00:00Z
 tags: [Testing, Web]
 cover: /og/the-rate-limit-nobody-logged.png
 coverAlt: My flaky tests were hitting a rate limit

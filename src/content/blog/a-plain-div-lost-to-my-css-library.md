@@ -1,7 +1,7 @@
 ---
 title: My benchmark said a styled component was faster than a div
 description: That isn’t possible, but I explained it away and published the numbers. In December I finally checked what the benchmark was doing.
-date: 2026-12-22T21:00:00Z
+date: 2026-12-22T11:00:00Z
 tags: [Vitus Labs, Performance, Testing]
 cover: /og/a-plain-div-lost-to-my-css-library.png
 coverAlt: My benchmark said a styled component was faster than a div

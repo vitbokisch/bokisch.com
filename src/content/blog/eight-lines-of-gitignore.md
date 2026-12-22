@@ -1,7 +1,7 @@
 ---
 title: Why my CI was downloading 861 MB
 description: In 2023 I deleted eight lines from a .gitignore. Three years later, CI jobs got stuck for up to half an hour because of it.
-date: 2026-12-22T15:00:00Z
+date: 2026-12-22T10:00:00Z
 tags: [Vitus Labs, Git, CI]
 cover: /og/eight-lines-of-gitignore.png
 coverAlt: Why my CI was downloading 861 MB

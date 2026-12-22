@@ -1,7 +1,7 @@
 ---
 title: This site went from 99 KB of JavaScript to 36
 description: I rebuilt my site as static pages with a few interactive parts. This is what changed and how much it weighs now.
-date: 2026-12-22T12:00:00Z
+date: 2026-12-22T15:00:00Z
 tags: [Pyreon, Performance]
 cover: /og/rebuilding-this-site.png
 coverAlt: This site went from 99 KB of JavaScript to 36

@@ -1,7 +1,7 @@
 ---
 title: The same button in React and in Pyreon
 description: Rocketstyle started as a React library, and now there’s a Pyreon version too. What’s the same, what’s different, and why I keep both.
-date: 2026-12-22T10:00:00Z
+date: 2026-12-22T13:00:00Z
 tags: [Pyreon, Vitus Labs, Design systems]
 cover: /og/the-same-button-twice.png
 coverAlt: The same button in React and in Pyreon

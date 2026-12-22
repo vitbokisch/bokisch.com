@@ -106,12 +106,27 @@ export const targets = [
   { name: 'Android', note: 'Compose, experimental' },
 ] as const
 
-/** Picks from the two project blogs. */
+/** Picks from the two project blogs, Pyreon's first. */
 export const elsewhere: readonly {
   title: string
   href: string
   label: 'pyreon.dev' | 'vitus-labs.com'
 }[] = [
+  {
+    title: 'How to make a codebase safe for AI coding agents: a practical setup',
+    href: 'https://pyreon.dev/blog/make-a-codebase-safe-for-ai-coding-agents',
+    label: 'pyreon.dev',
+  },
+  {
+    title: 'How to evaluate a young framework before you bet a product on it',
+    href: 'https://pyreon.dev/blog/how-to-evaluate-a-young-framework',
+    label: 'pyreon.dev',
+  },
+  {
+    title: 'Migrating a frontend without stopping feature work: an incremental plan',
+    href: 'https://pyreon.dev/blog/migrating-a-frontend-without-stopping-feature-work',
+    label: 'pyreon.dev',
+  },
   {
     title: 'We proved our list animation wrong, then right',
     href: 'https://vitus-labs.com/blog/model-checking-a-list',
@@ -126,21 +141,6 @@ export const elsewhere: readonly {
     title: 'A design system in an afternoon',
     href: 'https://vitus-labs.com/blog/design-system-in-an-afternoon',
     label: 'vitus-labs.com',
-  },
-  {
-    title: 'Migrating a frontend without stopping feature work: an incremental plan',
-    href: 'https://pyreon.dev/blog/migrating-a-frontend-without-stopping-feature-work',
-    label: 'pyreon.dev',
-  },
-  {
-    title: 'How to evaluate a young framework before you bet a product on it',
-    href: 'https://pyreon.dev/blog/how-to-evaluate-a-young-framework',
-    label: 'pyreon.dev',
-  },
-  {
-    title: 'How to make a codebase safe for AI coding agents: a practical setup',
-    href: 'https://pyreon.dev/blog/make-a-codebase-safe-for-ai-coding-agents',
-    label: 'pyreon.dev',
   },
 ]
 

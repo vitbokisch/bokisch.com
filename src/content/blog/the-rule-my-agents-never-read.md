@@ -1,7 +1,7 @@
 ---
 title: Splitting a 1,718-line rules file for my coding agents
 description: The file had become too long to load every time, so I split it up. One of the new rules never loaded, and nothing warned me.
-date: 2026-12-22T20:00:00Z
+date: 2026-12-22T19:00:00Z
 tags: [AI, Testing]
 cover: /og/the-rule-my-agents-never-read.png
 coverAlt: Splitting a 1,718-line rules file for my coding agents

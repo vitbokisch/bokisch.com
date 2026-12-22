@@ -1,7 +1,7 @@
 ---
 title: Testing two compilers against each other
 description: Pyreon’s compiler exists in JavaScript and in Rust, and tests compare their output. That finds a lot, but not the bugs that both of them have.
-date: 2026-12-22T16:00:00Z
+date: 2026-12-22T20:00:00Z
 tags: [Pyreon, Compilers, Testing]
 cover: /og/two-compilers-agreed.png
 coverAlt: Testing two compilers against each other

@@ -1,7 +1,7 @@
 ---
 title: My linter checked nothing for eight weeks
 description: After a small fix, the lint command reported success without looking at any code. It went out in 39 releases before I noticed.
-date: 2026-12-22T19:00:00Z
+date: 2026-12-22T21:00:00Z
 tags: [Pyreon, Testing, Tooling]
 cover: /og/the-linter-that-said-nothing.png
 coverAlt: My linter checked nothing for eight weeks

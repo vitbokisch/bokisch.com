@@ -16,7 +16,12 @@ export default function SiteTools() {
 
   const open = async () => {
     loaded ??= import('./Palette')
-    const mod = await loaded
+    const mod = await loaded.catch(() => null)
+    if (!mod) {
+      // The connection failed. Forget the attempt, so that the next press makes a new one.
+      loaded = undefined
+      return
+    }
     if (Palette.peek() === null) Palette.set(() => mod.default)
     mod.palette.toggle()
   }

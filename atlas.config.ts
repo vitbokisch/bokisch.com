@@ -19,16 +19,16 @@ export { theme }
 
 export const title = 'bokisch.com design system'
 
-/** The site gets its font from Zero's font plugin. The workbench has no Zero, so it takes the resume's files. */
+/** The site gets its font from Zero's font plugin. `atlas dev` has no Zero, so it takes the resume's files; scripts/build-atlas.ts adds the site's. */
 const face = (weight: number, file: URL) =>
   `@font-face{font-family:Instrument Sans;font-weight:${weight};src:url(${file.href})}`
 
-const css = [
+const devFonts = [
   face(400, new URL('./src/assets/fonts/InstrumentSans-Regular.ttf', import.meta.url)),
   face(600, new URL('./src/assets/fonts/InstrumentSans-SemiBold.ttf', import.meta.url)),
-  cssVars,
-  islandCss(),
-].join('')
+]
+
+const css = [...(import.meta.env?.PROD ? [] : devFonts), cssVars, islandCss()].join('')
 
 /** The provider, the colour variables, and an element for `data-theme` to switch them on. */
 export function wrapper(props: AtlasWrapperProps): VNodeChild {

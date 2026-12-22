@@ -29,7 +29,7 @@ export const openSourceRoles: readonly Role[] = [
     about: 'Open-source, signal-based UI framework in TypeScript. MIT licensed, pre-1.0.',
     headline: 'Designed and built a full-stack UI framework where components run once.',
     brief:
-      'UI framework in TypeScript where components run once: reactivity, a compiler in Rust and JavaScript, and more than 80 packages. Pre-1.0.',
+      'UI framework in TypeScript where components run once: reactivity, a compiler in Rust and JavaScript, and 80+ packages. Pre-1.0.',
     points: [
       'Designed the reactivity model and the compiler. A signal updates the exact DOM node that uses it, without a virtual DOM',
       'Built a Rust compiler backend with a JavaScript fallback; fuzz tests hold both to byte-identical output',

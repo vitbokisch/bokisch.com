@@ -5,9 +5,12 @@ import {
   Document,
   Heading,
   Link,
+  List,
+  ListItem,
   Page,
+  type ResolvedStyles,
   Row,
-  Spacer,
+  Section,
   Text,
 } from '@pyreon/document'
 
@@ -23,16 +26,17 @@ import {
   yearsOf,
 } from '../content/work.ts'
 import { color } from '../theme/tokens.ts'
+import type { ResumeExt } from './files.ts'
 
 /**
- * The resume on one page, as one `@pyreon/document` tree.
+ * The resume on one page, as a `@pyreon/document` tree.
  * `plugins/resume-files.ts` renders it to every download on /resume. The whole
  * history, with every point, is on the page itself and in the JSON file.
  *
- * `layout: 'print'` is the PDF, with dates, roles and results in three columns. The
- * flowing formats (Word, Markdown, plain text) get headings and paragraphs.
+ * The PDF gets columns, drawn by `pdf.ts`. Word, Markdown and plain text get
+ * headings and paragraphs, and `word.ts` sets the ones for Word.
  */
-export type ResumeLayout = 'print' | 'flow'
+export type ResumeLayout = Exclude<ResumeExt, 'json'>
 
 const INK = color.strong.light
 const MIST = color.mist.light
@@ -40,116 +44,232 @@ const FOG = color.fog.light
 const ACCENT = color.accent.light
 const LINE = color.line.light
 
-const SIZE = 8.75
-/** Between the rows of a section. */
-const ROW_GAP = 5
-/** Dates and labels, then the role, then what came of it. */
-const DATE = 58
-const ROLE = 150
+const EXPERIENCE = 'Experience, on contract from 2015 to 2025'
 
-/**
- * The PDF renderer puts a fixed 8pt under every text block and has no option
- * for it. A spacer is an empty 12pt line plus its height, so this one takes
- * its own line back and `points` more.
- */
-const SPACER_LINE = 19.7
-const pullUp = (points: number): DocNode => Spacer({ height: -(SPACER_LINE + points) })
+const contacts = [
+  { href: `mailto:${profile.email}`, label: profile.email },
+  { href: SITE, label: profile.site },
+  ...socials.filter((s) => s.id !== 'x').map((s) => ({ href: s.href, label: s.handle })),
+]
 
-const line = (children: string, props: { color?: string; bold?: boolean } = {}): DocNode =>
-  Text({ size: SIZE, color: MIST, lineHeight: 1.1, ...props, children })
+const degrees = education.filter((e) => !e.exchange)
+/** Each school once, with its degrees. */
+const schools = [...new Set(degrees.map((e) => e.school))].map((name) => ({
+  name,
+  degrees: degrees.filter((e) => e.school === name).map((e) => `${e.field}, ${e.years}`),
+}))
+const exchanges = education
+  .filter((e) => e.exchange)
+  .map((e) => `${e.school} (${e.years})`)
+  .join(', ')
+const spoken = languages.map((l) => `${l.name} (${l.level})`).join(', ')
 
-/** Columns of text: a width for each but the last, which takes the rest. */
-const row = (...cells: [width: number | undefined, nodes: DocNode | DocNode[]][]): DocNode =>
-  Row({
-    children: cells.map(([width, children]) =>
-      Column(width === undefined ? { children } : { width, children }),
-    ),
-  })
+/* ---------------------------------------------------------------- the PDF */
 
-/** Rows with `gap` points between them instead of the renderer's own. */
-const stack = (nodes: DocNode[], gap: number): DocNode[] =>
-  nodes.flatMap((n, i) => (i === 0 ? [n] : [pullUp(8 - gap), n]))
+/** A4 is 595pt wide. */
+const SIDE = 46
+const WIDTH = 595.28 - 2 * SIDE
+/** The narrow column for skills and education, and the space before it. */
+const ASIDE = 142
+const GUTTER = 30
+const MAIN = WIDTH - ASIDE - GUTTER
+const YEARS = 60
 
-const block = (name: string, print: DocNode[], flow: DocNode[], layout: ResumeLayout): DocNode[] =>
-  layout === 'print'
-    ? [
-        pullUp(8.5),
-        Divider({ color: LINE, thickness: 0.75 }),
-        pullUp(3.5),
-        Text({ size: 9.8, color: ACCENT, bold: true, lineHeight: 1.1, children: name }),
-        pullUp(3),
-        ...print,
-      ]
-    : [Heading({ level: 2, color: ACCENT, children: name }), ...flow]
+type Child = DocNode | string
 
-/** Roles with a `brief` get a row each. The others share a last line that only names them. */
-const work = (name: string, all: readonly Role[], layout: ResumeLayout): DocNode[] => {
-  const list = all.filter((r) => r.brief)
-  const others = all
-    .filter((r) => !r.brief)
-    .map((r) => `${r.company}, ${r.title} (${yearsOf(r)})`)
-    .join('. ')
+const styled = (node: DocNode, styles: ResolvedStyles): DocNode => ({ ...node, styles })
 
-  return block(
-    name,
-    stack(
-      [
-        ...list.map((r) =>
-          row(
-            [DATE, line(yearsOf(r), { color: FOG })],
-            [ROLE, [line(r.company, { color: INK, bold: true }), pullUp(8), line(r.title)]],
-            [undefined, line(r.brief ?? '')],
-          ),
-        ),
-        ...(others
-          ? [row([DATE, line('Also', { color: FOG })], [undefined, line(`${others}.`)])]
-          : []),
+const run = (children: Child | Child[], styles: ResolvedStyles): DocNode =>
+  styled(Text({ children }), styles)
+
+const body = (children: Child | Child[], styles: ResolvedStyles = {}): DocNode =>
+  run(children, { fontSize: 8.5, color: MIST, lineHeight: 1.34, ...styles })
+
+const strong = (children: string, styles: ResolvedStyles = {}): DocNode =>
+  body(children, { color: INK, fontWeight: 600, ...styles })
+
+const rule = (width: number, margin: ResolvedStyles['margin']): DocNode =>
+  styled(Divider({ color: LINE, thickness: 0.6 }), { width, ...(margin ? { margin } : {}) })
+
+/** A line, the name of the section under it, and its content. */
+const section = (
+  name: string,
+  width: number,
+  children: DocNode[],
+  { above = 14, below = 7 } = {},
+): DocNode[] => [
+  rule(width, [above, 0, 8, 0]),
+  run(name, {
+    fontSize: 9.6,
+    fontWeight: 600,
+    color: INK,
+    letterSpacing: -0.08,
+    lineHeight: 1.3,
+    margin: [0, 0, below, 0],
+  }),
+  ...children,
+]
+
+const role = (r: Role, i: number): DocNode[] => [
+  styled(
+    Row({
+      children: [
+        Column({ children: body([strong(r.company), `  ${r.title}`]) }),
+        Column({ width: YEARS, children: body(yearsOf(r), { color: FOG, textAlign: 'right' }) }),
       ],
-      ROW_GAP,
-    ),
-    [
-      ...list.flatMap((r) => [
-        Heading({ level: 3, color: INK, children: `${r.title}, ${r.company} (${yearsOf(r)})` }),
-        Text({ color: MIST, children: r.brief ?? '' }),
-      ]),
-      ...(others ? [Text({ color: MIST, children: `Also: ${others}.` })] : []),
+    }),
+    { margin: [i === 0 ? 0 : 7, 0, 1, 0] },
+  ),
+  ...(r.brief ? [body(r.brief)] : []),
+]
+
+/** A small label with its text on the next line. */
+const entry = (label: string, text: string, i: number): DocNode[] => [
+  strong(label, { margin: [i === 0 ? 0 : 6.5, 0, 0.5, 0] }),
+  body(text),
+]
+
+const pdfPage = (): DocNode[] => [
+  Row({
+    children: [
+      Column({
+        children: [
+          run(profile.name, {
+            fontSize: 36,
+            fontWeight: 600,
+            color: INK,
+            letterSpacing: -1.15,
+            lineHeight: 1,
+          }),
+          run(`${profile.role}. ${profile.location}`, {
+            fontSize: 11.5,
+            color: MIST,
+            letterSpacing: -0.08,
+            lineHeight: 1.3,
+            margin: [6, 0, 0, 0],
+          }),
+        ],
+      }),
+      Column({
+        width: ASIDE,
+        children: contacts.map(({ href, label }, i) =>
+          styled(Link({ href, children: label }), {
+            fontSize: 8.6,
+            color: INK,
+            lineHeight: 1.5,
+            margin: [i === 0 ? 7 : 0, 0, 0, 0],
+          }),
+        ),
+      }),
     ],
-    layout,
-  )
+  }),
+
+  // The line and the dot from the site.
+  styled(Divider({ color: LINE, thickness: 0.6 }), { width: WIDTH, margin: [17, 0, 0, 0] }),
+  styled(Divider({ color: ACCENT, thickness: 5 }), { width: 0, margin: [0, 0, 14, 2.5] }),
+
+  run(profile.summary, {
+    fontSize: 11,
+    color: INK,
+    letterSpacing: -0.06,
+    lineHeight: 1.45,
+  }),
+
+  ...section('Working with AI', WIDTH, [
+    Row({
+      gap: 18,
+      children: aiWork.map((a) => Column({ children: entry(a.title, a.brief, 0) })),
+    }),
+  ]),
+
+  Row({
+    gap: GUTTER,
+    children: [
+      Column({
+        width: MAIN,
+        children: [
+          ...section('Open source', MAIN, openSourceRoles.flatMap(role)),
+          ...section(EXPERIENCE, MAIN, roles.flatMap(role)),
+        ],
+      }),
+      Column({
+        width: ASIDE,
+        children: [
+          ...section(
+            'Skills',
+            ASIDE,
+            skills.flatMap((s, i) => entry(s.label, s.items.join(', '), i)),
+          ),
+          ...section('Education and languages', ASIDE, [
+            ...schools.flatMap((s, i) => [
+              ...entry(s.name, s.degrees[0] ?? '', i),
+              ...s.degrees.slice(1).map((d) => body(d, { margin: [2, 0, 0, 0] })),
+            ]),
+            ...entry('Exchanges', exchanges, 1),
+            ...entry('Spoken languages', spoken, 1),
+          ]),
+        ],
+      }),
+    ],
+  }),
+]
+
+/* ------------------------------------------- Word, Markdown, plain text */
+
+/** For Word, a tab moves the years to the right, and a section of rows is a table. */
+const flowPage = (layout: Exclude<ResumeLayout, 'pdf'>): DocNode[] => {
+  const word = layout === 'docx'
+  const heading = (level: 1 | 2 | 3, children: string) => Heading({ level, children })
+  const facts = (
+    rows: readonly (readonly [label: string, text: string])[],
+    between = ': ',
+  ): DocNode[] =>
+    word
+      ? [
+          Section({
+            children: rows.map((cells) =>
+              Row({ children: cells.map((c) => Column({ children: Text({ children: c }) })) }),
+            ),
+          }),
+        ]
+      : [List({ children: rows.map((r) => ListItem({ children: r.join(between) })) })]
+  const jobs = (all: readonly Role[], of: 'of' | 'at') =>
+    all.flatMap((r) => [
+      heading(3, `${r.title} ${of} ${r.company}${word ? `\t${yearsOf(r)}` : ` (${yearsOf(r)})`}`),
+      ...(r.brief ? [Text({ children: r.brief })] : []),
+    ])
+
+  return [
+    heading(1, profile.name),
+    Text({ bold: true, children: `${profile.role}. ${profile.location}` }),
+    Text({
+      children: contacts.flatMap(({ href, label }, i) => [
+        ...(i === 0 ? [] : [' · ']),
+        layout === 'txt' ? label : Link({ href, children: label }),
+      ]),
+    }),
+    Text({ children: profile.summary }),
+    heading(2, 'Working with AI'),
+    ...facts(
+      aiWork.map((a) => [a.title, word ? a.brief : a.text]),
+      '. ',
+    ),
+    heading(2, 'Open source'),
+    ...jobs(openSourceRoles, 'of'),
+    heading(2, EXPERIENCE),
+    ...jobs(roles, 'at'),
+    heading(2, 'Skills'),
+    ...facts(skills.map((s) => [s.label, s.items.join(', ')])),
+    heading(2, 'Education and languages'),
+    ...facts([
+      ...degrees.map((e) => [e.years, `${e.school}. ${e.field}`] as const),
+      ['Exchanges', exchanges],
+      ['Languages', spoken],
+    ]),
+  ]
 }
 
-/** A label and one line of text. `flow` replaces both where there are no columns. */
-const facts = (
-  name: string,
-  list: readonly (readonly [label: string, text: string, flow?: string])[],
-  layout: ResumeLayout,
-  style: { width: number; bold?: boolean },
-): DocNode[] =>
-  block(
-    name,
-    stack(
-      list.map(([label, text]) =>
-        row(
-          [style.width, line(label, style.bold ? { color: INK, bold: true } : { color: FOG })],
-          [undefined, line(text)],
-        ),
-      ),
-      2.5,
-    ),
-    list.map(([label, text, flow = `${label}: ${text}`]) => Text({ color: MIST, children: flow })),
-    layout,
-  )
-
 export function resumeDocument(layout: ResumeLayout) {
-  const print = layout === 'print'
-  const link = (href: string, label: string) =>
-    Link({ href, color: print ? INK : ACCENT, children: label })
-  const contacts = [
-    link(`mailto:${profile.email}`, profile.email),
-    link(SITE, profile.site),
-    ...socials.filter((s) => s.id !== 'x').map((s) => link(s.href, s.handle)),
-  ]
-
   return Document({
     title: `${profile.name}, resume`,
     author: profile.name,
@@ -158,81 +278,8 @@ export function resumeDocument(layout: ResumeLayout) {
     language: 'en',
     children: Page({
       size: 'A4',
-      // Left, top, right, bottom. The renderer's divider is 515pt wide, which is A4 less these sides.
-      margin: [40, 28, 40, 12],
-      children: [
-        ...(print
-          ? [
-              Row({
-                children: [
-                  Column({
-                    children: [
-                      Text({
-                        size: 27,
-                        color: INK,
-                        bold: true,
-                        lineHeight: 1,
-                        children: profile.name,
-                      }),
-                      pullUp(2),
-                      Text({
-                        size: 11,
-                        color: ACCENT,
-                        children: `${profile.role}. ${profile.location}`,
-                      }),
-                    ],
-                  }),
-                  Column({ width: 88, children: contacts.slice(0, 2) }),
-                  Column({ width: 146, children: contacts.slice(2) }),
-                ],
-              }),
-              Text({ size: 9.4, color: INK, lineHeight: 1.18, children: profile.summary }),
-            ]
-          : [
-              Heading({ level: 1, color: INK, children: profile.name }),
-              Text({
-                size: 12,
-                color: INK,
-                bold: true,
-                children: `${profile.role}. ${profile.location}.`,
-              }),
-              ...contacts.map((c) => Text({ children: c })),
-              Text({ size: 12, color: MIST, lineHeight: 1.35, children: profile.summary }),
-            ]),
-
-        ...facts(
-          'Working with AI',
-          aiWork.map((a) => [a.title, a.brief, `${a.title}. ${a.text}`] as const),
-          layout,
-          { width: DATE + ROLE, bold: true },
-        ),
-        ...work('Open source', openSourceRoles, layout),
-        ...work('Experience, on contract from 2015 to 2025', roles, layout),
-        ...facts(
-          'Skills',
-          skills.map((s) => [s.label, s.items.join(', ')] as const),
-          layout,
-          { width: 94 },
-        ),
-        ...facts(
-          'Education and languages',
-          [
-            ...education
-              .filter((e) => !e.exchange)
-              .map((e) => [e.years, `${e.school}. ${e.field}`] as const),
-            [
-              'Exchanges',
-              education
-                .filter((e) => e.exchange)
-                .map((e) => `${e.school} (${e.years})`)
-                .join(', '),
-            ] as const,
-            ['Languages', languages.map((l) => `${l.name} (${l.level})`).join(', ')] as const,
-          ],
-          layout,
-          { width: DATE },
-        ),
-      ],
+      margin: [40, SIDE, 24, SIDE],
+      children: layout === 'pdf' ? pdfPage() : flowPage(layout),
     }),
   })
 }

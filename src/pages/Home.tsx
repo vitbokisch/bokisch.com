@@ -112,9 +112,9 @@ function Hero() {
                 size="lede"
                 state="mist"
               >
-                I build software at Ubiquiti. Before that I led teams at Spendee, KINDRED. and
-                Samba.ai, and shipped products for Exaforce, Mews and STRV. I also created Pyreon,
-                an open-source UI framework.
+                I build software at Ubiquiti. Before that I led teams of up to about ten people, and
+                shipped products for Exaforce, Mews, Spendee and STRV. I also created Pyreon, an
+                open-source UI framework.
               </Copy>
               <Cluster>
                 <Button
@@ -198,8 +198,8 @@ function Services() {
               size="lede"
               state="mist"
             >
-              I work on contract with startups and product teams. You talk to the person who does
-              the work.
+              From 2015 to 2025 I worked on contract with startups and product teams. You talk to
+              the person who does the work.
             </Copy>
             <Cluster>
               <Button

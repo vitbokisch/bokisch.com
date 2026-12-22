@@ -170,6 +170,31 @@ export const scenarios = {
   ],
 }
 
+/** The sidebar: each group, with its components in reading order. */
+const groups = {
+  Actions: ['Button', 'TextLink'],
+  Text: ['Heading', 'Copy', 'Quiet', 'Numeral', 'Prose', 'CodeWindow'],
+  Surfaces: [
+    'Card',
+    'CardBody',
+    'CardLink',
+    'Cells',
+    'CellLink',
+    'Exhibit',
+    'ExhibitCell',
+    'Backdrop',
+  ],
+  Data: ['Stat', 'Meter', 'Chip', 'Glyph'],
+  Lists: ['Rows', 'RowLink'],
+  Layout: ['Wrap', 'Section', 'Band', 'Stack', 'Cluster', 'Grid', 'Cell'],
+}
+
+export const pages = Object.fromEntries(
+  Object.entries(groups).flatMap(([group, names]) =>
+    names.map((name, i) => [name, { group, order: i + 1 }]),
+  ),
+)
+
 /** The widths the layout changes at. */
 export const presets = {
   viewports: [

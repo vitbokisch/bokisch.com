@@ -6,31 +6,38 @@ import zero from '@pyreon/zero/server'
 import { defineConfig } from 'vite'
 
 import { codeDark, codeLight } from './plugins/code-theme.ts'
+import designSystem from './plugins/design-system.ts'
 import resumeFiles from './plugins/resume-files.ts'
 import snippets from './plugins/snippets.ts'
 import { profile, SITE } from './src/content/profile.ts'
+
+/** Plugins for the site's own pages. Atlas runs this config too, and its workbench has no posts or resume. */
+const pages = () => [
+  snippets(),
+  resumeFiles(),
+  designSystem(),
+  content({
+    highlighter: { themes: { light: codeLight, dark: codeDark } },
+    seo: {
+      baseUrl: SITE,
+      rss: {
+        collection: 'blog',
+        path: 'blog/rss.xml',
+        title: `${profile.name}: writing`,
+        description: 'Notes on shipping products and building frameworks.',
+        language: 'en',
+        content: 'full',
+      },
+    },
+  }),
+]
 
 // Order matters: content() turns markdown into JSX, pyreon() compiles JSX, and
 // zero() builds the routes and prerenders them.
 export default defineConfig({
   resolve: { alias: { '~': fileURLToPath(new URL('./src', import.meta.url)) } },
   plugins: [
-    snippets(),
-    resumeFiles(),
-    content({
-      highlighter: { themes: { light: codeLight, dark: codeDark } },
-      seo: {
-        baseUrl: SITE,
-        rss: {
-          collection: 'blog',
-          path: 'blog/rss.xml',
-          title: `${profile.name}: writing`,
-          description: 'Notes on shipping products and building frameworks.',
-          language: 'en',
-          content: 'full',
-        },
-      },
-    }),
+    ...(process.env.ATLAS ? [] : pages()),
     pyreon(),
     zero({
       mode: 'ssg',

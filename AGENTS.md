@@ -30,7 +30,7 @@ Use `bun run test` (vitest), never `bun test`.
 | `src/pages/`, `src/shell/` | Static pages, and the frame around them                                                |
 | `src/styles/site.css`      | The page reset and the islands' styles                                                 |
 | `src/routes/`              | Thin route files that point at `src/pages`                                             |
-| `plugins/`                 | Vite plugins: resume downloads, code snippets, code colours                            |
+| `plugins/`                 | Vite plugins: resume downloads, code snippets, code colours, the design system in dev  |
 
 ## The design system
 
@@ -47,7 +47,8 @@ Every component in `src/ui/` is a rocketstyle chain on `el` or `txt` from `src/u
 - Need a new look? Add a value to an axis. Do not pass `style`, and do not write CSS in a page.
 - Values come from the theme: `t.color.*`, `t.effect.*`, `t.spacing.*`, `t.text.*`. A number is fine where it is used once, a hex colour is not.
 - `extendCss` is for selectors and at-rules only.
-- Export new components from `src/ui/index.ts`. Atlas finds them by itself. If one renders nothing without content, add a scenario to `atlas.config.ts`.
+- Export new components from `src/ui/index.ts`. Atlas finds them by itself; give each one a group in `atlas.config.ts`. If one renders nothing without content, add a scenario to `atlas.config.ts`.
+- `bun run build` also builds Atlas into the site at `/design-system/` (`scripts/build-atlas.ts`), and the footer links to it. The dev server serves the last build there.
 - `src/ui/island-css.ts` writes the Button's theme as `.btn` classes for islands. Change `buttonTheme` in `button.tsx` and both follow.
 
 ## Rules for this site

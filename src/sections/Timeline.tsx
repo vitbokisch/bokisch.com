@@ -54,7 +54,7 @@ function RoleEntry(props: { role: Role }) {
             state="fog"
           >
             {yearsOf(r)}
-            {r.contract ? ', contract' : ''}
+            {r.terms ? `, ${r.terms}` : ''}
           </Copy>
           <Heading
             tag="h3"

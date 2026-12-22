@@ -189,7 +189,7 @@ export function resumeDocument(layout: ResumeLayout) {
           { width: DATE + ROLE, bold: true },
         ),
         ...work('Open source', openSourceRoles, layout),
-        ...work('Experience, mostly on contract', roles, layout),
+        ...work('Experience, on contract from 2015 to 2025', roles, layout),
         ...facts(
           'Skills',
           skills.map((s) => [s.label, s.items.join(', ')] as const),

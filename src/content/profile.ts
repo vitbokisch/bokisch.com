@@ -9,10 +9,10 @@ export const profile = {
   site: 'bokisch.com',
   /** One sentence for search results and share cards. */
   description:
-    'Product engineer and team lead for hire in Prague. I ship web products, work with AI agents every day, and created Pyreon, an open-source UI framework.',
+    'Product engineer for hire in Prague. I ship web products, have led teams, work with AI agents every day, and created Pyreon, an open-source UI framework.',
   /** The resume's opening paragraph. */
   summary:
-    'I have shipped web products for more than 13 years, and led teams at Spendee, KINDRED. and Samba.ai. Today I also direct several AI agents at once, and I build the tools and checks that keep their work correct.',
+    'I deliver what the company needs, and fix problems before they happen. I have shipped web products for more than 13 years and led teams of up to about ten people. Today I direct several AI agents at once.',
 } as const
 
 /** Opens a message to me that already has a subject. */
@@ -29,8 +29,8 @@ export const services: readonly { title: string; text: string }[] = [
     text: 'I led the complete rebuild of Spendee’s web app, after making the case for it to the management.',
   },
   {
-    title: 'Lead the team',
-    text: 'I led teams at Spendee, KINDRED. and Samba.ai, hired and mentored engineers, and set the direction for more than 20 client projects at BOOTIQ.',
+    title: 'Deliver what you need',
+    text: 'I act on my own initiative and fix problems before they happen. When a team needed a lead I was that too, for about ten people at BOOTIQ.',
   },
   {
     title: 'Put AI agents to work',

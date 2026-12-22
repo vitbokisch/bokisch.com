@@ -7,7 +7,7 @@ export interface Role {
   start: number
   /** `null` means the role is current. */
   end: number | null
-  contract?: boolean
+  terms?: 'contract' | 'employee'
   /** What the company is, in one line. */
   about: string
   /** The single most useful sentence about the work. */
@@ -66,12 +66,17 @@ export const roles: readonly Role[] = [
     title: 'Software Engineer',
     start: 2026,
     end: null,
+    terms: 'employee',
     about:
       'Listed US company that makes networking hardware, and the software and apps that run it.',
     headline:
       'Building software at a company that makes networking hardware and the apps that run it.',
-    brief: 'Networking hardware, and the apps that run it. I work on the software.',
-    points: ['Work on the software'],
+    brief:
+      'Networking hardware, and the apps that run it. I deliver the software the company needs, and fix problems before they happen.',
+    points: [
+      'Deliver the software the company needs, on my own initiative',
+      'Fix problems before they happen',
+    ],
   },
   {
     id: 'exaforce',
@@ -80,7 +85,7 @@ export const roles: readonly Role[] = [
     title: 'Senior Product Engineer',
     start: 2024,
     end: 2025,
-    contract: true,
+    terms: 'contract',
     about: 'US security startup building an AI-driven operations platform. Raised a $75M Series A.',
     headline: 'Built the core analytics and worked directly with the CEO on what to ship next.',
     brief:
@@ -99,17 +104,19 @@ export const roles: readonly Role[] = [
     title: 'Tech Lead and Consultant',
     start: 2023,
     end: 2023,
-    contract: true,
+    terms: 'contract',
     about: 'Prague software house, part of BiQ Group.',
-    headline: 'Set the technical direction for more than 20 client projects.',
+    headline:
+      'Led about ten people, and set the technical direction for more than 20 client projects.',
     brief:
-      'Prague software house. Set the technical direction for more than 20 client projects, from architecture to critical production issues.',
+      'Prague software house. Led about ten people, and set the technical direction for more than 20 client projects.',
     points: [
+      'Led a team of about ten people, and planned its growth',
       'Wrote technical analyses and architecture recommendations for more than 20 client projects',
       'Worked with clients directly on business-critical technical problems',
       'Supported sales with technical strategy for deal proposals',
       'Designed web architectures and development workflows for new projects',
-      'Resolved critical production issues, and assessed teams and planned their growth',
+      'Resolved critical production issues',
     ],
   },
   {
@@ -118,14 +125,14 @@ export const roles: readonly Role[] = [
     title: 'Engineering Team and Tech Lead',
     start: 2021,
     end: 2022,
-    contract: true,
+    terms: 'contract',
     about:
       'Agency delivering custom software for large clients, with more than 100 projects running at once.',
-    headline: 'Led teams building everything from MVPs to production systems.',
+    headline: 'Led a team of about five, building everything from MVPs to production systems.',
     brief:
-      'Agency with more than 100 projects at once. Led teams from MVPs to production systems and ran feasibility assessments.',
+      'Agency with more than 100 projects at once. Led a team of about five, from MVPs to production systems, and ran feasibility assessments.',
     points: [
-      'Led teams building everything from MVPs to production systems',
+      'Led a team of about five, building everything from MVPs to production systems',
       'Ran technical feasibility assessments and project estimates',
       'Designed web architectures and improved development workflows',
       'Unblocked the team and removed technical barriers',
@@ -138,7 +145,7 @@ export const roles: readonly Role[] = [
     title: 'Product Manager, Coinmap',
     start: 2021,
     end: 2021,
-    contract: true,
+    terms: 'contract',
     about:
       'Crypto company started by SatoshiLabs, the makers of Trezor. Coinmap maps places that accept crypto.',
     headline: 'Ran the analysis that led to closing the product, and recommended it.',
@@ -157,7 +164,7 @@ export const roles: readonly Role[] = [
     title: 'Founding Product Engineer',
     start: 2019,
     end: 2021,
-    contract: true,
+    terms: 'contract',
     about: 'Social video platform that paid creators in crypto, in real time.',
     headline: 'Founding engineer: took the platform from an empty repository to production.',
     brief:
@@ -176,7 +183,7 @@ export const roles: readonly Role[] = [
     title: 'Senior Frontend Engineer',
     start: 2019,
     end: 2019,
-    contract: true,
+    terms: 'contract',
     about: 'Cloud software for running hotels, founded in Prague.',
     headline: 'Designed and built messaging between hotels and guests, prototype to production.',
     brief:
@@ -195,7 +202,7 @@ export const roles: readonly Role[] = [
     title: 'Lead Frontend Engineer',
     start: 2018,
     end: 2019,
-    contract: true,
+    terms: 'contract',
     about: 'AI marketing automation for e-commerce, based in Prague.',
     headline: 'Led the frontend and designed two new products from the ground up.',
     brief:
@@ -214,7 +221,7 @@ export const roles: readonly Role[] = [
     title: 'Lead Frontend Engineer',
     start: 2016,
     end: 2018,
-    contract: true,
+    terms: 'contract',
     about: 'Personal finance and budgeting app, made in Prague.',
     headline: 'Led a team of three through a complete rebuild of the web app.',
     brief:
@@ -233,7 +240,7 @@ export const roles: readonly Role[] = [
     title: 'Frontend Engineer',
     start: 2015,
     end: 2016,
-    contract: true,
+    terms: 'contract',
     about: 'Software design and engineering studio, Prague and Los Angeles.',
     headline: 'Built ride-sharing and investment products for US startups.',
     brief:
@@ -354,22 +361,22 @@ export const skills = [
   },
 ] as const
 
-/** Leading people, with the job behind each point. */
+/** Teams I led in earlier roles, with the job behind each point. */
 export const leadership: readonly { title: string; text: string }[] = [
   {
-    title: 'I lead teams',
-    text: 'Three people through a complete rebuild at Spendee, two at Samba.ai, and teams at KINDRED. from first versions to production.',
+    title: 'Team size',
+    text: 'About ten people at BOOTIQ, three through a complete rebuild at Spendee, two at Samba.ai, and about five at KINDRED.',
   },
   {
-    title: 'I hire and mentor',
+    title: 'Hiring and mentoring',
     text: 'I hired engineers at Spendee and Samba.ai, and mentored juniors at Mews.',
   },
   {
-    title: 'I set the direction',
+    title: 'Direction',
     text: 'Stack, standards and workflows at Spendee, and the technical direction of more than 20 client projects at BOOTIQ.',
   },
   {
-    title: 'I speak with management',
+    title: 'Management',
     text: 'I made the case for a new stack to the C-level at Spendee, and set priorities directly with the CEO at Exaforce.',
   },
 ]

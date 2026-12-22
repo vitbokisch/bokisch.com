@@ -78,6 +78,7 @@ export function Contact() {
                   Contact card
                 </TextLink>
                 <TextLink href="/blog/rss.xml">RSS</TextLink>
+                <TextLink href="/design-system/">Design system</TextLink>
               </Cluster>
               <Copy
                 size="small"

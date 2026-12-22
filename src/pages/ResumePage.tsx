@@ -48,8 +48,8 @@ const Contents = el
   }))
 
 const FACTS = [
-  { href: '#people', label: 'Leading people' },
   { href: '#ai', label: 'Working with AI' },
+  { href: '#people', label: 'Teams I’ve led' },
   { href: '#projects', label: 'Open source' },
   { href: '#experience', label: 'Experience' },
   { href: '#skills', label: 'Skills' },
@@ -228,20 +228,20 @@ function Resume() {
       <OnThisPage />
       <Stack gap="huge">
         <Block
-          id="people"
-          title="Leading people"
-        >
-          <Points
-            items={leadership}
-            columns={2}
-          />
-        </Block>
-        <Block
           id="ai"
           title="Working with AI"
         >
           <Points
             items={aiWork}
+            columns={2}
+          />
+        </Block>
+        <Block
+          id="people"
+          title="Teams I’ve led"
+        >
+          <Points
+            items={leadership}
             columns={2}
           />
         </Block>

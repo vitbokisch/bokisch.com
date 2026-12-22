@@ -7,7 +7,7 @@ cover: /og/the-loss-that-was-a-typeerror.png
 coverAlt: The loss that was a TypeError
 ---
 
-Pyreon has a small library that keeps a value in the browser’s storage. In July I compared it with Zustand and Jotai. Writing a value was about 1.4 times slower than with Zustand.
+Pyreon has a small library that keeps a value in the browser’s storage. In July 2026 I compared it with Zustand and Jotai. Writing a value was about 1.4 times slower than with Zustand.
 
 I try to publish losses as readily as wins, so I wrote it down with a reason: storage itself is slow, and next to it the difference hardly matters. It read like an honest trade-off.
 

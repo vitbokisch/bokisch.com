@@ -8,7 +8,7 @@ cover: /og/my-5-kb-css-engine-weighs-7.png
 coverAlt: My 5 KB CSS engine weighs 7 KB now
 ---
 
-In June I published a post called “Why I wrote a 5 KB CSS-in-JS engine”. The engine is called styler, and it weighs 7 KB now. No single change did that, and I didn’t notice until I measured.
+In June 2026 I published a post called “Why I wrote a 5 KB CSS-in-JS engine”. The engine is called styler, and it weighs 7 KB now. No single change did that, and I didn’t notice until I measured.
 
 ## Why I wrote it
 

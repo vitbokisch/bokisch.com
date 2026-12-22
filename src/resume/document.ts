@@ -40,10 +40,12 @@ const FOG = color.fog.light
 const ACCENT = color.accent.light
 const LINE = color.line.light
 
-const SIZE = 8.5
+const SIZE = 8.75
+/** Between the rows of a section. */
+const ROW_GAP = 5
 /** Dates and labels, then the role, then what came of it. */
-const DATE = 62
-const ROLE = 148
+const DATE = 58
+const ROLE = 150
 
 /**
  * The PDF renderer puts a fixed 8pt under every text block and has no option
@@ -80,25 +82,41 @@ const block = (name: string, print: DocNode[], flow: DocNode[], layout: ResumeLa
       ]
     : [Heading({ level: 2, color: ACCENT, children: name }), ...flow]
 
-const work = (name: string, list: readonly Role[], layout: ResumeLayout): DocNode[] =>
-  block(
+/** Roles with a `brief` get a row each. The others share a last line that only names them. */
+const work = (name: string, all: readonly Role[], layout: ResumeLayout): DocNode[] => {
+  const list = all.filter((r) => r.brief)
+  const others = all
+    .filter((r) => !r.brief)
+    .map((r) => `${r.company}, ${r.title} (${yearsOf(r)})`)
+    .join('. ')
+
+  return block(
     name,
     stack(
-      list.map((r) =>
-        row(
-          [DATE, line(yearsOf(r), { color: FOG })],
-          [ROLE, [line(r.company, { color: INK, bold: true }), pullUp(8), line(r.title)]],
-          [undefined, line(r.brief)],
+      [
+        ...list.map((r) =>
+          row(
+            [DATE, line(yearsOf(r), { color: FOG })],
+            [ROLE, [line(r.company, { color: INK, bold: true }), pullUp(8), line(r.title)]],
+            [undefined, line(r.brief ?? '')],
+          ),
         ),
-      ),
-      3,
+        ...(others
+          ? [row([DATE, line('Also', { color: FOG })], [undefined, line(`${others}.`)])]
+          : []),
+      ],
+      ROW_GAP,
     ),
-    list.flatMap((r) => [
-      Heading({ level: 3, color: INK, children: `${r.title}, ${r.company} (${yearsOf(r)})` }),
-      Text({ color: MIST, children: r.brief }),
-    ]),
+    [
+      ...list.flatMap((r) => [
+        Heading({ level: 3, color: INK, children: `${r.title}, ${r.company} (${yearsOf(r)})` }),
+        Text({ color: MIST, children: r.brief ?? '' }),
+      ]),
+      ...(others ? [Text({ color: MIST, children: `Also: ${others}.` })] : []),
+    ],
     layout,
   )
+}
 
 /** A label and one line of text. `flow` replaces both where there are no columns. */
 const facts = (
@@ -116,7 +134,7 @@ const facts = (
           [undefined, line(text)],
         ),
       ),
-      1.7,
+      2.5,
     ),
     list.map(([label, text, flow = `${label}: ${text}`]) => Text({ color: MIST, children: flow })),
     layout,

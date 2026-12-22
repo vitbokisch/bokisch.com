@@ -7,7 +7,7 @@ cover: /og/eight-lines-of-gitignore.png
 coverAlt: Eight lines of .gitignore, 861 MB
 ---
 
-In August a CI job in the [Vitus Labs UI system](https://github.com/vitus-labs/ui-system) hung for 34 minutes. Another took 15. Both were stuck on the first step, checking out the code.
+In August 2026 a CI job in the [Vitus Labs UI system](https://github.com/vitus-labs/ui-system) hung for 34 minutes. Another took 15. Both were stuck on the first step, checking out the code.
 
 The code is a few megabytes of TypeScript. The jobs were downloading 861 MB.
 

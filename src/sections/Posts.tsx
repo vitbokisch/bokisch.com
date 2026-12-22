@@ -1,30 +1,25 @@
 import { For } from '@pyreon/core'
-import { formatDate } from '@pyreon/format'
 
-import { CardBody, CardLink, Copy, Grid, Heading, RowLink, Rows, Stack } from '~/ui'
+import { CardBody, CardLink, Copy, Grid, Heading, RowLink, Rows } from '~/ui'
 
 import { Cover } from './Cover'
 
 export interface PostLink {
   title: string
   href: string
-  /** `YYYY-MM-DD` */
-  date: string
+  /** The small line with the title: its topic, or the site it is on. */
+  label: string
   description?: string | undefined
-  /** The site it is on, when that is another one. */
-  source?: string
 }
 
-export const showDate = (date: string) => formatDate(date, { locale: 'en-GB', dateStyle: 'medium' })
-
-function Day(props: { date: string }) {
+function Label(props: { text: string }) {
   return (
     <Copy
       size="small"
       state="fog"
       tag="span"
     >
-      <time datetime={props.date}>{showDate(props.date)}</time>
+      {props.text}
     </Copy>
   )
 }
@@ -58,7 +53,7 @@ export function PostCards(props: {
             >
               <Cover href={p.href} />
               <CardBody>
-                <Day date={p.date} />
+                <Label text={p.label} />
                 <Heading
                   tag={props.level ?? 'h3'}
                   size="title"
@@ -82,7 +77,7 @@ export function PostCards(props: {
   )
 }
 
-/** Posts as plain rows: the date and the title. */
+/** Posts as plain rows: the label and the title. */
 export function PostRows(props: { posts: readonly PostLink[]; reveal?: boolean }) {
   return (
     <Rows data-reveal-each={props.reveal ? '' : undefined}>
@@ -93,24 +88,13 @@ export function PostRows(props: { posts: readonly PostLink[]; reveal?: boolean }
         {(p) => (
           <li>
             <RowLink href={p.href}>
-              <Day date={p.date} />
-              <Stack gap="xxs">
-                <Heading
-                  tag="h3"
-                  size="card"
-                >
-                  {p.title}
-                </Heading>
-                {p.source ? (
-                  <Copy
-                    size="small"
-                    state="fog"
-                    tag="span"
-                  >
-                    {p.source}
-                  </Copy>
-                ) : null}
-              </Stack>
+              <Label text={p.label} />
+              <Heading
+                tag="h3"
+                size="card"
+              >
+                {p.title}
+              </Heading>
             </RowLink>
           </li>
         )}

@@ -110,44 +110,37 @@ export const targets = [
 export const elsewhere: readonly {
   title: string
   href: string
-  date: string
-  source: 'pyreon.dev' | 'vitus-labs.com'
+  label: 'pyreon.dev' | 'vitus-labs.com'
 }[] = [
   {
     title: 'We proved our list animation wrong, then right',
     href: 'https://vitus-labs.com/blog/model-checking-a-list',
-    date: '2026-12-22',
-    source: 'vitus-labs.com',
+    label: 'vitus-labs.com',
   },
   {
     title: 'Your modal leaks focus in Safari',
     href: 'https://vitus-labs.com/blog/safari-tab-focus-trap',
-    date: '2026-12-22',
-    source: 'vitus-labs.com',
+    label: 'vitus-labs.com',
   },
   {
     title: 'A design system in an afternoon',
     href: 'https://vitus-labs.com/blog/design-system-in-an-afternoon',
-    date: '2026-12-22',
-    source: 'vitus-labs.com',
+    label: 'vitus-labs.com',
   },
   {
     title: 'Migrating a frontend without stopping feature work: an incremental plan',
     href: 'https://pyreon.dev/blog/migrating-a-frontend-without-stopping-feature-work',
-    date: '2026-12-19',
-    source: 'pyreon.dev',
+    label: 'pyreon.dev',
   },
   {
     title: 'How to evaluate a young framework before you bet a product on it',
     href: 'https://pyreon.dev/blog/how-to-evaluate-a-young-framework',
-    date: '2026-12-15',
-    source: 'pyreon.dev',
+    label: 'pyreon.dev',
   },
   {
     title: 'How to make a codebase safe for AI coding agents: a practical setup',
     href: 'https://pyreon.dev/blog/make-a-codebase-safe-for-ai-coding-agents',
-    date: '2026-12-13',
-    source: 'pyreon.dev',
+    label: 'pyreon.dev',
   },
 ]
 

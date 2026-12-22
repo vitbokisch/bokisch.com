@@ -2,7 +2,7 @@ import { For, Show } from '@pyreon/core'
 import type { BlogListView } from '@pyreon/zero-content/blog'
 
 import { toPostLink } from '~/blog'
-import { profile } from '~/content/profile'
+import { profile, SITE } from '~/content/profile'
 import { elsewhere } from '~/content/projects'
 import { PostCards, PostRows } from '~/sections/Posts'
 import { usePageHead } from '~/shell/head'
@@ -20,6 +20,15 @@ export function BlogList(view: BlogListView) {
     path: view.href(view.page),
     title: `${name}${view.page > 1 ? `, page ${view.page}` : ''}: ${profile.name}`,
     description: tag ? `What I’ve written about ${tag.name}.` : view.config.description,
+    jsonLd: {
+      '@type': 'CollectionPage',
+      name,
+      hasPart: posts.map((p) => ({
+        '@type': 'BlogPosting',
+        headline: p.title,
+        url: SITE + p.href,
+      })),
+    },
   })
 
   return (
@@ -78,7 +87,7 @@ export function BlogList(view: BlogListView) {
               aria-label="Pages"
               gap="l"
             >
-              {view.page > 1 ? <TextLink href={page(view.page - 1)}>Newer posts</TextLink> : null}
+              {view.page > 1 ? <TextLink href={page(view.page - 1)}>Previous page</TextLink> : null}
               <Copy
                 tag="span"
                 state="fog"
@@ -86,7 +95,7 @@ export function BlogList(view: BlogListView) {
                 Page {view.page} of {view.pageCount}
               </Copy>
               {view.page < view.pageCount ? (
-                <TextLink href={page(view.page + 1)}>Older posts</TextLink>
+                <TextLink href={page(view.page + 1)}>Next page</TextLink>
               ) : null}
             </Cluster>
           </Show>

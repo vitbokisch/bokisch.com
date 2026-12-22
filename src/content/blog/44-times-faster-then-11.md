@@ -11,11 +11,11 @@ A button in a design system is rarely just a button. In Pyreon’s it passes thr
 
 On the day I merged it, my test said it was 44 times faster.
 
-| When   | Normal               | Prepared by the compiler | Ratio |
-| ------ | -------------------- | ------------------------ | ----- |
-| April  | 8.8 ms for 200       | 0.2 ms                   | 44×   |
-| 18 May | about 5.1 ms for 200 | 0.2 ms                   | 25×   |
-| 28 May | about 8.6 ms for 150 | about 0.8 ms             | 11×   |
+| When       | Normal               | Prepared by the compiler | Ratio |
+| ---------- | -------------------- | ------------------------ | ----- |
+| April 2026 | 8.8 ms for 200       | 0.2 ms                   | 44×   |
+| 18 May     | about 5.1 ms for 200 | 0.2 ms                   | 25×   |
+| 28 May     | about 8.6 ms for 150 | about 0.8 ms             | 11×   |
 
 I didn’t make it slower. Each time, I measured something more honest.
 

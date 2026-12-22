@@ -13,8 +13,8 @@ export interface Role {
   /** The single most useful sentence about the work. */
   headline: string
   points: readonly string[]
-  /** The role in the one-page downloads: what it was and what came of it. */
-  brief: string
+  /** The role in the one-page downloads: what it was and what came of it. Without one, they only name it. */
+  brief?: string
 }
 
 /** Open-source work, listed first on the resume. */
@@ -149,8 +149,6 @@ export const roles: readonly Role[] = [
     about:
       'Crypto company started by SatoshiLabs, the makers of Trezor. Coinmap maps places that accept crypto.',
     headline: 'Ran the analysis that led to closing the product, and recommended it.',
-    brief:
-      'Crypto company from the makers of Trezor. My market analysis recommended closing the product and led to a strategic pivot.',
     points: [
       'Ran market research and competitive analysis for Coinmap, the crypto location platform',
       'Designed business model options and strategic roadmaps for the C-level',
@@ -243,8 +241,6 @@ export const roles: readonly Role[] = [
     terms: 'contract',
     about: 'Software design and engineering studio, Prague and Los Angeles.',
     headline: 'Built ride-sharing and investment products for US startups.',
-    brief:
-      'Product studio, Prague and Los Angeles. Built ride-sharing and investment products for US startups.',
     points: [
       'Built full web applications for US startups, including ride-sharing and investment platforms',
       'Worked across several teams on fast-moving projects',
@@ -260,7 +256,6 @@ export const roles: readonly Role[] = [
     end: 2014,
     about: 'IBM’s centre at the Czech Technical University in Prague.',
     headline: 'Designed and built business process applications on IBM BPM.',
-    brief: 'Designed and built business process applications on IBM BPM.',
     points: [
       'Full-stack developer and designer for IBM BPM solutions',
       'Led UX, design and frontend development of a BPMN web application',

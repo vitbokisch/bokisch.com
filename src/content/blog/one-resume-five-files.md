@@ -54,7 +54,7 @@ This site works around the first five, with a comment at each spot. The fixes be
 
 The first version listed everything I’d done at every job. It came to three pages, and it was complete and tiring.
 
-The downloads are now one page. Each role gets a line or two: what the company was and what came of my work. The full list stays on the web page, where scrolling costs nothing, and in the JSON file.
+The downloads are now one page. Most roles get a line or two: what the company was and what came of my work. The oldest are only named. The full list stays on the web page, where scrolling costs nothing, and in the JSON file.
 
 Getting there was mostly writing. The layout only had to stop wasting space: dates, roles and results sit in three columns, and the contacts moved up beside my name.
 

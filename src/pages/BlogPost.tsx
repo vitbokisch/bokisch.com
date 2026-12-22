@@ -3,7 +3,7 @@ import type { BlogPost, BlogPostView } from '@pyreon/zero-content/blog'
 
 import { toPostLink } from '~/blog'
 import { PostTools } from '~/islands'
-import { PostCards, showDate } from '~/sections/Posts'
+import { PostCards } from '~/sections/Posts'
 import { usePostHead } from '~/shell/head'
 import { Backdrop, Cluster, Copy, el, Heading, Prose, Section, Stack, TextLink, Wrap } from '~/ui'
 
@@ -17,8 +17,6 @@ const Column = el.config({ name: 'Column' }).theme((t) => ({
 
 function PostHead(props: { post: BlogPost }) {
   const post = props.post
-  const date = post.date.toISOString().slice(0, 10)
-  const updated = post.updated?.toISOString().slice(0, 10)
 
   return (
     <Stack gap="l">
@@ -29,13 +27,7 @@ function PostHead(props: { post: BlogPost }) {
           size="small"
           state="fog"
         >
-          <time datetime={date}>{showDate(date)}</time>
-          {updated ? (
-            <>
-              , rewritten <time datetime={updated}>{showDate(updated)}</time>
-            </>
-          ) : null}
-          , {post.readingMinutes} min read
+          {post.readingMinutes} min read
         </Copy>
       </Cluster>
       <Heading
@@ -56,7 +48,7 @@ function PostHead(props: { post: BlogPost }) {
 
 export function BlogPostPage(view: BlogPostView) {
   const post = view.post
-  usePostHead(post.url, post.title)
+  usePostHead(post)
   const more = [view.next, view.previous, ...view.related]
     .filter((p) => p !== undefined)
     .filter((p, i, all) => all.findIndex((o) => o.slug === p.slug) === i)

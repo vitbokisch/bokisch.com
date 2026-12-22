@@ -24,9 +24,10 @@ export const blog = defineBlog({
   notFound: NotFound,
 })
 
+/** Posts show no date. The one in the frontmatter only puts them in order. */
 export const toPostLink = (p: BlogPost): PostLink => ({
   title: p.title,
   href: `${p.url}/`,
-  date: p.date.toISOString().slice(0, 10),
+  label: p.tags[0]?.name ?? 'Notes',
   description: p.description,
 })

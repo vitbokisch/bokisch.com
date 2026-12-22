@@ -9,7 +9,7 @@ coverAlt: The leak was in the leak detector
 
 Every night a job looks for memory leaks in Pyreon. It opens a test app in Chromium, repeats one action 15 times, forces garbage collection between rounds and fits a line through the heap sizes. If the heap grows by more than 50,000 bytes a round, the job fails.
 
-In May all 43 of its scenarios [came back flat](https://github.com/pyreon/pyreon/pull/772). On 16 October five of them went red, and they stayed red for twelve days.
+In May 2026 all 43 of its scenarios [came back flat](https://github.com/pyreon/pyreon/pull/772). On 16 October five of them went red, and they stayed red for twelve days.
 
 ## The obvious suspect
 

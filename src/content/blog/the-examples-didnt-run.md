@@ -8,7 +8,7 @@ cover: /og/the-examples-didnt-run.png
 coverAlt: The examples in my own posts didn’t run
 ---
 
-When I announced my React libraries in April, the post had an example with a line like this:
+When I announced my React libraries in April 2026, the post had an example with a line like this:
 
 ```ts
 Button.theme.size({ small: { fontSize: 14 } })

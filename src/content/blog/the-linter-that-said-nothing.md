@@ -9,7 +9,7 @@ coverAlt: The linter that said nothing for 39 releases
 
 Pyreon has a linter, `pyreon-lint`. In a fresh checkout it sometimes failed with “command not found”, because the command pointed at a file that didn’t exist until the first build.
 
-In May I fixed that with a tiny wrapper that is always there:
+In May 2026 I fixed that with a tiny wrapper that is always there:
 
 ```ts
 #!/usr/bin/env node

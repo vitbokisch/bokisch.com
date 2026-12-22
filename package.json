@@ -29,7 +29,6 @@
     "@pyreon/core": "0.59.0",
     "@pyreon/document": "0.59.0",
     "@pyreon/elements": "0.59.0",
-    "@pyreon/format": "0.59.0",
     "@pyreon/head": "0.59.0",
     "@pyreon/hooks": "0.59.0",
     "@pyreon/hotkeys": "0.59.0",

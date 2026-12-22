@@ -1,13 +1,13 @@
 ---
 title: A plain div lost to my CSS library
-description: In August my benchmark said that a styled component mounts faster than a bare div. I explained it away. In December I counted how often anything rendered.
+description: In August 2026 my benchmark said that a styled component mounts faster than a bare div. I explained it away. In December I counted how often anything rendered.
 date: 2026-12-22T21:00:00Z
 tags: [Vitus Labs, Performance, Testing]
 cover: /og/a-plain-div-lost-to-my-css-library.png
 coverAlt: A plain div lost to my CSS library
 ---
 
-In August my benchmark reported that mounting a component styled with my CSS library was faster than mounting a plain `div`.
+In August 2026 my benchmark reported that mounting a component styled with my CSS library was faster than mounting a plain `div`.
 
 | Mount, in the browser suite | Operations per second |
 | --------------------------- | --------------------- |

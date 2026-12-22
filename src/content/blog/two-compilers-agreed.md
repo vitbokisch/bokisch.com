@@ -7,7 +7,7 @@ cover: /og/two-compilers-agreed.png
 coverAlt: Two compilers agreed, and both were wrong
 ---
 
-Pyreon’s compiler exists twice. The original is JavaScript. In April [a second one in Rust](https://github.com/pyreon/pyreon/pull/274) arrived, 3.7 to 8.2 times faster depending on the file, and it is the one your build uses when a binary exists for your platform. The JavaScript one is the fallback.
+Pyreon’s compiler exists twice. The original is JavaScript. In April 2026 [a second one in Rust](https://github.com/pyreon/pyreon/pull/274) arrived, 3.7 to 8.2 times faster depending on the file, and it is the one your build uses when a binary exists for your platform. The JavaScript one is the fallback.
 
 Two implementations of the same thing need a rule, and ours is strict: the output has to be identical, byte for byte. That gives you a test for free. Compile the same input with both and compare the strings.
 

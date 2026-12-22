@@ -95,30 +95,22 @@ const draw = async (file: string, layers: Layer[]) => {
   console.log(file.replace(`${root}/`, ''))
 }
 
-/** The site's own image is its hero: the portrait in the gap between the two names. */
+/** The site's own image is its hero: the words on the left, the portrait on the right. */
 async function drawSite() {
-  const name = { size: 188, fill: color.strong.dark, width: 900, bold: true, spacing: -12 }
-  const [first, last, claim, photo] = await Promise.all([
-    text('Vít', name),
-    text('Bokisch', name),
-    text('I ship products. I build frameworks.', {
-      size: 36,
-      fill: color.strong.dark,
-      width: 900,
-      spacing: -0.9,
-    }),
-    sharp(join(root, 'src/assets/images/vit-profile.png')).resize({ width: 440 }).png().toBuffer(),
+  const line = { size: 82, width: 900, bold: true, spacing: -4 }
+  const [name, ship, build, photo] = await Promise.all([
+    text(profile.name, { size: 34, fill: color.strong.dark, width: 700, spacing: -0.7 }),
+    text('I ship products.', { ...line, fill: color.strong.dark }),
+    text('I build frameworks.', { ...line, fill: color.fog.dark }),
+    sharp(join(root, 'src/assets/images/vit-profile.png')).resize({ width: 470 }).png().toBuffer(),
   ])
-  const { height: photoHeight = 0 } = await sharp(photo).metadata()
-  const { width: lastWidth = 0, height: lastHeight = 0 } = await sharp(last).metadata()
-  const { height: firstHeight = 0 } = await sharp(first).metadata()
-  const baseline = 330
+  const { height = 0 } = await sharp(photo).metadata()
 
   await draw(join(root, 'public/og.png'), [
-    { input: claim, left: MARGIN - 4, top: 64 },
-    { input: first, left: MARGIN - 12, top: baseline - firstHeight },
-    { input: last, left: WIDTH - MARGIN - lastWidth, top: baseline - lastHeight },
-    { input: photo, left: 232, top: HORIZON - photoHeight + 8 },
+    { input: photo, left: WIDTH - 470 - 14, top: HORIZON - height + 8 },
+    { input: name, left: MARGIN, top: 178 },
+    { input: ship, left: MARGIN, top: 252 },
+    { input: build, left: MARGIN, top: 340 },
     { input: ground, left: 0, top: 0 },
   ])
 }

@@ -11,22 +11,12 @@ const POINTS = 241
 const REACH = 44
 const FLAT = toPath(new Float32Array(POINTS), WIDTH, REST)
 
-const number = new Intl.NumberFormat('en')
-
 /**
  * The line the hero stands on. Plucked once on arrival and by the pointer after
  * that; it settles and stops drawing when nothing touches it.
- *
- * It is also the site's shortest demonstration of Pyreon. `line` is a signal,
- * two `d` attributes read it, a text node counts it, and this function body runs
- * once however long the line moves.
  */
 export default function Trace() {
-  let runs = 0
-  runs++
-
   const line = signal(FLAT)
-  const updates = signal(0)
   const area = computed(() => `${line()}V${HEIGHT}H0Z`)
   let svg: SVGElement | null = null
 
@@ -39,7 +29,6 @@ export default function Trace() {
     const draw = () => {
       const moving = string.step()
       line.set(toPath(string.y, WIDTH, REST))
-      updates.update((n) => n + 1)
       frame = moving ? requestAnimationFrame(draw) : 0
     }
     const pluck = (at: number, amount: number) => {
@@ -102,13 +91,6 @@ export default function Trace() {
           d={() => line()}
         />
       </svg>
-      <p class="trace__note">
-        <span>
-          This line is a Pyreon component. It has run {String(runs)} time and updated{' '}
-          <b>{() => number.format(updates())}</b> times since you arrived.
-        </span>
-        <a href="/open-source/">How that works</a>
-      </p>
     </div>
   )
 }

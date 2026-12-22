@@ -126,8 +126,7 @@
     }
   }
 
-  .tool:focus-visible,
-  .trace a:focus-visible {
+  .tool:focus-visible {
     outline: 2px solid var(--c-accent);
     outline-offset: -3px;
     border-radius: 99px;
@@ -138,10 +137,12 @@
     position: relative;
     z-index: 1;
     margin-top: -104px; /* 60px down to the line, 44px more of the portrait behind it */
+    margin-bottom: -24px;
     pointer-events: none;
   }
 
   .trace__svg {
+    display: block;
     width: 100%;
     height: 120px;
     overflow: visible;
@@ -156,36 +157,6 @@
     stroke: var(--c-accent);
     stroke-width: 2.5;
     vector-effect: non-scaling-stroke;
-  }
-
-  .trace__note {
-    display: flex;
-    flex-wrap: wrap;
-    gap: 2px 20px;
-    margin: -36px 0 0;
-    padding: 0 max(16px, calc((100% - 1240px) / 2));
-    color: var(--c-fog);
-    font-size: 14px;
-    line-height: 1.55;
-    background: var(--c-bg);
-    pointer-events: auto;
-  }
-
-  @media (min-width: 768px) {
-    .trace__note {
-      padding-inline: max(32px, calc((100% - 1240px) / 2));
-    }
-  }
-
-  .trace__note b {
-    color: var(--c-accent);
-    font-weight: 500;
-    font-variant-numeric: tabular-nums;
-  }
-
-  .trace__note a {
-    color: var(--c-mist);
-    text-underline-offset: 0.28em;
   }
 
   /* The price demo */

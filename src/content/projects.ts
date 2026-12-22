@@ -110,22 +110,48 @@ export const targets = [
   { name: 'Android', note: 'Compose, experimental' },
 ] as const
 
-/** Longer pieces published on the Pyreon blog. */
-export const elsewhere: readonly { title: string; href: string; date: string }[] = [
+/** Picks from the two project blogs. */
+export const elsewhere: readonly {
+  title: string
+  href: string
+  date: string
+  source: 'pyreon.dev' | 'vitus-labs.com'
+}[] = [
+  {
+    title: 'We measured our benchmarks again, and lost some',
+    href: 'https://vitus-labs.com/blog/run-our-benchmarks',
+    date: '2026-12-22',
+    source: 'vitus-labs.com',
+  },
+  {
+    title: 'Your modal leaks focus in Safari',
+    href: 'https://vitus-labs.com/blog/safari-tab-focus-trap',
+    date: '2026-12-22',
+    source: 'vitus-labs.com',
+  },
+  {
+    title: 'A design system in an afternoon',
+    href: 'https://vitus-labs.com/blog/design-system-in-an-afternoon',
+    date: '2026-12-22',
+    source: 'vitus-labs.com',
+  },
   {
     title: 'Migrating a frontend without stopping feature work: an incremental plan',
     href: 'https://pyreon.dev/blog/migrating-a-frontend-without-stopping-feature-work',
     date: '2026-12-19',
+    source: 'pyreon.dev',
   },
   {
     title: 'How to evaluate a young framework before you bet a product on it',
     href: 'https://pyreon.dev/blog/how-to-evaluate-a-young-framework',
     date: '2026-12-15',
+    source: 'pyreon.dev',
   },
   {
     title: 'How to make a codebase safe for AI coding agents: a practical setup',
     href: 'https://pyreon.dev/blog/make-a-codebase-safe-for-ai-coding-agents',
     date: '2026-12-13',
+    source: 'pyreon.dev',
   },
 ]
 

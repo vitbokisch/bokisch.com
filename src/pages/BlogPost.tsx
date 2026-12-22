@@ -18,6 +18,7 @@ const Column = el.config({ name: 'Column' }).theme((t) => ({
 function PostHead(props: { post: BlogPost }) {
   const post = props.post
   const date = post.date.toISOString().slice(0, 10)
+  const updated = post.updated?.toISOString().slice(0, 10)
 
   return (
     <Stack gap="l">
@@ -28,7 +29,13 @@ function PostHead(props: { post: BlogPost }) {
           size="small"
           state="fog"
         >
-          <time datetime={date}>{showDate(date)}</time>, {post.readingMinutes} min read
+          <time datetime={date}>{showDate(date)}</time>
+          {updated ? (
+            <>
+              , rewritten <time datetime={updated}>{showDate(updated)}</time>
+            </>
+          ) : null}
+          , {post.readingMinutes} min read
         </Copy>
       </Cluster>
       <Heading

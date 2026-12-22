@@ -156,8 +156,92 @@ function Lines() {
   )
 }
 
+/** Eighteen months, three of them spent on code. */
+function Months() {
+  return (
+    <Plot
+      viewBox="0 0 280 120"
+      state="quiet"
+    >
+      <For
+        each={Array.from({ length: 18 }, (_, i) => i)}
+        by={(i) => i}
+      >
+        {(i) => (
+          <rect
+            x={i * 16}
+            y={i < 3 ? 16 : 36}
+            width="8"
+            height={i < 3 ? 88 : 48}
+            rx="4"
+            fill={i < 3 ? 'var(--c-accent)' : 'currentColor'}
+          />
+        )}
+      </For>
+    </Plot>
+  )
+}
+
+/** Two people, and less and less between them. */
+function Apart() {
+  return (
+    <Plot
+      viewBox="0 0 280 120"
+      state="strong"
+    >
+      <path
+        d="M66 60H214"
+        stroke-dasharray="1 14"
+      />
+      <path d="M52 60A22 22 0 1 1 8 60A22 22 0 1 1 52 60" />
+      <circle
+        cx="250"
+        cy="60"
+        r="23"
+      />
+    </Plot>
+  )
+}
+
+/** A grid with one box out of line. */
+function Box() {
+  return (
+    <Plot
+      viewBox="0 0 280 120"
+      state="quiet"
+    >
+      <For
+        each={[0, 1, 2, 3, 5, 6, 7]}
+        by={(i) => i}
+      >
+        {(i) => (
+          <rect
+            x={50 + (i % 4) * 48}
+            y={i < 4 ? 14 : 62}
+            width="38"
+            height="38"
+            rx="8"
+            fill="currentColor"
+          />
+        )}
+      </For>
+      <rect
+        x="38"
+        y="70"
+        width="38"
+        height="38"
+        rx="8"
+        fill="var(--c-accent)"
+      />
+    </Plot>
+  )
+}
+
 /** One drawing per post. A post without one gets the site's mark. */
 const ART: Record<string, () => VNodeChild> = {
+  'code-was-never-the-expensive-part': Months,
+  'fewer-reasons-to-talk': Apart,
+  'what-a-misaligned-box-cost': Box,
   'the-leak-was-in-the-leak-detector': Step,
   'two-compilers-agreed': Agree,
   'eight-lines-of-gitignore': Lines,

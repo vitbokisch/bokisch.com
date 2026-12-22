@@ -38,8 +38,8 @@ export function BlogList(view: BlogListView) {
                 </>
               ) : (
                 <>
-                  Writing, <br />
-                  <Quiet>with the numbers</Quiet>
+                  Writing about <br />
+                  <Quiet>code and teams</Quiet>
                 </>
               )}
             </Heading>
@@ -50,7 +50,7 @@ export function BlogList(view: BlogListView) {
               {tag ? (
                 <TextLink href="/blog/">Back to all posts</TextLink>
               ) : (
-                'Notes on shipping products and building frameworks. I write when I have something to show.'
+                'Notes on shipping products, building frameworks and working with other people.'
               )}
             </Copy>
             <Show when={() => !tag && view.tags.length > 0}>
@@ -92,7 +92,7 @@ export function BlogList(view: BlogListView) {
           </Show>
           <Show when={() => !tag && view.page === 1}>
             <Stack gap="l">
-              <Heading size="title">From the Pyreon blog</Heading>
+              <Heading size="title">From the project blogs</Heading>
               <PostRows posts={elsewhere} />
             </Stack>
           </Show>

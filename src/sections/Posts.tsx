@@ -1,7 +1,7 @@
 import { For } from '@pyreon/core'
 import { formatDate } from '@pyreon/format'
 
-import { CardBody, CardLink, Copy, Grid, Heading, RowLink, Rows } from '~/ui'
+import { CardBody, CardLink, Copy, Grid, Heading, RowLink, Rows, Stack } from '~/ui'
 
 import { Cover } from './Cover'
 
@@ -11,6 +11,8 @@ export interface PostLink {
   /** `YYYY-MM-DD` */
   date: string
   description?: string | undefined
+  /** The site it is on, when that is another one. */
+  source?: string
 }
 
 export const showDate = (date: string) => formatDate(date, { locale: 'en-GB', dateStyle: 'medium' })
@@ -86,12 +88,23 @@ export function PostRows(props: { posts: readonly PostLink[] }) {
           <li>
             <RowLink href={p.href}>
               <Day date={p.date} />
-              <Heading
-                tag="h3"
-                size="card"
-              >
-                {p.title}
-              </Heading>
+              <Stack gap="xxs">
+                <Heading
+                  tag="h3"
+                  size="card"
+                >
+                  {p.title}
+                </Heading>
+                {p.source ? (
+                  <Copy
+                    size="small"
+                    state="fog"
+                    tag="span"
+                  >
+                    {p.source}
+                  </Copy>
+                ) : null}
+              </Stack>
             </RowLink>
           </li>
         )}

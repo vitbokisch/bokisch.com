@@ -39,16 +39,18 @@ The fifth format, JSON, follows the [JSON Resume](https://jsonresume.org) schema
 
 ## What went wrong
 
-I maintain this package, and using it for something real turned up six problems:
+I maintain this package, and using it for something real turned up eight problems:
 
 - **PDF export failed under Node.** An import was missing its `.js` extension. Bun resolves that and Node doesn’t, and the error wrongly said that the PDF library wasn’t installed.
 - **PDF list items are always 12 points.** There is no size option, which is too large for a dense resume.
 - **The space under a paragraph is fixed at 8 points.** Two lines that belong together end up as far apart as two paragraphs.
 - **Four page margins are read in an unusual order.** I wrote them as in CSS: top, right, bottom, left. The PDF renderer takes them as left, top, right, bottom, so my text ran further to the right than it should.
 - **A divider is always 515 points wide.** That’s right for one page width and one pair of margins.
+- **Links in the PDF are always underlined.** Their size can’t be changed either.
+- **Word files name no typeface.** Word then opens them in Times New Roman.
 - **Links ran together in Markdown.** Contacts that sit side by side in the PDF became one long word.
 
-This site works around the first five, with a comment at each spot. The fixes belong in the package.
+At first this site worked around them one at a time. Now it has its own PDF and Word renderers, a short file each. `registerRenderer` puts them in place of the built-in ones, and everything else still comes from the package. The fixes belong there too.
 
 ## Three pages, then one
 
@@ -56,7 +58,7 @@ The first version listed everything I’d done at every job. It came to three pa
 
 The downloads are now one page. Most roles get a line or two: what the company was and what came of my work. The oldest are only named. The full list stays on the web page, where scrolling costs nothing, and in the JSON file.
 
-Most of the work was cutting text. I also changed the layout to save space: dates, roles and results sit in three columns, and the contacts moved up beside my name.
+Most of the work was cutting text. I also changed the layout to save space: in the PDF, the jobs get a wide column, and skills and education a narrow one beside it.
 
 ## One tree wasn’t quite enough
 

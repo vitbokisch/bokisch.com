@@ -22,7 +22,7 @@ Use `bun run test` (vitest), never `bun test`.
 | Path                       | What                                                                                   |
 | -------------------------- | -------------------------------------------------------------------------------------- |
 | `src/content/`             | All facts and copy that appear in more than one place: profile, roles, projects, posts |
-| `src/resume/`              | The resume as a `@pyreon/document` tree, and its renderer                              |
+| `src/resume/`              | The resume as a `@pyreon/document` tree, with its own PDF and Word renderers           |
 | `src/islands/`             | Everything that runs in the browser                                                    |
 | `src/ui/`                  | The design system: rocketstyle components, each with a story in Atlas                  |
 | `src/theme/`               | `tokens.ts` has the raw colours, `theme.ts` the unistyle theme that components read    |

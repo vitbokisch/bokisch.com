@@ -1,22 +1,42 @@
-import { RouterView } from "@pyreon/router";
-import { PyreonUI } from "@pyreon/ui-core";
-import { initTheme, resolvedTheme } from "~/store";
-import GlobalStyle from "~/theme/GlobalStyles";
-import theme from "~/theme/theme";
+import '~/theme/ui-init'
+import { useHead } from '@pyreon/head'
+import { RouterView } from '@pyreon/router'
+import { PyreonUI } from '@pyreon/ui-core'
+import { resolvedTheme } from '@pyreon/zero/theme'
+
+import { Shell } from '~/shell/Shell'
+import { color, siteTheme } from '~/theme/tokens'
+
+/**
+ * Every page is static HTML. The browser hydrates the islands
+ * (src/islands/index.ts) and nothing else, so no router or styling code ships.
+ */
+export const hydrate = 'islands'
 
 export function layout() {
-  // Initialize zero's theme system at the app root. Wires up (via
-  // onMount→effect): localStorage persistence, OS-preference reactivity,
-  // the <html data-theme> attribute, and runtime favicon variant swapping
-  // on theme change. Without this only faviconPlugin's one-shot pre-paint
-  // script runs, so an in-session toggle wouldn't update the favicon
-  // until reload.
-  initTheme();
+  useHead({
+    meta: [
+      { name: 'theme-color', content: color.bg.light, media: '(prefers-color-scheme: light)' },
+      { name: 'theme-color', content: color.bg.dark, media: '(prefers-color-scheme: dark)' },
+    ],
+    link: [
+      {
+        rel: 'alternate',
+        type: 'application/rss+xml',
+        title: 'Vít Bokisch: writing',
+        href: '/blog/rss.xml',
+      },
+    ],
+  })
 
   return (
-    <PyreonUI theme={theme} mode={() => resolvedTheme()}>
-      <GlobalStyle />
-      <RouterView />
+    <PyreonUI
+      theme={siteTheme}
+      mode={() => resolvedTheme()}
+    >
+      <Shell>
+        <RouterView />
+      </Shell>
     </PyreonUI>
-  );
+  )
 }

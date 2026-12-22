@@ -1,33 +1,12 @@
-import { Meta } from "@pyreon/zero/meta";
-import socials from "~/components/sections/contacts/ContactIconList/data";
-import Home from "~/components/pages/Home";
-import config from "~/config";
+import { type LoaderData, useLoaderData } from '@pyreon/router'
 
-// schema.org Person — makes the site eligible for Google rich results /
-// knowledge-panel and gives AI crawlers structured identity. @context is
-// added by <Meta jsonLd>.
-const personJsonLd = {
-  "@type": "Person",
-  name: "Vit Bokisch",
-  url: config.url,
-  description: config.description,
-  jobTitle: "Frontend Engineer",
-  email: "mailto:vit@bokisch.cz",
-  sameAs: socials.map((s) => s.link),
-};
+import { blog, toPostLink } from '~/blog'
+import { Home } from '~/pages/Home'
 
-export default function HomePage() {
-  return (
-    <>
-      <Meta
-        title="Vit Bokisch"
-        description={config.description}
-        canonical={config.url}
-        siteName="Vit Bokisch"
-        twitterCard="summary_large_image"
-        jsonLd={personJsonLd}
-      />
-      <Home />
-    </>
-  );
+export const loader = async () => ({ posts: (await blog.getPosts()).slice(0, 3).map(toPostLink) })
+
+export default function HomeRoute() {
+  const data = useLoaderData<LoaderData<typeof loader>>()
+
+  return <Home posts={data().posts} />
 }

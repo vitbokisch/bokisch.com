@@ -1,15 +1,24 @@
-<!DOCTYPE html>
-<html lang="en" dir="ltr">
+<!doctype html>
+<html
+  lang="en"
+  dir="ltr"
+  data-theme="light"
+>
   <head>
     <meta charset="UTF-8" />
-    <meta name="viewport" content="width=device-width, initial-scale=1.0, maximum-scale=2.0, viewport-fit=cover" />
-    <meta name="google" content="nositelinkssearchbox" />
-    <!-- favicon links, theme-color meta, and the favicon-toggle script
-         are injected by @pyreon/zero faviconPlugin (see vite.config.ts) -->
+    <meta
+      name="viewport"
+      content="width=device-width, initial-scale=1.0, viewport-fit=cover"
+    />
+    <!-- Layer order, declared before any stylesheet: page resets sit below the
+         UI system's layers, the islands' plain CSS sits above them. -->
+    <style>
+      @layer base, elements, rocketstyle, instance, site;
+    </style>
     <!--pyreon-head-->
   </head>
   <body>
     <div id="app"><!--pyreon-app--></div>
-    <script type="module" src="/src/entry-client.ts"></script>
+    <!--pyreon-scripts-->
   </body>
 </html>

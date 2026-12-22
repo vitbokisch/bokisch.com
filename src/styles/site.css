@@ -1,0 +1,362 @@
+/*
+ * Two jobs: the page reset, and the islands. Islands render plain markup with
+ * these classes, so none of the UI system's styling code reaches the browser.
+ * Colours and fonts are the custom properties from src/theme/tokens.ts.
+ */
+
+@layer base {
+  *,
+  *::before,
+  *::after {
+    box-sizing: border-box;
+  }
+
+  html {
+    -webkit-text-size-adjust: 100%;
+    background: var(--c-bg);
+    scroll-behavior: smooth;
+  }
+
+  body {
+    margin: 0;
+    background: var(--c-bg);
+    color: var(--c-ink);
+    font-family: var(--f-sans);
+  }
+
+  img,
+  svg {
+    display: block;
+    max-width: 100%;
+  }
+
+  [id] {
+    scroll-margin-top: 24px;
+  }
+
+  @media (prefers-reduced-motion: reduce) {
+    html {
+      scroll-behavior: auto;
+    }
+
+    *,
+    *::before,
+    *::after {
+      animation-duration: 0.01ms !important;
+      transition-duration: 0.01ms !important;
+    }
+  }
+}
+
+@view-transition {
+  navigation: auto;
+}
+
+@media (prefers-reduced-motion: reduce) {
+  @view-transition {
+    navigation: none;
+  }
+}
+
+@layer site {
+  pyreon-island {
+    display: contents;
+  }
+
+  .sr-only {
+    position: absolute;
+    width: 1px;
+    height: 1px;
+    overflow: hidden;
+    clip-path: inset(50%);
+    white-space: nowrap;
+  }
+
+  /* Header buttons */
+  .tools {
+    display: flex;
+    margin-right: -10px;
+  }
+
+  .tool {
+    display: grid;
+    place-items: center;
+    width: 44px;
+    height: 44px;
+    padding: 0;
+    border: 0;
+    border-radius: 10px;
+    background: none;
+    color: inherit;
+    cursor: pointer;
+  }
+
+  .tool:hover {
+    background: color-mix(in srgb, currentColor 12%, transparent);
+  }
+
+  .tool svg {
+    width: 22px;
+    height: 22px;
+    fill: none;
+    stroke: currentColor;
+    stroke-width: 1.8;
+    stroke-linecap: round;
+    stroke-linejoin: round;
+  }
+
+  [data-theme='light'] .tool__sun,
+  [data-theme='dark'] .tool__moon {
+    display: none;
+  }
+
+  /* Buttons inside islands: the same shape as the kit's Button */
+  .btn {
+    display: inline-flex;
+    align-items: center;
+    justify-content: center;
+    min-height: 48px;
+    padding: 0 22px;
+    border: 1.5px solid transparent;
+    border-radius: 10px;
+    background: none;
+    color: inherit;
+    font: 600 16px/1 var(--f-sans);
+    cursor: pointer;
+    transition:
+      background-color 160ms,
+      border-color 160ms,
+      color 160ms;
+  }
+
+  .btn--lamp {
+    background: var(--c-lamp);
+    color: var(--c-onLamp);
+  }
+
+  .btn--lamp:hover {
+    background: var(--c-onPine);
+  }
+
+  .btn--on-pine {
+    border-color: var(--c-onPineMist);
+    color: var(--c-onPine);
+  }
+
+  .btn--on-pine:hover {
+    border-color: var(--c-onPine);
+    background: var(--c-onPine);
+    color: var(--c-pine);
+  }
+
+  .btn--on-lamp {
+    border-color: var(--c-onLamp);
+  }
+
+  .btn--on-lamp:hover {
+    background: var(--c-onLamp);
+    color: var(--c-lamp);
+  }
+
+  .tool:focus-visible,
+  .btn:focus-visible,
+  .trace a:focus-visible {
+    outline: 3px solid var(--c-lamp);
+    outline-offset: 3px;
+  }
+
+  .btn--lamp:focus-visible {
+    outline-color: var(--c-onPine);
+  }
+
+  .btn--on-lamp:focus-visible {
+    outline-color: var(--c-onLamp);
+  }
+
+  [data-theme='light'] .tool:focus-visible {
+    outline-color: var(--c-ink);
+  }
+
+  /* The hero's line and the ground under it */
+  .trace {
+    position: relative;
+    z-index: 1;
+    margin-top: -104px; /* 60px down to the line, 44px more of the portrait behind it */
+    color: var(--c-onPine);
+    pointer-events: none;
+  }
+
+  .trace__svg {
+    width: 100%;
+    height: 120px;
+    overflow: visible;
+  }
+
+  .trace__ground {
+    fill: var(--c-pine);
+  }
+
+  .trace__line {
+    fill: none;
+    stroke: var(--c-lamp);
+    stroke-width: 4;
+    vector-effect: non-scaling-stroke;
+  }
+
+  .trace__note {
+    display: flex;
+    flex-wrap: wrap;
+    gap: 4px 24px;
+    justify-content: space-between;
+    margin: -1px 0 0;
+    padding: 0 max(20px, calc((100% - 1200px) / 2)) 28px;
+    background: var(--c-pine);
+    color: var(--c-onPineMist);
+    font-size: 15px;
+    line-height: 1.55;
+    pointer-events: auto;
+  }
+
+  @media (min-width: 768px) {
+    .trace__note {
+      padding-inline: max(40px, calc((100% - 1200px) / 2));
+    }
+  }
+
+  .trace__note b {
+    color: var(--c-lamp);
+    font-weight: 600;
+    font-variant-numeric: tabular-nums;
+  }
+
+  .trace__note a {
+    color: var(--c-onPine);
+    text-underline-offset: 0.22em;
+  }
+
+  /* The price demo */
+  .demo {
+    display: grid;
+    gap: 24px;
+    color: var(--c-onPine);
+  }
+
+  .demo__table {
+    width: 100%;
+    border-collapse: collapse;
+    font-size: 18px;
+    line-height: 1.3;
+  }
+
+  .demo__table th,
+  .demo__table td {
+    padding: 13px 12px;
+    border-bottom: 1px solid var(--c-pineLine);
+  }
+
+  .demo__table th {
+    padding-left: 0;
+    text-align: left;
+    font-weight: 400;
+  }
+
+  .demo__table td {
+    width: 7ch;
+    text-align: right;
+    font-weight: 600;
+    font-variant-numeric: tabular-nums;
+  }
+
+  .demo__stats {
+    display: grid;
+    grid-template-columns: repeat(3, minmax(0, 1fr));
+    gap: 16px;
+    margin: 0;
+  }
+
+  .demo__stats div {
+    display: flex;
+    flex-direction: column-reverse;
+    justify-content: flex-end;
+  }
+
+  .demo__stats dt {
+    color: var(--c-onPineMist);
+    font-size: 14px;
+    line-height: 1.35;
+  }
+
+  .demo__stats dd {
+    margin: 0;
+    font: 600 32px/1.1 var(--f-display);
+    letter-spacing: -0.02em;
+    font-variant-numeric: tabular-nums;
+  }
+
+  .demo__actions {
+    display: flex;
+    flex-wrap: wrap;
+    gap: 12px;
+  }
+
+  .demo__actions .btn--lamp {
+    min-width: 13em;
+  }
+}
+
+/*
+ * The command palette ships its own look; these are the site's colours for it.
+ * Its stylesheet loads later than this one, hence the longer selectors.
+ */
+html .pcmd {
+  --pcmd-bg: var(--c-surface);
+  --pcmd-fg: var(--c-ink);
+  --pcmd-muted: var(--c-fog);
+  --pcmd-border: var(--c-line);
+  --pcmd-active-bg: color-mix(in srgb, var(--c-lamp) 34%, var(--c-surface));
+  --pcmd-mark: var(--c-lamp);
+  --pcmd-radius: 16px;
+  font-family: var(--f-sans);
+}
+
+html .pcmd-mark {
+  color: var(--c-onLamp);
+}
+
+html .pcmd-header:focus-within {
+  outline: 0;
+  border-color: var(--c-lamp);
+  box-shadow: 0 1px 0 var(--c-lamp);
+}
+
+html .pcmd-heading {
+  font-size: 14px;
+  text-transform: none;
+  letter-spacing: 0;
+}
+
+html .pyreon-toast {
+  border-left: 0;
+  border-radius: 10px;
+  background: var(--c-ink);
+  color: var(--c-bg);
+  font-family: var(--f-sans);
+}
+
+html .pyreon-toast__dismiss {
+  color: inherit;
+}
+
+html .pyreon-toast__dismiss:hover {
+  background: none;
+  color: var(--c-lamp);
+}
+
+@media print {
+  header,
+  footer,
+  pyreon-island,
+  [data-print='hide'] {
+    display: none !important;
+  }
+}

@@ -4,6 +4,7 @@ import { For } from '@pyreon/core'
 import { profile } from '~/content/profile'
 import {
   aiWork,
+  currentWork,
   education,
   languages,
   leadership,
@@ -49,6 +50,7 @@ const Contents = el
 
 const FACTS = [
   { href: '#ai', label: 'Working with AI' },
+  { href: '#now', label: 'What I work with now' },
   { href: '#people', label: 'Teams I’ve led' },
   { href: '#projects', label: 'Open source' },
   { href: '#experience', label: 'Experience' },
@@ -99,7 +101,7 @@ function Downloads() {
   )
 }
 
-function Block(props: { id: string; title: string; children: VNodeChild }) {
+function Block(props: { id: string; title: string; intro?: string; children: VNodeChild }) {
   return (
     <Stack
       tag="section"
@@ -112,6 +114,7 @@ function Block(props: { id: string; title: string; children: VNodeChild }) {
       >
         {props.title}
       </Heading>
+      {props.intro ? <Copy state="mist">{props.intro}</Copy> : null}
       {props.children}
     </Stack>
   )
@@ -233,6 +236,16 @@ function Resume() {
         >
           <Points
             items={aiWork}
+            columns={2}
+          />
+        </Block>
+        <Block
+          id="now"
+          title="What I work with now"
+          intro="Apart from my job, in my own projects. Some are open source and some are private."
+        >
+          <Points
+            items={currentWork}
             columns={2}
           />
         </Block>

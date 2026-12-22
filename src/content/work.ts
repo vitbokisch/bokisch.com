@@ -317,6 +317,7 @@ export const skills = [
       'React Native',
       'Expo',
       'SwiftUI',
+      'Jetpack Compose',
       'TanStack',
       'Tailwind CSS',
       'CSS-in-JS',
@@ -331,13 +332,13 @@ export const skills = [
       'Bun',
       'Hono',
       'PostgreSQL',
+      'Apache Iceberg',
       'Redis',
       'BullMQ',
       'GraphQL',
       'tRPC',
       'OpenAPI',
       'Prisma',
-      'Zod',
     ],
   },
   {
@@ -397,6 +398,34 @@ export const aiWork: readonly { title: string; text: string; brief: string }[] =
     title: 'Products that use AI',
     text: 'I also build features on top of language models, where the application controls what the model can do.',
     brief: 'I build features on language models, and limit what they can do.',
+  },
+]
+
+/** What I use apart from my job. No names: some of these projects are private. */
+export const currentWork: readonly { title: string; text: string }[] = [
+  {
+    title: 'Data',
+    text: 'Storing and searching large amounts of events in PostgreSQL, Redis and Apache Iceberg, with dashboards on top that stay fast.',
+  },
+  {
+    title: 'Integrations',
+    text: 'Reading from AWS, Azure, Google Cloud and many smaller APIs, with queues and retries. Single sign-on for the people who use it.',
+  },
+  {
+    title: 'Native apps',
+    text: 'Swift and SwiftUI on iOS, Kotlin and Jetpack Compose on Android.',
+  },
+  {
+    title: '3D and simulation',
+    text: 'Real-time 3D with Metal and SceneKit on Apple devices and Filament on Android, and physics that gives the same result on every run.',
+  },
+  {
+    title: 'Frameworks and tools',
+    text: 'Compilers in TypeScript and Rust, design systems, linters and test tools, most of it in the open.',
+  },
+  {
+    title: 'Running it',
+    text: 'Docker, Kubernetes with Helm, GitHub Actions, and OpenTelemetry to see what a service is doing.',
   },
 ]
 

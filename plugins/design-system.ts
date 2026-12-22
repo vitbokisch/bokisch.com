@@ -19,6 +19,8 @@ const TYPES: Record<string, string> = {
 export default function designSystem(): Plugin {
   return {
     name: 'site:design-system',
+    // Before Zero, whose router would answer these paths with the 404 page.
+    enforce: 'pre',
 
     configureServer(server) {
       const dist = join(server.config.root, 'dist')

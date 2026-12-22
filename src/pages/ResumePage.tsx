@@ -2,7 +2,15 @@ import type { VNodeChild } from '@pyreon/core'
 import { For } from '@pyreon/core'
 
 import { profile } from '~/content/profile'
-import { aiWork, education, languages, openSourceRoles, roles, skills } from '~/content/work'
+import {
+  aiWork,
+  education,
+  languages,
+  leadership,
+  openSourceRoles,
+  roles,
+  skills,
+} from '~/content/work'
 import { RESUME_BASE, resumeFiles } from '~/resume/files'
 import { Points } from '~/sections/Points'
 import { Timeline } from '~/sections/Timeline'
@@ -40,6 +48,7 @@ const Contents = el
   }))
 
 const FACTS = [
+  { href: '#people', label: 'Leading people' },
   { href: '#ai', label: 'Working with AI' },
   { href: '#projects', label: 'Open source' },
   { href: '#experience', label: 'Experience' },
@@ -219,6 +228,15 @@ function Resume() {
       <OnThisPage />
       <Stack gap="huge">
         <Block
+          id="people"
+          title="Leading people"
+        >
+          <Points
+            items={leadership}
+            columns={2}
+          />
+        </Block>
+        <Block
           id="ai"
           title="Working with AI"
         >
@@ -261,7 +279,7 @@ export function ResumePage() {
     path: '/resume',
     title: `Resume: ${profile.name}`,
     description:
-      'Eleven roles since 2012, two open-source projects, and daily work with AI agents. One page as PDF, Word, Markdown or plain text.',
+      'Eleven roles since 2012, teams led and hired, two open-source projects, and daily work with AI agents. One page as PDF, Word, Markdown or plain text.',
     jsonLd: { '@type': 'ProfilePage', mainEntity: personJsonLd },
   })
 

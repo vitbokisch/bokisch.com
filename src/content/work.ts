@@ -301,6 +301,10 @@ export const skills = [
       'Agent skills, rules and hooks',
     ],
   },
+  {
+    label: 'Leadership',
+    items: ['Leading teams', 'Hiring', 'Mentoring', 'Technical direction', 'Estimates'],
+  },
   { label: 'Languages', items: ['TypeScript', 'JavaScript', 'SQL', 'Rust', 'Swift', 'Kotlin'] },
   {
     label: 'Interfaces',
@@ -349,6 +353,26 @@ export const skills = [
     ],
   },
 ] as const
+
+/** Leading people, with the job behind each point. */
+export const leadership: readonly { title: string; text: string }[] = [
+  {
+    title: 'I lead teams',
+    text: 'Three people through a complete rebuild at Spendee, two at Samba.ai, and teams at KINDRED. from first versions to production.',
+  },
+  {
+    title: 'I hire and mentor',
+    text: 'I hired engineers at Spendee and Samba.ai, and mentored juniors at Mews.',
+  },
+  {
+    title: 'I set the direction',
+    text: 'Stack, standards and workflows at Spendee, and the technical direction of more than 20 client projects at BOOTIQ.',
+  },
+  {
+    title: 'I speak with management',
+    text: 'I made the case for a new stack to the C-level at Spendee, and set priorities directly with the CEO at Exaforce.',
+  },
+]
 
 /** How I work with AI. The number is the pull requests that my GitHub profile counts for 2026. */
 export const aiWork: readonly { title: string; text: string; brief: string }[] = [

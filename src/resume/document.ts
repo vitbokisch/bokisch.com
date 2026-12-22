@@ -116,7 +116,7 @@ const facts = (
           [undefined, line(text)],
         ),
       ),
-      2.5,
+      1.7,
     ),
     list.map(([label, text, flow = `${label}: ${text}`]) => Text({ color: MIST, children: flow })),
     layout,
@@ -141,7 +141,7 @@ export function resumeDocument(layout: ResumeLayout) {
     children: Page({
       size: 'A4',
       // Left, top, right, bottom. The renderer's divider is 515pt wide, which is A4 less these sides.
-      margin: [40, 32, 40, 12],
+      margin: [40, 28, 40, 12],
       children: [
         ...(print
           ? [

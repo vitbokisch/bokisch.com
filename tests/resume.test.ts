@@ -2,25 +2,28 @@ import { inflateRawSync } from 'node:zlib'
 
 import { describe, expect, it } from 'vitest'
 
-import { profile } from '../src/content/profile.ts'
+import { profile, SITE } from '../src/content/profile.ts'
 import { education, openSourceRoles, roles } from '../src/content/work.ts'
 import { jsonResume, resumeFiles, vcard } from '../src/resume/files.ts'
 import { renderResume } from '../src/resume/render.ts'
 
 const text = (bytes: Uint8Array) => new TextDecoder().decode(bytes)
 
-/** The main part of a .docx (a zip), as plain text. */
-function wordText(bytes: Uint8Array): string {
+/** One file out of a .docx, which is a zip. */
+function zipPart(bytes: Uint8Array, path: string): string {
   const file = Buffer.from(bytes)
-  const name = file.indexOf('word/document.xml')
+  const name = file.indexOf(path)
   const header = name - 30
   const start = name + file.readUInt16LE(header + 26) + file.readUInt16LE(header + 28)
 
-  return inflateRawSync(file.subarray(start))
-    .toString('utf8')
+  return inflateRawSync(file.subarray(start)).toString('utf8')
+}
+
+/** The main part of a .docx, as plain text. */
+const wordText = (bytes: Uint8Array) =>
+  zipPart(bytes, 'word/document.xml')
     .replace(/<[^>]+>/g, '')
     .replaceAll('&amp;', '&')
-}
 
 const everything = [...openSourceRoles, ...roles]
   .map((r) => r.company)
@@ -49,6 +52,15 @@ describe('resume downloads', () => {
     const pdf = Buffer.from(await renderResume('pdf')).toString('latin1')
     expect(pdf.startsWith('%PDF-')).toBe(true)
     expect(pdf.match(/\/Type \/Page\b/g)).toHaveLength(1)
+  })
+
+  it('pdf and docx link to the email address and the site', async () => {
+    const pdf = Buffer.from(await renderResume('pdf')).toString('latin1')
+    const word = zipPart(await renderResume('docx'), 'word/_rels/document.xml.rels')
+    for (const href of [`mailto:${profile.email}`, SITE]) {
+      expect(pdf).toContain(href)
+      expect(word).toContain(href)
+    }
   })
 
   it('covers every file the page links to', async () => {

@@ -67,11 +67,12 @@ export const roles: readonly Role[] = [
     start: 2026,
     end: null,
     terms: 'employee',
+    // Revenue: the annual report for the fiscal year that ended in June 2026.
     about:
-      'The US company behind UniFi: networking and security hardware for homes and businesses, managed from one interface.',
+      'The US company behind UniFi: networking and security hardware for homes and businesses, managed from one interface. It’s listed in New York and had $3.3B in revenue in fiscal 2026.',
     headline: 'Connecting firmware, backend and frontend at the company behind UniFi.',
     brief:
-      'The company behind UniFi networking and security hardware. I connect firmware, backend and frontend, and fix problems before they reach users.',
+      'The company behind UniFi networking hardware, with $3.3B in yearly revenue. I connect firmware, backend and frontend, and fix problems before they reach users.',
     points: [
       'Connect firmware, backend and frontend so that they work together',
       'Find what needs building or fixing, and get it done on my own initiative',
@@ -86,10 +87,12 @@ export const roles: readonly Role[] = [
     start: 2024,
     end: 2025,
     terms: 'contract',
-    about: 'US security startup building an AI-driven operations platform. Raised a $75M Series A.',
+    // Funding: Exaforce, 12 May 2026. The valuation is TechCrunch’s, and the company hasn’t confirmed it.
+    about:
+      'US security startup building an AI-driven operations platform. It has raised $200M, and TechCrunch reported a valuation of $725M in 2026.',
     headline: 'Built the core analytics and worked directly with the CEO on what to ship next.',
     brief:
-      'US security startup, $75M Series A. Built the core analytics, set priorities with the CEO, and kept dashboards fast on real-time data.',
+      'US security startup with $200M raised. Built the core analytics, set priorities with the CEO, and kept dashboards fast on real-time data.',
     points: [
       'Built core analytics features and decided priorities directly with the CEO',
       'Tuned SQL on a custom data layer to keep dashboards fast on real-time data',
@@ -105,7 +108,8 @@ export const roles: readonly Role[] = [
     start: 2023,
     end: 2023,
     terms: 'contract',
-    about: 'Prague software house, part of BiQ Group.',
+    // Size: Forbes Česko, an interview with the head of BiQ Group, 27 November 2024.
+    about: 'Prague software house, part of BiQ Group, which has almost 500 developers.',
     headline:
       'Led about ten people, and set the technical direction for more than 20 client projects.',
     brief:
@@ -126,8 +130,9 @@ export const roles: readonly Role[] = [
     start: 2021,
     end: 2022,
     terms: 'contract',
+    // Owner: MediaGuru, 4 October 2018.
     about:
-      'Agency delivering custom software for large clients, with more than 100 projects running at once.',
+      'Agency owned by Publicis Groupe, delivering custom software for large clients, with more than 100 projects running at once.',
     headline: 'Led a team of about five, building everything from MVPs to production systems.',
     brief:
       'Agency with more than 100 projects at once. Led a team of about five, from MVPs to production systems, and ran feasibility assessments.',
@@ -163,11 +168,14 @@ export const roles: readonly Role[] = [
     start: 2019,
     end: 2021,
     terms: 'contract',
-    about: 'Social video platform that paid creators in crypto, in real time.',
-    headline: 'Founding engineer. Built the platform from scratch and took it to production.',
-    brief: 'Social video platform. Took it from an empty repository to production.',
+    // Funding: Lupa.cz and CzechCrunch, 4 June 2020. $0.5M came in 2019 and $2M from Coil in 2020.
+    about:
+      'Social video platform that paid creators in crypto, in real time. It raised $2.5M from Coil and Ripple co-founder Chris Larsen, among others, and has since closed.',
+    headline:
+      'Founding engineer. We built the platform twice, and took it from an empty repository to production.',
+    brief: 'Social video platform, $2.5M raised. We built it twice, from zero to production.',
     points: [
-      'Took the product from zero to production as founding engineer',
+      'Took the product from zero to production as founding engineer, and built it twice with the team',
       'Designed the monorepo, its documentation and its CI/CD',
       'Designed and built the UI library on atomic design patterns',
       'Led feature development and coordinated external agencies',
@@ -181,14 +189,17 @@ export const roles: readonly Role[] = [
     start: 2019,
     end: 2019,
     terms: 'contract',
-    about: 'Cloud software for running hotels, founded in Prague.',
-    headline: 'Designed and built the messaging between hotels and their guests.',
+    // Valuation and customers: Mews, 22 January 2026.
+    about:
+      'Cloud software for running hotels, founded in Prague. It has 15,000 customers in 85 countries and was valued at $2.5B in 2026.',
+    headline:
+      'Designed and built the messaging between hotels and their guests, and contributed to platform engineering.',
     brief:
-      'Cloud software for hotels. Designed and built messaging between hotels and guests, from prototype to production.',
+      'Cloud software for hotels, valued at $2.5B. Designed and built messaging between hotels and guests, and contributed to platform engineering.',
     points: [
       'Designed and built instant messaging between hotels and guests, from prototype to production',
       'Built features for the platform that connects hoteliers with their customers',
-      'Contributed to the shared UI library and platform packages',
+      'Contributed to platform engineering, with work on the shared packages and the UI library',
       'Reduced technical debt, set code standards with the frontend team and mentored junior engineers',
     ],
   },
@@ -219,10 +230,11 @@ export const roles: readonly Role[] = [
     start: 2016,
     end: 2018,
     terms: 'contract',
-    about: 'Personal finance and budgeting app, made in Prague.',
+    // Users: Spendee’s own page in the App Store, December 2026.
+    about: 'Personal finance and budgeting app, made in Prague. Almost 3 million people use it.',
     headline: 'Led a team of three through a complete rebuild of the web app.',
     brief:
-      'Personal finance app. Convinced the C-level to move to a modern stack, then led a team of three through the rebuild.',
+      'Personal finance app with almost 3M users. Convinced the C-level to move to a modern stack, then led a team of three through the rebuild.',
     points: [
       'Led a frontend team of three through a complete redesign of the web app',
       'Made the case for a modern stack to the C-level, then carried it out',
@@ -239,9 +251,11 @@ export const roles: readonly Role[] = [
     end: 2016,
     terms: 'contract',
     about: 'Software design and engineering studio, Prague and Los Angeles.',
-    headline: 'Built ride-sharing and investment products for US startups.',
+    headline:
+      'Built a ride-sharing platform similar to Uber, and an investment platform that we rewrote twice.',
     points: [
-      'Built full web applications for US startups, including ride-sharing and investment platforms',
+      'Built full web applications for US startups, including a ride-sharing platform similar to Uber and an investment platform',
+      'Fixed the existing version of the investment platform, then rewrote it completely with the team, and later once more',
       'Worked across several teams on fast-moving projects',
       'Set frontend code standards and best practices',
       'Early adopter of React, Redux, Webpack and CSS Modules',

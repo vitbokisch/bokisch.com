@@ -304,8 +304,10 @@ function Work() {
             size="lede"
             state="mist"
           >
-            These are six of the eleven companies I’ve worked for since 2012.{' '}
-            <TextLink href="/resume/">The rest are on my resume</TextLink>.
+            These are six of the eleven companies I’ve worked for since 2012. I usually worked on a
+            core part of the product, so what I did had a direct effect on the business. Cinnamon
+            raised most of its $2.5M while I was building its platform.{' '}
+            <TextLink href="/resume/">The other five are on my resume</TextLink>.
           </Copy>
         </Grid>
         <Rows data-reveal-each>

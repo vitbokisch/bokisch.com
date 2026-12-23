@@ -91,14 +91,10 @@
   }
 }
 
-/* The slab behind the portrait comes up from the line. */
-@keyframes rise {
+@keyframes enter-halo {
   from {
-    clip-path: inset(100% -2px 0);
-  }
-
-  to {
-    clip-path: inset(-2px -2px 0);
+    opacity: 0;
+    scale: 0.82;
   }
 }
 

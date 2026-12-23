@@ -77,19 +77,18 @@ export const effect = {
   glint: both(
     'linear-gradient(105deg, rgba(255,255,255,0) 42%, rgba(255,255,255,.85) 50%, rgba(255,255,255,0) 58%)',
   ),
-  /** The slab behind the portrait, with light across it, and the light on its upper edge. */
-  slab: t(
-    'linear-gradient(155deg, #D9DDE3 0, #C0C6CF 45%, #D1D6DD 70%, #B4BBC6 100%)',
-    'linear-gradient(155deg, #3A3F48 0, #24272D 45%, #31353C 70%, #1B1D21 100%)',
+  /** The soft round shadow behind the portrait. On dark it is light, or it would not show. */
+  halo: t(
+    'radial-gradient(closest-side, rgba(58,65,77,.5) 0, rgba(74,82,95,.34) 38%, rgba(120,128,140,.13) 70%, rgba(120,128,140,0) 100%)',
+    'radial-gradient(closest-side, rgba(196,206,220,.32) 0, rgba(160,170,186,.18) 40%, rgba(120,130,146,.06) 70%, rgba(120,130,146,0) 100%)',
   ),
-  slabEdge: t('inset 0 1px 0 rgba(255,255,255,.9)', 'inset 0 1px 0 rgba(255,255,255,.18)'),
   /** The year's arch: platinum in January, copper by December. */
   engraving: t(
     'linear-gradient(90deg, #A3AAB5 0, #6F7783 38%, #7C6A66 60%, #8A4528 88%)',
     'linear-gradient(90deg, #6B727D 0, #C3C9D2 40%, #D3B8AC 62%, #E8AC8E 88%)',
   ),
   /** Lifts a cut-out photo off the page. */
-  lift: both('drop-shadow(0 0 1px rgba(16,18,21,.28)) drop-shadow(0 12px 26px rgba(16,18,21,.14))'),
+  lift: both('drop-shadow(0 0 1px rgba(16,18,21,.28)) drop-shadow(0 14px 34px rgba(16,18,21,.22))'),
   /** The dark metal of the contact section. */
   graphite: both(
     `linear-gradient(115deg, #1B1D21 0, ${GRAPHITE} 30%, #1A1C20 56%, #282B31 80%, #15171A 100%)`,

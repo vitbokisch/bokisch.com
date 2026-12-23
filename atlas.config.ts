@@ -201,7 +201,6 @@ const groups = {
     'Exhibit',
     'ExhibitCell',
     'Backdrop',
-    'Slab',
   ],
   Data: ['Stat', 'Meter', 'YearArch', 'Chip', 'Glyph'],
   Lists: ['Rows', 'RowLink'],

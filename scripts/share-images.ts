@@ -79,13 +79,12 @@ const backdrop = svg(`<defs><linearGradient id="metal" x1="0" y1="0" x2="1" y2="
   </linearGradient></defs>
   <rect width="100%" height="100%" fill="url(#metal)"/>`)
 
-/** The slab behind the portrait, as on the home page. */
-const slab = svg(`<defs><linearGradient id="slab" x1="0" y1="0" x2=".7" y2="1">
-    <stop offset="0" stop-color="#4E5560"/><stop offset=".45" stop-color="#343941"/><stop offset=".7" stop-color="#444A54"/><stop offset="1" stop-color="#272A30"/>
-  </linearGradient></defs>
-  <g transform="translate(927 ${HORIZON}) skewX(-14)">
-    <rect x="-202" y="-345" width="352" height="400" rx="20" fill="url(#slab)"/>
-  </g>`)
+/** The soft light behind the portrait. */
+const halo =
+  svg(`<defs><radialGradient id="halo" gradientUnits="userSpaceOnUse" cx="950" cy="330" r="380">
+    <stop offset="0" stop-color="#C4CEDC" stop-opacity=".34"/><stop offset=".45" stop-color="#A0AABA" stop-opacity=".17"/><stop offset="1" stop-color="#78828F" stop-opacity="0"/>
+  </radialGradient></defs>
+  <rect width="100%" height="100%" fill="url(#halo)"/>`)
 
 /** The line, and the ground that hides everything below it. */
 const ground = svg(`<path d="${LINE}V${HEIGHT}H0Z" fill="${color.bg.dark}"/>
@@ -115,7 +114,7 @@ async function drawSite() {
   const { height = 0 } = await sharp(photo).metadata()
 
   await draw(join(root, 'public/og.png'), [
-    { input: slab, left: 0, top: 0 },
+    { input: halo, left: 0, top: 0 },
     { input: photo, left: WIDTH - 470 - 14, top: HORIZON - height + 8 },
     { input: name, left: MARGIN, top: 178 },
     { input: ship, left: MARGIN, top: 252 },

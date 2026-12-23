@@ -80,6 +80,7 @@ export function BlogList(view: BlogListView) {
           <PostCards
             posts={posts}
             level="h2"
+            reveal="rest"
           />
           <Show when={() => view.pageCount > 1}>
             <Cluster

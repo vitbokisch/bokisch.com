@@ -28,8 +28,8 @@ function Label(props: { text: string }) {
 export function PostCards(props: {
   posts: readonly PostLink[]
   level?: 'h2' | 'h3'
-  /** For cards below the first screen: they arrive as you scroll. */
-  reveal?: boolean
+  /** Cards below the first screen arrive as you scroll: all of them, or the `rest` after the first three. */
+  reveal?: boolean | 'rest'
 }) {
   return (
     <Grid
@@ -38,7 +38,7 @@ export function PostCards(props: {
       columns={{ xs: 1, md: 2, lg: 3 }}
       gap="l"
       rowGap="xxl"
-      data-reveal-each={props.reveal ? 'row' : undefined}
+      data-reveal-each={props.reveal === true ? 'row' : props.reveal}
     >
       <For
         each={props.posts}
@@ -57,6 +57,7 @@ export function PostCards(props: {
                 <Heading
                   tag={props.level ?? 'h3'}
                   size="title"
+                  data-post-title
                 >
                   {p.title}
                 </Heading>

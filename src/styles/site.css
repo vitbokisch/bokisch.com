@@ -110,15 +110,22 @@
 @keyframes reveal {
   from {
     opacity: 0;
-    translate: 0 40px;
+    translate: 0 64px;
   }
 }
 
 @keyframes reveal-panel {
   from {
     opacity: 0;
-    scale: 0.965;
-    translate: 0 56px;
+    scale: 0.93;
+    translate: 0 80px;
+  }
+}
+
+/* The portrait goes down behind the line, slower than the page. */
+@keyframes sink {
+  to {
+    translate: 0 96px;
   }
 }
 
@@ -173,7 +180,8 @@
 
   @supports (animation-timeline: view()) {
     [data-reveal],
-    [data-reveal-each] > * {
+    [data-reveal-each]:not([data-reveal-each='rest']) > *,
+    [data-reveal-each='rest'] > :nth-child(n + 4) {
       animation: reveal cubic-bezier(0.2, 0.7, 0.2, 1) backwards;
       animation-timeline: view();
       animation-range: entry 0% entry 70%;
@@ -202,26 +210,53 @@
   }
 }
 
-/* Pages change with a short rise. The header stays where it is. */
+/*
+ * Pages change with a rise. The header stays, and its copper mark slides to the
+ * new page's link. The title of a card you click becomes the article's headline.
+ */
 @keyframes page-out {
   to {
     opacity: 0;
+    translate: 0 -16px;
   }
 }
 
 @keyframes page-in {
   from {
     opacity: 0;
-    translate: 0 14px;
+    translate: 0 40px;
   }
 }
 
 ::view-transition-old(root) {
-  animation: page-out 160ms ease-in both;
+  animation: page-out 140ms cubic-bezier(0.4, 0, 1, 1) both;
 }
 
 ::view-transition-new(root) {
-  animation: page-in 420ms cubic-bezier(0.16, 1, 0.3, 1) both;
+  animation: page-in 560ms 130ms cubic-bezier(0.16, 1, 0.3, 1) both;
+}
+
+::view-transition-group(nav-mark),
+::view-transition-group(post-title) {
+  animation-duration: 560ms;
+  animation-timing-function: cubic-bezier(0.16, 1, 0.3, 1);
+}
+
+::view-transition-old(post-title),
+::view-transition-new(post-title) {
+  width: 100%;
+  height: auto;
+}
+
+/* A clicked link has the focus, so only that card's title takes the name. */
+h1[data-post-title],
+a:focus [data-post-title] {
+  view-transition-name: post-title;
+}
+
+/* From one article to the next, the name belongs to the card. */
+article:has(a:focus [data-post-title]) h1[data-post-title] {
+  view-transition-name: none;
 }
 
 @media (prefers-reduced-motion: reduce) {
@@ -317,7 +352,7 @@
 
   .trace__line {
     fill: none;
-    stroke: var(--c-accent);
+    stroke: var(--c-spark);
     stroke-width: 2.5;
     vector-effect: non-scaling-stroke;
   }

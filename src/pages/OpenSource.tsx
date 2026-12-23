@@ -109,6 +109,7 @@ function Github() {
         <Grid
           variant="split"
           multiple="bottom"
+          data-reveal
         >
           <Heading
             id="github-title"
@@ -134,6 +135,7 @@ function Github() {
         <Grid
           columns={{ xs: 2, md: 3 }}
           gap="xl"
+          data-reveal-each="row"
         >
           <For
             each={github.facts}
@@ -174,6 +176,7 @@ function Colophon() {
         <Grid
           variant="split"
           multiple="bottom"
+          data-reveal
         >
           <Heading
             id="colophon-title"
@@ -190,7 +193,7 @@ function Colophon() {
             or <TextLink href="/blog/rebuilding-this-site/">how the rebuild went</TextLink>.
           </Copy>
         </Grid>
-        <Rows>
+        <Rows data-reveal-each>
           <For
             each={colophon}
             by={(c) => c.name}

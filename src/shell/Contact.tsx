@@ -28,7 +28,10 @@ export function Contact() {
     <Footer id="contact">
       <Wrap>
         <Stack gap="huge">
-          <Stack gap="xl">
+          <Stack
+            gap="xl"
+            data-reveal-each
+          >
             <Heading size="page">
               <Quiet>Need it shipped?</Quiet>
               <br />
@@ -43,7 +46,7 @@ export function Contact() {
             </Copy>
             <Cluster gap="s">
               <Button
-                state="primary"
+                state="accent"
                 size="large"
                 href={hireHref}
               >

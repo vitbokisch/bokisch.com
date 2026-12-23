@@ -33,6 +33,7 @@ function PostHead(props: { post: BlogPost }) {
       <Heading
         tag="h1"
         size="section"
+        data-post-title
       >
         {post.title}
       </Heading>

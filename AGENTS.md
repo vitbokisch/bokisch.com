@@ -61,8 +61,8 @@ Every component in `src/ui/` is a rocketstyle chain on `el` or `txt` from `src/u
 4. **Links to pages end in a slash** (`/resume/`). GitHub Pages redirects the other form. `check:links` enforces it.
 5. **Images imported with `?optimize`** also need an import in `src/entry-client.ts`, or the files are missing from the build.
 6. **A new post** is `src/content/blog/<slug>.md` with `cover: /og/<slug>.png`. Run `bun run share-images` and commit the image. `date` only sets the order, since the site shows no dates, so give a month in the text its year. Draw its card in `src/sections/CoverArt.tsx`, or it gets the site's mark. `draft: true` keeps a post out of the build.
-7. **Colours come from tokens**: `t.color.ink` in the kit, `var(--c-ink)` in `site.css`. The site is platinum: cool greys, and copper (`accent`) for small details such as links, the line and the dot. Pyreon's `ember` and Vitus Labs' `lime` belong to those projects: use them only inside an `Exhibit`. A test checks the contrast in both themes.
-8. **Motion is CSS**, in `site.css`: `data-enter` plays once on arrival, `data-reveal` and `data-reveal-each` follow the scroll. Use `data-reveal` only below the first screen. An ancestor with `overflow: hidden` stops it, so use `clip`.
+7. **Colours come from tokens**: `t.color.ink` in the kit, `var(--c-ink)` in `site.css`. The site is platinum: cool greys, and copper for small details. `accent` is copper for text, `spark` the brighter one for lines, dots and bars, and `accentFill` the main button of a screen. Pyreon's `ember` and Vitus Labs' `lime` belong to those projects: use them only inside an `Exhibit`. A test checks the contrast in both themes.
+8. **Motion is CSS**, in `site.css`: `data-enter` plays once on arrival, `data-reveal` and `data-reveal-each` follow the scroll. Use `data-reveal` only below the first screen. Page changes are view transitions, and a name (`view-transition-name`) may appear once per page. An ancestor with `overflow: hidden` stops it, so use `clip`.
 
 ## Rules for the copy
 

@@ -50,8 +50,9 @@ const Header = el
     left: 0,
     right: 0,
     backgroundColor: t.color.glass,
+    // The copper line along its lower edge shows how far down the page you are.
     // Clear over the light at the top, solid once the page scrolls under it. Without support it is always solid.
-    extendCss: `view-transition-name: site-header; backdrop-filter: blur(16px); @supports (animation-timeline: scroll()) { animation: header-in linear both; animation-timeline: scroll(); animation-range: 0 120px; }`,
+    extendCss: `view-transition-name: site-header; backdrop-filter: blur(16px); @supports (animation-timeline: scroll()) { animation: header-in linear both; animation-timeline: scroll(); animation-range: 0 120px; } @media screen and (prefers-reduced-motion: no-preference) { @supports (animation-timeline: scroll()) { &::after { content: ''; position: absolute; left: 0; right: 0; bottom: 0; height: 2px; background: ${t.color.spark}; transform-origin: 0 50%; animation: grow-x linear both; animation-timeline: scroll(root); } } }`,
   }))
 
 const Bar = Wrap.config({ name: 'HeaderBar' }).theme({
@@ -99,6 +100,7 @@ const NavLink = txt
   .config({ name: 'NavLink' })
   .attrs<LinkAttrs>({ tag: ANCHOR })
   .theme((t) => ({
+    position: 'relative',
     display: 'inline-flex',
     alignItems: 'center',
     minHeight: t.layout.tap,
@@ -113,7 +115,8 @@ const NavLink = txt
     transition: 'color 160ms',
     hover: { color: t.color.strong },
     focus: { ...focusRing(t), outlineOffset: '-4px' },
-    extendCss: `&[aria-current] { color: ${t.color.strong}; background: linear-gradient(${t.color.accent}, ${t.color.accent}) center bottom 7px / 14px 2px no-repeat; } @media (max-width: 479.98px) { &[href='#contact'] { display: none; } } @media (max-width: 359.98px) { font-size: 13px; padding-inline: 6px; }`,
+    // The mark has a name, so it slides to the next link when the page changes.
+    extendCss: `&[aria-current] { color: ${t.color.strong}; } &[aria-current]::after { content: ''; position: absolute; left: calc(50% - 8px); bottom: 7px; width: 16px; height: 2px; border-radius: 2px; background: ${t.color.spark}; view-transition-name: nav-mark; } @media (max-width: 479.98px) { &[href='#contact'] { display: none; } } @media (max-width: 359.98px) { font-size: 13px; padding-inline: 6px; }`,
   }))
 
 /** Pyreon's gradient for SVG. Its marks in `Glyph` point at it. */

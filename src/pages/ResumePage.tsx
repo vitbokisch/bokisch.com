@@ -111,6 +111,7 @@ function Block(props: { id: string; title: string; intro?: string; children: VNo
       <Heading
         id={props.id}
         size="section"
+        data-reveal
       >
         {props.title}
       </Heading>

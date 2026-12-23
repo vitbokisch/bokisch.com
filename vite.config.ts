@@ -45,7 +45,7 @@ export default defineConfig({
       // The pre-paint script: applies a saved or system dark mode before first paint.
       theme: true,
       ssg: { speculationRules: 'prefetch' },
-      image: { widths: [420, 640, 1228], formats: ['webp'], quality: 82, placeholder: 'none' },
+      image: { widths: [420, 720, 1228], formats: ['webp'], quality: 82, placeholder: 'none' },
       font: {
         google: ['Instrument Sans:wght@400;500;600', 'JetBrains Mono:wght@400'],
         subsets: ['latin', 'latin-ext'],

@@ -201,8 +201,9 @@ function Services() {
               size="lede"
               state="mist"
             >
-              I’ve been a contractor for most of my career, mainly for startups. You’d work with me
-              directly, with no agency in between.
+              I’ve been a contractor for most of my career, mainly for startups, and I’ve done
+              consulting next to my full-time work. You’d work with me directly, with no agency in
+              between.
             </Copy>
             <Cluster>
               <Button

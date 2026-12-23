@@ -12,7 +12,7 @@ export const profile = {
     'Product engineer for hire in Prague. I’ve built web products for more than 13 years, and I make Pyreon, an open-source UI framework.',
   /** The resume's opening paragraph. */
   summary:
-    'I’ve built web products for more than 13 years and led teams of up to about ten people. I work out what the company needs, build it, and fix problems before they happen. I work with AI agents every day.',
+    'I’ve built web products for over 13 years, led teams of up to about ten people, and consulted on the side. I work out what’s needed, build it, and fix problems before they happen. I use AI agents every day.',
 } as const
 
 /** Opens a message to me that already has a subject. */

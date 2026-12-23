@@ -1,103 +1,74 @@
-import { resolve } from 'node:path'
+import { fileURLToPath } from 'node:url'
+
 import pyreon from '@pyreon/vite-plugin'
-import { faviconPlugin } from '@pyreon/zero/favicon'
-import { aiPlugin } from '@pyreon/zero/ai'
-import { seoPlugin } from '@pyreon/zero/seo'
+import content from '@pyreon/zero-content/plugin'
 import zero from '@pyreon/zero/server'
-import { visualizer } from 'rollup-plugin-visualizer'
 import { defineConfig } from 'vite'
 
-// Bundle treemap is opt-in via `ANALYZE=1 bun run build` — writes
-// dist/bundle-analysis.html (interactive treemap of gzip / brotli /
-// raw byte attribution per module).
-const analyze = process.env.ANALYZE === '1'
+import { codeDark, codeLight } from './plugins/code-theme.ts'
+import designSystem from './plugins/design-system.ts'
+import resumeFiles from './plugins/resume-files.ts'
+import snippets from './plugins/snippets.ts'
+import { profile, SITE } from './src/content/profile.ts'
 
+/** Plugins for the site's own pages. Atlas runs this config too, and its workbench has no posts or resume. */
+const pages = () => [
+  snippets(),
+  resumeFiles(),
+  designSystem(),
+  content({
+    highlighter: { themes: { light: codeLight, dark: codeDark } },
+    seo: {
+      baseUrl: SITE,
+      rss: {
+        collection: 'blog',
+        path: 'blog/rss.xml',
+        title: `${profile.name}: writing`,
+        description: 'Mostly about things that broke and how I fixed them.',
+        language: 'en',
+        content: 'full',
+      },
+    },
+  }),
+]
+
+// Order matters: content() turns markdown into JSX, pyreon() compiles JSX, and
+// zero() builds the routes and prerenders them.
 export default defineConfig({
+  resolve: { alias: { '~': fileURLToPath(new URL('./src', import.meta.url)) } },
   plugins: [
+    ...(process.env.ATLAS ? [] : pages()),
     pyreon(),
-    // Generate the full favicon set (svg + light/dark png + apple-touch +
-    // webmanifest) from a single source pair, and auto-inject the
-    // theme-aware <link>s + favicon-toggle script.
-    faviconPlugin({
-      source: 'src/assets/favicon/dark.svg',
-      darkSource: 'src/assets/favicon/light.svg',
-      themeColor: '#ffffff',
-      backgroundColor: '#ffffff',
-    }),
-    // Emit sitemap.xml + robots.txt at build time. `trailingSlash: 'always'`
-    // matches the GH Pages directory-style routing — `/resume` would 301
-    // to `/resume/` otherwise (-160 ms Lighthouse penalty per crawl).
-    seoPlugin({
-      sitemap: {
-        origin: 'https://bokisch.com',
-        changefreq: 'monthly',
-        priority: 0.7,
-        exclude: ['/_not-found'],
-        trailingSlash: 'always',
-      },
-      robots: {
-        rules: [{ userAgent: '*', allow: ['/'] }],
-        sitemap: 'https://bokisch.com/sitemap.xml',
-        host: 'bokisch.com',
-      },
-    }),
-    // Emit llms.txt + AI plugin manifest for AI-crawler discoverability.
-    aiPlugin({
-      name: 'Vit Bokisch',
-      description:
-        'Personal site & resume of Vit Bokisch — frontend engineer.',
-      origin: 'https://bokisch.com',
-      contactEmail: 'vit@bokisch.cz',
-    }),
     zero({
       mode: 'ssg',
       adapter: 'static',
-      ssg: {
-        format: 'both',
-      },
-      // Auto-wired (0.30.0+): folds imagePlugin + fontPlugin config
-      // into zero() — no separate plugin calls needed.
-      image: {
-        widths: [480, 768, 1024],
-        formats: ['webp'],
-        quality: 75,
-      },
+      // The pre-paint script: applies a saved or system dark mode before first paint.
+      theme: true,
+      ssg: { speculationRules: 'prefetch' },
+      image: { widths: [420, 720, 1228], formats: ['webp'], quality: 82, placeholder: 'none' },
       font: {
-        google: ['Ubuntu:wght@300;500'],
-        display: 'swap',
+        google: ['Instrument Sans:wght@400;500;600', 'JetBrains Mono:wght@400'],
+        subsets: ['latin', 'latin-ext'],
+        selfHost: true,
+        fallbackAdjust: true,
+      },
+      favicon: {
+        source: 'src/assets/favicon/mark.svg',
+        name: profile.name,
+        themeColor: '#0C0D0F',
+        backgroundColor: '#0C0D0F',
+      },
+      seo: {
+        // GitHub Pages serves directories, so every listed URL ends in a slash.
+        sitemap: { origin: SITE, useSsgPaths: true, trailingSlash: 'always' },
+        robots: { rules: [{ userAgent: '*', allow: ['/'] }], sitemap: `${SITE}/sitemap.xml` },
+      },
+      ai: {
+        name: profile.name,
+        description: profile.description,
+        origin: SITE,
+        contactEmail: profile.email,
       },
     }),
-    analyze &&
-      visualizer({
-        filename: 'dist/bundle-analysis.html',
-        template: 'treemap',
-        gzipSize: true,
-        brotliSize: true,
-        open: false,
-      }),
-  ].filter(Boolean),
-  resolve: {
-    alias: {
-      '~': resolve(__dirname, 'src'),
-    },
-  },
-  optimizeDeps: {
-    exclude: [
-      '@pyreon/core',
-      '@pyreon/reactivity',
-      '@pyreon/runtime-dom',
-      '@pyreon/runtime-server',
-      '@pyreon/styler',
-      '@pyreon/rocketstyle',
-      '@pyreon/coolgrid',
-      '@pyreon/elements',
-      '@pyreon/hooks',
-      '@pyreon/unistyle',
-      '@pyreon/ui-core',
-      '@pyreon/router',
-      '@pyreon/zero',
-      '@pyreon/head',
-      '@pyreon/meta',
-    ],
-  },
+  ],
 })

@@ -1,4 +1,5 @@
 self.addEventListener('install', () => self.skipWaiting())
+
 self.addEventListener('activate', async (event) => {
   event.waitUntil(
     (async () => {

@@ -1,15 +1,47 @@
-<!DOCTYPE html>
-<html lang="en" dir="ltr">
+<!doctype html>
+<html
+  lang="en"
+  dir="ltr"
+  data-theme="light"
+>
   <head>
     <meta charset="UTF-8" />
-    <meta name="viewport" content="width=device-width, initial-scale=1.0, maximum-scale=2.0, viewport-fit=cover" />
-    <meta name="google" content="nositelinkssearchbox" />
-    <!-- favicon links, theme-color meta, and the favicon-toggle script
-         are injected by @pyreon/zero faviconPlugin (see vite.config.ts) -->
+    <meta
+      name="viewport"
+      content="width=device-width, initial-scale=1.0, viewport-fit=cover"
+    />
+    <!-- Layer order, declared before any stylesheet: page resets sit below the
+         UI system's layers, the islands' plain CSS sits above them. -->
+    <style>
+      @layer base, elements, rocketstyle, instance, site;
+
+      /* Page changes. In a stylesheet the browser can read this too late, and
+         then it skips the animation. */
+      @media (prefers-reduced-motion: no-preference) {
+        @view-transition {
+          navigation: auto;
+        }
+      }
+    </style>
+    <script>
+      // `data-moved`: the page change is animated, so the page's own entrance is
+      // not. `data-ready`: links inside the page scroll smoothly. Before that, a
+      // link to a part of another page would scroll all the way down to it.
+      addEventListener('pagereveal', (e) => {
+        if (e.viewTransition) document.documentElement.dataset.moved = ''
+      })
+      addEventListener('load', () => {
+        setTimeout(() => (document.documentElement.dataset.ready = ''), 100)
+      })
+    </script>
     <!--pyreon-head-->
+    <link
+      rel="stylesheet"
+      href="/src/styles/site.css"
+    />
   </head>
   <body>
     <div id="app"><!--pyreon-app--></div>
-    <script type="module" src="/src/entry-client.ts"></script>
+    <!--pyreon-scripts-->
   </body>
 </html>

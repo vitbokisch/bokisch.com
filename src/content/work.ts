@@ -26,15 +26,17 @@ export const openSourceRoles: readonly Role[] = [
     title: 'Creator and maintainer',
     start: 2025,
     end: null,
-    about: 'Open-source, signal-based UI framework in TypeScript. MIT licensed, pre-1.0.',
-    headline: 'Designed and built a full-stack UI framework where components run once.',
+    about:
+      'Open-source, signal-based UI framework in TypeScript. MIT licensed, pre-1.0, with iOS and Android still experimental.',
+    headline:
+      'Designed and built a full-stack UI framework with one codebase for web, iOS and Android.',
     brief:
-      'UI framework in TypeScript where components run once: reactivity, a compiler in Rust and JavaScript, and 80+ packages. Pre-1.0.',
+      'UI framework with one codebase for web, iOS and Android, a compiler in Rust and 80+ packages. Pre-1.0, mobile is experimental.',
     points: [
-      'Designed the reactivity model and the compiler. A signal updates the exact DOM node that uses it, without a virtual DOM',
+      'Built a compiler that turns the same TSX into HTML, SwiftUI and Jetpack Compose. The iOS and Android output is experimental',
+      'Designed the reactivity model, where a component runs once. A signal updates the exact DOM node that uses it, without a virtual DOM',
       'Built a Rust compiler backend with a JavaScript fallback; fuzz tests hold both to byte-identical output',
       'Published more than 80 packages, from the router and the full-stack framework to forms, tables, charts and documents',
-      'Added an experimental target that compiles the same TSX to SwiftUI and Jetpack Compose',
       'Built a linter, hints for the editor, and an MCP server that lets AI assistants check their code',
       'Publish the benchmarks, including the ones Pyreon loses',
     ],
@@ -135,7 +137,7 @@ export const roles: readonly Role[] = [
       'Agency owned by Publicis Groupe, delivering custom software for large clients, with more than 100 projects running at once.',
     headline: 'Led a team of about five, building everything from MVPs to production systems.',
     brief:
-      'Agency with more than 100 projects at once. Led a team of about five, from MVPs to production systems, and ran feasibility assessments.',
+      'Agency with more than 100 projects at once. Led a team of about five, from MVPs to production, and ran feasibility assessments.',
     points: [
       'Led a team of about five, building everything from MVPs to production systems',
       'Ran technical feasibility assessments and project estimates',
@@ -195,7 +197,7 @@ export const roles: readonly Role[] = [
     headline:
       'Designed and built the messaging between hotels and their guests, and contributed to platform engineering.',
     brief:
-      'Cloud software for hotels, valued at $2.5B. Designed and built messaging between hotels and guests, and contributed to platform engineering.',
+      'Cloud software for hotels, valued at $2.5B. Built messaging between hotels and guests, and contributed to platform engineering.',
     points: [
       'Designed and built instant messaging between hotels and guests, from prototype to production',
       'Built features for the platform that connects hoteliers with their customers',
@@ -234,7 +236,7 @@ export const roles: readonly Role[] = [
     about: 'Personal finance and budgeting app, made in Prague. Almost 3 million people use it.',
     headline: 'Led a team of three through a complete rebuild of the web app.',
     brief:
-      'Personal finance app with almost 3M users. Convinced the C-level to move to a modern stack, then led a team of three through the rebuild.',
+      'Personal finance app, almost 3M users. Convinced the C-level to modernise the stack, then led a team of three in the rebuild.',
     points: [
       'Led a frontend team of three through a complete redesign of the web app',
       'Made the case for a modern stack to the C-level, then carried it out',

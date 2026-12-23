@@ -45,8 +45,8 @@ function Intro() {
             state="mist"
           >
             I maintain two projects, both MIT licensed. I’ve worked on Vitus Labs, a set of React
-            libraries, since 2018. I started Pyreon because I wanted the framework itself to work
-            differently.
+            libraries, since 2018. I started Pyreon because I wanted one codebase for web, iOS and
+            Android.
           </Copy>
         </Stack>
       </Wrap>
@@ -226,7 +226,7 @@ export function OpenSourcePage() {
     path: '/open-source',
     title: 'Open source: Pyreon and Vitus Labs',
     description:
-      'I maintain Pyreon, a signal-based UI framework where components run once, and Vitus Labs, a set of React libraries for design systems.',
+      'I maintain Pyreon, a UI framework with one codebase for web, iOS and Android, and Vitus Labs, a set of React libraries for design systems.',
   })
 
   return (

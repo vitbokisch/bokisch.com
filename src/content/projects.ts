@@ -10,6 +10,12 @@ export interface Project {
 /** Pyreon's packages, by what you would reach for them to do. Descriptions follow the package docs. */
 export const pyreonParts: readonly Project[] = [
   {
+    name: 'Multiplatform',
+    glyph: 'native',
+    text: 'The same TSX compiled to SwiftUI and Jetpack Compose. Experimental.',
+    href: 'https://pyreon.dev/docs/multiplatform',
+  },
+  {
     name: 'Reactivity and compiler',
     glyph: 'reactivity',
     text: 'Signals, plus a JSX compiler that wires each one to the DOM node that reads it.',
@@ -44,12 +50,6 @@ export const pyreonParts: readonly Project[] = [
     glyph: 'charts',
     text: 'The application layer, from validation and data fetching to canvas and SVG charts.',
     href: 'https://pyreon.dev/docs/package-catalog',
-  },
-  {
-    name: 'Multiplatform',
-    glyph: 'native',
-    text: 'The same TSX compiled to SwiftUI and Jetpack Compose. Experimental.',
-    href: 'https://pyreon.dev/docs/multiplatform',
   },
   {
     name: 'Lint, MCP, Atlas',

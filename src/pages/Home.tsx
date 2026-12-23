@@ -251,15 +251,15 @@ function OpenSource() {
             id="open-source"
             size="section"
           >
-            <Quiet>I wanted components that run once,</Quiet> so I built Pyreon
+            <Quiet>I wanted one codebase for web, iOS and Android,</Quiet> so I built Pyreon
           </Heading>
           <Stack gap="l">
             <Copy
               size="lede"
               state="mist"
             >
-              In React, a component runs again every time its state changes. In Pyreon it runs once,
-              and after that only the text or attribute that changed gets updated.
+              The same component becomes HTML on the web, SwiftUI on iOS and Jetpack Compose on
+              Android. This site runs on the web part. iOS and Android are still experimental.
             </Copy>
             <Cluster>
               <Button

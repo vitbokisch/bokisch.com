@@ -172,12 +172,27 @@ function Size() {
   )
 }
 
-/** Pyreon, shown instead of told: live rows, their source, a measurement, the targets. */
+/** Pyreon, shown instead of told: the targets, a measurement, live rows and their source. */
 export function PyreonExhibit(props: { level?: 'h2' | 'h3'; children?: VNodeChild }) {
   return (
     <Exhibit data-reveal="panel">
       <ExhibitCell span={12}>
         <Title level={props.level ?? 'h3'} />
+      </ExhibitCell>
+      <ExhibitCell span={{ xs: 12, lg: 7 }}>
+        <Stack
+          gap="l"
+          multiple="fill"
+        >
+          <CellHead
+            title="One component file, three platforms"
+            text="The compiler turns the same .tsx into HTML, SwiftUI and Jetpack Compose. iOS and Android are still experimental."
+          />
+          <Platforms />
+        </Stack>
+      </ExhibitCell>
+      <ExhibitCell span={{ xs: 12, lg: 5 }}>
+        <Size />
       </ExhibitCell>
       <ExhibitCell span={{ xs: 12, lg: 6 }}>
         <Stack gap="l">
@@ -211,21 +226,6 @@ export function PyreonExhibit(props: { level?: 'h2' | 'h3'; children?: VNodeChil
               changes, only that text is updated.
             </Copy>
           </Inset>
-        </Stack>
-      </ExhibitCell>
-      <ExhibitCell span={{ xs: 12, lg: 5 }}>
-        <Size />
-      </ExhibitCell>
-      <ExhibitCell span={{ xs: 12, lg: 7 }}>
-        <Stack
-          gap="l"
-          multiple="fill"
-        >
-          <CellHead
-            title="One component file, three platforms"
-            text="The compiler turns the same .tsx into HTML, SwiftUI and Jetpack Compose. iOS and Android are still experimental."
-          />
-          <Platforms />
         </Stack>
       </ExhibitCell>
       {props.children}

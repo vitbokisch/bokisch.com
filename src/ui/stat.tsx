@@ -75,7 +75,7 @@ const Bar = el
       'align-self: center; transform-origin: 0 50%; @media screen and (prefers-reduced-motion: no-preference) { @supports (animation-timeline: view()) { animation: grow-x cubic-bezier(.2, .7, .2, 1) backwards; animation-timeline: view(); animation-range: entry 100% cover 45%; } }',
   }))
   .params({ share: (n: number) => ({ width: `calc((100% - 72px) * ${n})` }) })
-  .states((t) => ({ accent: { backgroundColor: t.color.accent } }))
+  .states((t) => ({ accent: { backgroundColor: t.color.spark } }))
   .tones((t) => ({
     ember: { backgroundImage: t.effect.emberFill },
   }))

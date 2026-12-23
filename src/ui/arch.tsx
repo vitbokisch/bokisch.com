@@ -35,7 +35,7 @@ const Figure = el
     position: 'relative',
     margin: 0,
     borderBottom: '1.5px solid',
-    borderColor: t.color.accent,
+    borderColor: t.color.spark,
     extendCss: `& svg { position: absolute; inset: 0; width: 100%; height: 100%; overflow: visible; } & text { fill: ${t.color.fog}; font: 500 15px ${t.font.sans}; text-anchor: middle; } @media (max-width: 767px) { & svg { display: none; } }`,
   }))
 

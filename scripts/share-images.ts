@@ -88,7 +88,7 @@ const halo =
 
 /** The line, and the ground that hides everything below it. */
 const ground = svg(`<path d="${LINE}V${HEIGHT}H0Z" fill="${color.bg.dark}"/>
-  <path d="${LINE}" fill="none" stroke="${color.accent.dark}" stroke-width="4"/>`)
+  <path d="${LINE}" fill="none" stroke="${color.spark.dark}" stroke-width="4"/>`)
 
 type Layer = { input: Buffer; left: number; top: number }
 

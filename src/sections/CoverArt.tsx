@@ -16,7 +16,7 @@ const Sheet = el
     extendCss:
       'flex: none; align-self: center; align-content: end; justify-items: center; padding-bottom: 10px; margin-inline: -9px; &:nth-of-type(1) { transform: rotate(-12deg) translateY(14px); } &:nth-of-type(2) { transform: rotate(-6deg) translateY(4px); } &:nth-of-type(4) { transform: rotate(6deg) translateY(4px); } &:nth-of-type(5) { transform: rotate(12deg) translateY(14px); }',
   }))
-  .states((t) => ({ picked: { borderColor: t.color.accent, zIndex: 1 } }))
+  .states((t) => ({ picked: { borderColor: t.color.spark, zIndex: 1 } }))
 
 const Plot = el
   .config({ name: 'Plot' })
@@ -25,7 +25,7 @@ const Plot = el
     display: 'block',
     width: 280,
     height: 120,
-    extendCss: `flex: none; align-self: center; overflow: visible; & path { fill: none; stroke: currentColor; stroke-width: 3; stroke-linecap: round; stroke-linejoin: round; } & circle { fill: ${t.color.accent}; }`,
+    extendCss: `flex: none; align-self: center; overflow: visible; & path { fill: none; stroke: currentColor; stroke-width: 3; stroke-linecap: round; stroke-linejoin: round; } & circle { fill: ${t.color.spark}; }`,
   }))
   .sizes({ small: { width: 84 } })
   .states((t) => ({ strong: { color: t.color.strong }, quiet: { color: t.color.lineStrong } }))
@@ -34,7 +34,7 @@ const Plot = el
 const Mark = txt
   .config({ name: 'CoverMark' })
   .attrs({ tag: 'span' })
-  .theme((t) => ({ color: t.color.accent }))
+  .theme((t) => ({ color: t.color.spark }))
 
 const FILES = ['docx', 'md', 'pdf', 'txt', 'json']
 
@@ -159,7 +159,7 @@ function Months() {
             width="8"
             height={i < 3 ? 88 : 48}
             rx="4"
-            fill={i < 3 ? 'var(--c-accent)' : 'currentColor'}
+            fill={i < 3 ? 'var(--c-spark)' : 'currentColor'}
           />
         )}
       </For>
@@ -216,7 +216,7 @@ function Box() {
         width="38"
         height="38"
         rx="8"
-        fill="var(--c-accent)"
+        fill="var(--c-spark)"
       />
     </Plot>
   )
@@ -260,7 +260,7 @@ function Dots(props: { count: number; perRow: number; on: (index: number) => boo
             width={step * 0.6}
             height={step * 0.6}
             rx={step * 0.3}
-            fill={on(i) ? 'var(--c-accent)' : 'currentColor'}
+            fill={on(i) ? 'var(--c-spark)' : 'currentColor'}
           />
         )}
       </For>
@@ -288,7 +288,7 @@ function Bars(props: { widths: readonly number[] }) {
             width={b.width}
             height="24"
             rx="6"
-            fill={b.i === widths.length - 1 ? 'var(--c-accent)' : 'currentColor'}
+            fill={b.i === widths.length - 1 ? 'var(--c-spark)' : 'currentColor'}
           />
         )}
       </For>
@@ -412,7 +412,7 @@ function Rules() {
         width="72"
         height="12"
         rx="6"
-        fill="var(--c-accent)"
+        fill="var(--c-spark)"
       />
     </Plot>
   )

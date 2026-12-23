@@ -37,13 +37,15 @@ export const color = {
   /** Tertiary text: dates, captions, the quiet half of a headline. */
   fog: t('#5C626C', '#8F959F'),
 
-  /** Copper as text, marks and focus rings. Everything else is platinum. */
-  accent: t('#8A4528', '#E8AC8E'),
-  accentSoft: t('rgba(138,69,40,.09)', 'rgba(232,172,142,.13)'),
-  /** Copper as a surface, with its text. */
-  accentFill: both('#8A4528'),
-  accentHover: both('#A05434'),
-  onAccent: both('#FFFFFF'),
+  /** Copper as text and focus rings. Everything else is platinum. */
+  accent: t('#A8471F', '#F7A680'),
+  /** Fresh copper for what isn't text: the line, dots, bars. On light it is too bright to read. */
+  spark: t('#D4622F', '#FB9263'),
+  accentSoft: t('rgba(212,98,47,.1)', 'rgba(251,146,99,.14)'),
+  /** Copper as a surface, with its text: the button that matters most on a screen. */
+  accentFill: t('#C0552B', '#FB9263'),
+  accentHover: t('#A94822', '#FFAB85'),
+  onAccent: t('#FFFFFF', '#141619'),
 
   /** The inverted button. */
   solid: t('#15171A', '#F1F2F4'),
@@ -52,7 +54,7 @@ export const color = {
 
   /** The other bars in a comparison. */
   bar: t('#C6CAD1', '#3A3E45'),
-  selection: t('rgba(138,69,40,.2)', 'rgba(232,172,142,.3)'),
+  selection: t('rgba(212,98,47,.22)', 'rgba(251,146,99,.3)'),
 
   /** The projects' own colours. They appear inside an `Exhibit`, nowhere else. */
   ember: t('#B83A08', '#FF7A40'),
@@ -84,8 +86,8 @@ export const effect = {
   ),
   /** The year's arch: platinum in January, copper by December. */
   engraving: t(
-    'linear-gradient(90deg, #A3AAB5 0, #6F7783 38%, #7C6A66 60%, #8A4528 88%)',
-    'linear-gradient(90deg, #6B727D 0, #C3C9D2 40%, #D3B8AC 62%, #E8AC8E 88%)',
+    'linear-gradient(90deg, #A3AAB5 0, #6F7783 38%, #8D6F66 60%, #D4622F 88%)',
+    'linear-gradient(90deg, #6B727D 0, #C3C9D2 40%, #D8B2A2 62%, #FB9263 88%)',
   ),
   /** Lifts a cut-out photo off the page. */
   lift: both('drop-shadow(0 0 1px rgba(16,18,21,.28)) drop-shadow(0 14px 34px rgba(16,18,21,.22))'),
@@ -113,7 +115,11 @@ export const onGraphite: Partial<Record<ColorKey, string>> = {
   ink: '#FFFFFF',
   mist: '#D5DAE1',
   fog: '#B9C0CA',
-  accent: '#F0BFA5',
+  accent: '#FFB694',
+  spark: '#FB9263',
+  accentFill: '#FB9263',
+  accentHover: '#FFAB85',
+  onAccent: '#141619',
   solid: '#FFFFFF',
   solidHover: '#D5DAE1',
   onSolid: '#101215',

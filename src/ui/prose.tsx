@@ -14,9 +14,9 @@ const elements = (t: SiteTheme): string => `
   & p, & ul, & ol { margin: 0 0 1.3em; }
   & ul, & ol { padding-left: 1.3em; }
   & li { margin-bottom: .5em; }
-  & li::marker { color: ${t.color.accent}; }
+  & li::marker { color: ${t.color.spark}; }
   & strong { font-weight: 600; color: ${t.color.strong}; }
-  & a { color: ${t.color.strong}; font-weight: 500; text-decoration: underline; text-decoration-thickness: 1px; text-decoration-color: ${t.color.accent}; text-underline-offset: .28em; border-radius: 3px; }
+  & a { color: ${t.color.strong}; font-weight: 500; text-decoration: underline; text-decoration-thickness: 1px; text-decoration-color: ${t.color.spark}; text-underline-offset: .28em; border-radius: 3px; }
   & a:hover { color: ${t.color.accent}; }
   & a:focus-visible, & pre:focus-visible, & button:focus-visible { outline: 2px solid ${t.color.accent}; outline-offset: 3px; }
 

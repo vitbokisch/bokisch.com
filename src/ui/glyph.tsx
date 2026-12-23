@@ -28,7 +28,7 @@ const MARKS = {
   tooling:
     '<path d="M18 102 L58 62" stroke="currentColor" stroke-width="12" stroke-linecap="round"/><path d="M62 32 A26 26 0 1 0 88 58" stroke="currentColor" stroke-width="10" fill="none"/><circle cx="84" cy="34" r="14" fill="url(#ember)"/>',
   /** The mark of this site: a V and the copper dot. */
-  site: '<path d="M22 34 L50 90 L78 34" stroke="currentColor" stroke-width="14" fill="none" stroke-linecap="square"/><circle cx="94" cy="80" r="16" fill="var(--c-accent)"/>',
+  site: '<path d="M22 34 L50 90 L78 34" stroke="currentColor" stroke-width="14" fill="none" stroke-linecap="square"/><circle cx="94" cy="80" r="16" fill="var(--c-spark)"/>',
   vitus:
     '<path d="M14 26 H106 L86 54 H34 Z" fill="currentColor"/><path d="M34 62 H86 L71 84 H49 Z" fill="currentColor"/><path d="M49 92 H71 L60 110 Z" fill="var(--c-lime)"/>',
 } as const

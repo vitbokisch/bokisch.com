@@ -9,9 +9,7 @@ import { basename, join } from 'node:path'
 import sharp from 'sharp'
 
 import { profile } from '../src/content/profile.ts'
-import { github } from '../src/content/projects.ts'
 import { color } from '../src/theme/tokens.ts'
-import { yearArch } from './year-arch.ts'
 
 const root = join(import.meta.dirname, '..')
 const WIDTH = 1200
@@ -81,35 +79,13 @@ const backdrop = svg(`<defs><linearGradient id="metal" x1="0" y1="0" x2="1" y2="
   </linearGradient></defs>
   <rect width="100%" height="100%" fill="url(#metal)"/>`)
 
-/** The soft light behind the portrait. */
-const halo =
-  svg(`<defs><radialGradient id="halo" gradientUnits="userSpaceOnUse" cx="950" cy="330" r="380">
-    <stop offset="0" stop-color="#C4CEDC" stop-opacity=".34"/><stop offset=".45" stop-color="#A0AABA" stop-opacity=".17"/><stop offset="1" stop-color="#78828F" stop-opacity="0"/>
-  </radialGradient></defs>
-  <rect width="100%" height="100%" fill="url(#halo)"/>`)
-
-/** The year's arch behind the portrait, in the colours it has on the dark page. */
-const ARCH = 780
-const CENTRE = 970
-
-const arch = async () => {
-  const lines = await sharp(Buffer.from(yearArch(github.weeks)))
-    .resize({ width: ARCH })
-    .png()
-    .toBuffer()
-  const whole = await sharp(
-    Buffer.from(`<svg xmlns="http://www.w3.org/2000/svg" width="${ARCH}" height="${ARCH / 2}"><defs><linearGradient id="m">
-      <stop offset="0" stop-color="#6B727D"/><stop offset=".4" stop-color="#C3C9D2"/><stop offset=".62" stop-color="#D3B8AC"/><stop offset=".88" stop-color="${color.accent.dark}"/>
-    </linearGradient></defs><rect width="100%" height="100%" fill="url(#m)"/></svg>`),
-  )
-    .composite([{ input: lines, blend: 'dest-in' }])
-    .png()
-    .toBuffer()
-
-  return sharp(whole)
-    .extract({ left: 0, top: 0, width: WIDTH - (CENTRE - ARCH / 2), height: ARCH / 2 })
-    .toBuffer()
-}
+/** The slab behind the portrait, as on the home page. */
+const slab = svg(`<defs><linearGradient id="slab" x1="0" y1="0" x2=".7" y2="1">
+    <stop offset="0" stop-color="#4E5560"/><stop offset=".45" stop-color="#343941"/><stop offset=".7" stop-color="#444A54"/><stop offset="1" stop-color="#272A30"/>
+  </linearGradient></defs>
+  <g transform="translate(927 ${HORIZON}) skewX(-14)">
+    <rect x="-202" y="-345" width="352" height="400" rx="20" fill="url(#slab)"/>
+  </g>`)
 
 /** The line, and the ground that hides everything below it. */
 const ground = svg(`<path d="${LINE}V${HEIGHT}H0Z" fill="${color.bg.dark}"/>
@@ -129,7 +105,7 @@ const draw = async (file: string, layers: Layer[]) => {
 
 /** The site's own image is its hero: the words on the left, the portrait on the right. */
 async function drawSite() {
-  const line = { size: 74, width: 900, bold: true, spacing: -3.6 }
+  const line = { size: 82, width: 900, bold: true, spacing: -4 }
   const [name, ship, build, photo] = await Promise.all([
     text(profile.name, { size: 34, fill: color.strong.dark, width: 700, spacing: -0.7 }),
     text('I ship products.', { ...line, fill: color.strong.dark }),
@@ -139,11 +115,10 @@ async function drawSite() {
   const { height = 0 } = await sharp(photo).metadata()
 
   await draw(join(root, 'public/og.png'), [
-    { input: halo, left: 0, top: 0 },
-    { input: await arch(), left: CENTRE - ARCH / 2, top: HORIZON - ARCH / 2 },
+    { input: slab, left: 0, top: 0 },
     { input: photo, left: WIDTH - 470 - 14, top: HORIZON - height + 8 },
-    { input: name, left: MARGIN, top: 190 },
-    { input: ship, left: MARGIN, top: 260 },
+    { input: name, left: MARGIN, top: 178 },
+    { input: ship, left: MARGIN, top: 252 },
     { input: build, left: MARGIN, top: 340 },
     { input: ground, left: 0, top: 0 },
   ])

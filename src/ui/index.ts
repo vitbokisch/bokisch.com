@@ -1,5 +1,5 @@
 export { ANCHOR, el, focusRing, type LinkAttrs, metal, txt, up } from './base'
-export { Arch, YearArch } from './arch'
+export { YearArch } from './arch'
 export { Backdrop } from './backdrop'
 export { Button } from './button'
 export {
@@ -20,3 +20,4 @@ export { Band, Cell, Cluster, Grid, Section, Stack, Wrap } from './layout'
 export { Prose } from './prose'
 export { type Measure, Meter, Numeral, Stat } from './stat'
 export { Copy, Heading, Quiet, TextLink } from './type'
+export { Slab } from './slab'

@@ -50,7 +50,7 @@ Every component in `src/ui/` is a rocketstyle chain on `el` or `txt` from `src/u
 - `extendCss` is for selectors and at-rules only.
 - Export new components from `src/ui/index.ts`. Atlas finds them by itself; give each one a group in `atlas.config.ts`. If one renders nothing without content, add a scenario to `atlas.config.ts`.
 - `bun run build` also builds Atlas into the site at `/design-system/` (`scripts/build-atlas.ts`), and the footer links to it. The dev server serves the last build there.
-- The arch behind the portrait is my year on GitHub. `bun run year-arch` draws `src/assets/images/year.svg` from `github.weeks` in `src/content/projects.ts`, and `Arch` in `src/ui/arch.tsx` uses it as a mask over the theme's `engraving` gradient. After an update, run `bun run share-images` too.
+- The arch on the open source page is my year on GitHub. `bun run year-arch` draws `src/assets/images/year.svg` from `github.weeks` in `src/content/projects.ts`, and `YearArch` uses it as a mask over the theme's `engraving` gradient.
 - `src/ui/island-css.ts` writes the Button's theme as `.btn` classes for islands. Change `buttonTheme` in `button.tsx` and both follow.
 
 ## Rules for this site

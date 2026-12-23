@@ -7,26 +7,17 @@ import { Copy } from './type'
 /**
  * My year on GitHub as an engraved arch. `scripts/year-arch.ts` draws it from
  * `github.weeks`: 52 petals, one for each week, January on the left. It is a mask
- * over a gradient, so each theme gives it its own metal. The parent places it.
+ * over a gradient, so each theme gives it its own metal.
  */
-export const Arch = el
-  .config({ name: 'Arch' })
+const Petals = el
+  .config({ name: 'YearPetals' })
   .attrs({ 'aria-hidden': 'true' } as Record<string, unknown>)
   .theme((t) => ({
-    position: 'absolute',
-    pointerEvents: 'none',
+    width: '100%',
     backgroundImage: t.effect.engraving,
     extendCss:
       'aspect-ratio: 2 / 1; mask: var(--year) center bottom / 100% 100% no-repeat; @media screen and (prefers-reduced-motion: no-preference) { mask: var(--year) center bottom / 100% 100% no-repeat, conic-gradient(from -90deg at 50% 100%, #000 var(--drawn), transparent calc(var(--drawn) + 14deg)); mask-composite: intersect; animation: draw-year 2.4s 200ms cubic-bezier(.3, .1, .2, 1) backwards; }',
   }))
-  .sizes({
-    /** Behind the portrait, which stands in the middle of it. */
-    hero: { left: '54%', width: '174%', marginLeft: '-87%' },
-    /** Rising from the line in the contact section, most of it past the edge. */
-    panel: { right: '-16%', bottom: '100%', width: 'min(1000px, 78%)', opacity: 0.5 },
-    /** As a chart, as wide as its place. */
-    chart: { position: 'relative', width: '100%' },
-  })
 
 const MONTHS = ['Jan', 'Feb', 'Mar', 'Apr', 'May', 'Jun', 'Jul', 'Aug', 'Sep', 'Oct', 'Nov', 'Dec']
 
@@ -70,7 +61,7 @@ export function YearArch(props: { value: string; label: string; caption: string;
   return (
     <div>
       <Figure aria-label={props.alt}>
-        <Arch size="chart" />
+        <Petals />
         <svg
           viewBox="0 0 1200 600"
           aria-hidden="true"

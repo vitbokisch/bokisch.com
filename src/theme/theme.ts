@@ -67,5 +67,5 @@ export const cssVars = [
   `[data-theme=dark]{${declare('dark')}}`,
   `[data-theme=graphite]{${Object.entries(onGraphite)
     .map(([k, v]) => `--c-${k}:${v}`)
-    .join(';')};--e-engraving:${effect.engraving.dark}}`,
+    .join(';')}}`,
 ].join('')

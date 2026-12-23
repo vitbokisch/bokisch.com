@@ -28,7 +28,7 @@ const devFonts = [
   face(600, new URL('./src/assets/fonts/InstrumentSans-SemiBold.ttf', import.meta.url)),
 ]
 
-/** The drawing behind `Arch`. On the site these variables are in site.css. */
+/** The drawing in `YearArch`. On the site these variables are in site.css. */
 const year = `:root{--year:url(${new URL('./src/assets/images/year.svg', import.meta.url).href});--drawn:180deg}`
 
 const css = [...(import.meta.env?.PROD ? [] : devFonts), cssVars, year, islandCss()].join('')
@@ -86,7 +86,6 @@ export const scenarios = {
     { name: 'Empty', args: { value: '0', label: 'packages' } },
   ],
   Meter: [{ name: 'Default', args: { items: bundleSizes, unit: 'KB' } }],
-  Arch: [{ name: 'Default', args: { size: 'chart' } }],
   YearArch: [
     {
       name: 'Default',
@@ -202,8 +201,9 @@ const groups = {
     'Exhibit',
     'ExhibitCell',
     'Backdrop',
+    'Slab',
   ],
-  Data: ['Stat', 'Meter', 'YearArch', 'Arch', 'Chip', 'Glyph'],
+  Data: ['Stat', 'Meter', 'YearArch', 'Chip', 'Glyph'],
   Lists: ['Rows', 'RowLink'],
   Layout: ['Wrap', 'Section', 'Band', 'Stack', 'Cluster', 'Grid', 'Cell'],
 }

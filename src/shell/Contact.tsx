@@ -2,7 +2,7 @@ import { For } from '@pyreon/core'
 
 import { hireHref, profile, socials } from '~/content/profile'
 import { CopyEmail } from '~/islands'
-import { Arch, Button, Cluster, Copy, el, Heading, metal, Quiet, Stack, TextLink, Wrap } from '~/ui'
+import { Button, Cluster, Copy, el, Heading, metal, Quiet, Stack, TextLink, Wrap } from '~/ui'
 
 const Footer = el
   .config({ name: 'Footer' })
@@ -17,7 +17,6 @@ const Footer = el
   }))
 
 const Base = el.config({ name: 'FooterBase' }).theme((t) => ({
-  position: 'relative',
   paddingTop: t.spacing.l,
   borderTop: '1px solid',
   borderColor: t.color.line,
@@ -54,7 +53,6 @@ export function Contact() {
             </Cluster>
           </Stack>
           <Base>
-            <Arch size="panel" />
             <Cluster
               gap="l"
               multiple="spread"

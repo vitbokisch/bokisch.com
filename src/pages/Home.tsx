@@ -201,8 +201,8 @@ function Services() {
               size="lede"
               state="mist"
             >
-              I’ve been a contractor for most of my career, mainly for startups, and I’ve done
-              consulting next to my full-time work. You’d work with me directly, with no agency in
+              I’ve been a contractor for most of my career, mainly for startups, and from time to
+              time I also work as a consultant. You’d work with me directly, with no agency in
               between.
             </Copy>
             <Cluster>
@@ -217,7 +217,7 @@ function Services() {
         </Grid>
         <Points
           items={services}
-          columns={4}
+          columns={3}
         />
       </Stack>
     </Band>

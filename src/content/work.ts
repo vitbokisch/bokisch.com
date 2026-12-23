@@ -165,8 +165,7 @@ export const roles: readonly Role[] = [
     terms: 'contract',
     about: 'Social video platform that paid creators in crypto, in real time.',
     headline: 'Founding engineer. Built the platform from scratch and took it to production.',
-    brief:
-      'Social video platform that paid creators in real time. Took it from an empty repository to production.',
+    brief: 'Social video platform. Took it from an empty repository to production.',
     points: [
       'Took the product from zero to production as founding engineer',
       'Designed the monorepo, its documentation and its CI/CD',
@@ -295,13 +294,7 @@ export const education = [
 export const skills = [
   {
     label: 'AI',
-    items: [
-      'Coding agents',
-      'Parallel agents',
-      'LLM APIs',
-      'MCP servers',
-      'Agent skills, rules and hooks',
-    ],
+    items: ['Coding agents', 'Parallel agents', 'LLM APIs', 'MCP servers', 'Agent skills'],
   },
   {
     label: 'Leadership',
@@ -377,12 +370,28 @@ export const leadership: readonly { title: string; text: string }[] = [
   },
 ]
 
+/** Consulting next to my full-time work. The clients are not named. */
+export const consulting: readonly { title: string; text: string }[] = [
+  {
+    title: 'Processes',
+    text: 'I look at how a company builds its software, check what works, and improve what doesn’t.',
+  },
+  {
+    title: 'Team skills',
+    text: 'I find out what a team is good at and what it’s missing, and help it get better.',
+  },
+  {
+    title: 'Projects in trouble',
+    text: 'I find out what went wrong, and help the team get the project finished.',
+  },
+]
+
 /** How I work with AI. The number is the pull requests that my GitHub profile counts for 2026. */
 export const aiWork: readonly { title: string; text: string; brief: string }[] = [
   {
     title: 'Several agents at once',
     text: 'Each one gets its own copy of the repository and its own task. My GitHub profile shows more than 5,000 pull requests for 2026.',
-    brief: 'Each in its own copy of the repository. 5,000+ pull requests in 2026.',
+    brief: 'Each in its own copy of the repo. 5,000+ PRs in 2026.',
   },
   {
     title: 'Checks for their mistakes',
@@ -392,12 +401,12 @@ export const aiWork: readonly { title: string; text: string; brief: string }[] =
   {
     title: 'Tools for agents',
     text: 'I built an MCP server for Pyreon that checks the code an assistant writes, and a component catalogue that it can read.',
-    brief: 'Pyreon’s MCP server checks the code that an assistant writes.',
+    brief: 'Pyreon’s MCP server checks the code they write.',
   },
   {
     title: 'Products that use AI',
     text: 'I also build features on top of language models, where the application controls what the model can do.',
-    brief: 'I build features on language models, and limit what they can do.',
+    brief: 'I build features on language models, with strict limits.',
   },
 ]
 

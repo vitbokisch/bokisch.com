@@ -12,13 +12,13 @@ export const profile = {
     'Product engineer for hire in Prague. I’ve built web products for more than 13 years, and I make Pyreon, an open-source UI framework.',
   /** The resume's opening paragraph. */
   summary:
-    'I’ve built web products for over 13 years, led teams of up to about ten people, and consulted on the side. I work out what’s needed, build it, and fix problems before they happen. I use AI agents every day.',
+    'I’ve built web products for over 13 years and led teams of up to about ten people. I work out what’s needed, build it, and fix problems before they happen. I use AI agents every day. I also consult from time to time: I improve processes, help teams get better, and rescue projects.',
 } as const
 
 /** Opens a message to me that already has a subject. */
 export const hireHref = `mailto:${profile.email}?subject=${encodeURIComponent('A project for you')}`
 
-/** What companies can hire me for, each with the job that backs it up. */
+/** What companies can hire me for. */
 export const services: readonly { title: string; text: string }[] = [
   {
     title: 'Start a new product',
@@ -27,6 +27,14 @@ export const services: readonly { title: string; text: string }[] = [
   {
     title: 'Rebuild an old one',
     text: 'At Spendee I convinced the management that the web app needed a rebuild, and then led the team that did it.',
+  },
+  {
+    title: 'Rescue a project',
+    text: 'When a project is in trouble, I find out what went wrong and help the team get it finished.',
+  },
+  {
+    title: 'Improve how a team works',
+    text: 'I check the processes and the skills in the team, and help improve both. Today that includes working with AI agents.',
   },
   {
     title: 'Work alone or lead a team',

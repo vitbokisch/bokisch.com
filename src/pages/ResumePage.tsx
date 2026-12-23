@@ -4,6 +4,7 @@ import { For } from '@pyreon/core'
 import { profile } from '~/content/profile'
 import {
   aiWork,
+  consulting,
   currentWork,
   education,
   languages,
@@ -52,6 +53,7 @@ const FACTS = [
   { href: '#ai', label: 'Working with AI' },
   { href: '#now', label: 'What I work with now' },
   { href: '#people', label: 'Teams I’ve led' },
+  { href: '#consulting', label: 'Consulting' },
   { href: '#projects', label: 'Open source' },
   { href: '#experience', label: 'Experience' },
   { href: '#skills', label: 'Skills' },
@@ -257,6 +259,16 @@ function Resume() {
           <Points
             items={leadership}
             columns={2}
+          />
+        </Block>
+        <Block
+          id="consulting"
+          title="Consulting"
+          intro="I do this from time to time next to my full-time work, for companies of different sizes. AI has changed a lot of it, but the experience still helps."
+        >
+          <Points
+            items={consulting}
+            columns={3}
           />
         </Block>
         <Block

@@ -63,7 +63,7 @@ export const roles: readonly Role[] = [
     id: 'ubiquiti',
     company: 'Ubiquiti',
     href: 'https://www.ui.com/',
-    title: 'Product Engineer',
+    title: 'Senior Product Engineer',
     start: 2026,
     end: null,
     terms: 'employee',

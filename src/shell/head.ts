@@ -78,7 +78,7 @@ export const personJsonLd = {
   '@type': 'Person',
   name: profile.name,
   url: SITE,
-  jobTitle: 'Product Engineer',
+  jobTitle: 'Senior Product Engineer',
   description: profile.description,
   email: `mailto:${profile.email}`,
   address: { '@type': 'PostalAddress', addressLocality: 'Prague', addressCountry: 'CZ' },

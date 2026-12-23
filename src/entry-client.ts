@@ -1,4 +1,3 @@
-import './styles/site.css'
 // Pages are rendered by the server build, which does not write its optimised
 // images to dist. Importing them here makes the browser build emit the files.
 import '~/assets/images/vit-profile.png?optimize'

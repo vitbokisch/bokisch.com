@@ -82,13 +82,13 @@ const Name = txt
     marginBottom: { xs: t.spacing.m, xl: t.spacing.l },
   }))
 
-/** A cut-out photo that stands on the line, with a soft round shadow behind it. It sinks behind the line as the page scrolls. */
+/** A cut-out photo that stands on the line, with a soft round shadow behind it. It sinks behind the line as the page scrolls. `data-moved` is set after an animated page change (index.html). */
 const Portrait = el.config({ name: 'Portrait' }).theme((t) => ({
   position: 'relative',
   width: { xs: 'min(100%, 420px)', md: '44cqw' },
   marginLeft: { xs: 'auto', md: '-4cqw' },
   marginRight: { xs: 'auto', md: 0 },
-  extendCss: `align-self: end; justify-self: end; @media screen and (prefers-reduced-motion: no-preference) { @supports (animation-timeline: scroll()) { animation: sink linear both; animation-timeline: scroll(root); animation-range: 0 90vh; } } &::before { content: ''; position: absolute; left: 50%; bottom: -16%; width: 140%; height: 132%; translate: -50% 0; background: ${t.effect.halo}; pointer-events: none; } @media screen and (prefers-reduced-motion: no-preference) { &::before { animation: enter-halo 1.8s cubic-bezier(.16, 1, .3, 1) backwards; } & > * { animation: enter 1.2s 120ms cubic-bezier(.16, 1, .3, 1) backwards; } } & > * { position: relative; filter: ${t.effect.lift}; } & img { display: block; width: 100%; height: auto; }`,
+  extendCss: `align-self: end; justify-self: end; @media screen and (prefers-reduced-motion: no-preference) { @supports (animation-timeline: scroll()) { animation: sink linear both; animation-timeline: scroll(root); animation-range: 0 90vh; } } &::before { content: ''; position: absolute; left: 50%; bottom: -16%; width: 140%; height: 132%; translate: -50% 0; background: ${t.effect.halo}; pointer-events: none; } @media screen and (prefers-reduced-motion: no-preference) { :root:not([data-moved]) &::before { animation: enter-halo 1.8s cubic-bezier(.16, 1, .3, 1) backwards; } :root:not([data-moved]) & > * { animation: enter 1.2s 120ms cubic-bezier(.16, 1, .3, 1) backwards; } } & > * { position: relative; filter: ${t.effect.lift}; } & img { display: block; width: 100%; height: auto; }`,
 }))
 
 function Hero() {

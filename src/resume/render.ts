@@ -51,7 +51,13 @@ export async function renderResume(ext: ResumeExt): Promise<Uint8Array> {
     case 'docx':
       return (await render(resumeDocument('docx'), 'docx')) as Uint8Array
     case 'md':
-      return text((await render(resumeDocument('md'), 'md')) as string)
+      // Viewers that don't know front matter print it as a heading above the name.
+      return text(
+        ((await render(resumeDocument('md'), 'md')) as string).replace(
+          /^---\n[\s\S]*?\n---\n+/,
+          '',
+        ),
+      )
     case 'txt':
       return text((await render(resumeDocument('txt'), 'text')) as string)
     case 'json':

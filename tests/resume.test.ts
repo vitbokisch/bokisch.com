@@ -48,6 +48,10 @@ describe('resume downloads', () => {
     for (const name of everything) expect(body).toContain(name)
   })
 
+  it('md starts with the name', async () => {
+    expect(text(await renderResume('md')).startsWith(`# ${profile.name}\n`)).toBe(true)
+  })
+
   it('pdf fits one page', async () => {
     const pdf = Buffer.from(await renderResume('pdf')).toString('latin1')
     expect(pdf.startsWith('%PDF-')).toBe(true)
